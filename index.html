@@ -587,6 +587,48 @@ html, body {
   .pulse-action-btn { background: transparent; border: 1px solid var(--secondary-slate); color: var(--secondary-slate); padding: 4px 12px; border-radius: 12px; font-size: 0.75em; cursor: pointer; transition: 0.2s; }
   .pulse-action-btn:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
 
+/* ==========================================
+   SOCIAL LIVE PULSE (FACEBOOK / LINKEDIN STYLE)
+   ========================================== */
+  .pulse-feed { max-height: none !important; overflow-y: visible !important; padding-right: 0 !important; gap: 20px !important; }
+  .pulse-card { flex-direction: column !important; gap: 12px !important; padding: 20px !important; border-radius: 14px !important; background: linear-gradient(180deg, #0A1B33 0%, #061224 100%) !important; box-shadow: 0 6px 20px rgba(0,0,0,0.28); }
+  .pulse-card-top { display: flex; gap: 12px; align-items: center; }
+  .pulse-category-pill { display: inline-block; font-size: 0.7em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; padding: 3px 10px; border-radius: 20px; background: rgba(212,175,55,0.12); color: var(--accent-gold); border: 1px solid rgba(212,175,55,0.3); margin-left: 8px; }
+  .pulse-composer-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; width: 100%; padding-top: 10px; border-top: 1px solid var(--border-color); }
+  .pulse-media-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pulse-media-btn { background: rgba(255,255,255,0.04); border: 1px solid var(--border-color); color: var(--text-light); padding: 8px 14px; border-radius: 20px; font-size: 0.82em; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.2s; }
+  .pulse-media-btn:hover { border-color: var(--accent-gold); color: var(--accent-gold); background: rgba(212,175,55,0.08); }
+  .pulse-filter-bar { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+  .pulse-filter-btn { background: rgba(255,255,255,0.04); border: 1px solid var(--border-color); color: var(--secondary-slate); padding: 8px 16px; border-radius: 20px; font-size: 0.82em; font-weight: 600; cursor: pointer; transition: 0.2s; }
+  .pulse-filter-btn.active { background: rgba(212,175,55,0.15); border-color: var(--accent-gold); color: var(--accent-gold); }
+  .pulse-preview-box { display: none; position: relative; width: 100%; background: #030B17; border: 1px dashed var(--accent-gold); border-radius: 10px; padding: 10px; text-align: center; }
+  .pulse-preview-box img { max-height: 260px; max-width: 100%; border-radius: 8px; object-fit: contain; }
+  .pulse-preview-box video { max-height: 280px; width: 100%; border-radius: 8px; background: #000; }
+  .pulse-preview-remove { position: absolute; top: 14px; right: 14px; background: rgba(239,68,68,0.9); color: #fff; border: none; border-radius: 50%; width: 28px; height: 28px; font-weight: bold; cursor: pointer; z-index: 5; }
+  .pulse-media-wrap { margin-top: 12px; border-radius: 12px; overflow: hidden; background: #020813; border: 1px solid var(--border-color); }
+  .pulse-media-wrap img { width: 100%; max-height: 460px; object-fit: cover; display: block; cursor: zoom-in; }
+  .pulse-media-wrap video { width: 100%; max-height: 460px; display: block; background: #000; }
+  .pulse-embed-wrap { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; background: #000; }
+  .pulse-embed-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+  .pulse-stats-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.8em; color: var(--secondary-slate); padding: 8px 0 4px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .pulse-social-bar { display: flex; justify-content: space-between; gap: 6px; padding-top: 6px; flex-wrap: wrap; }
+  .pulse-social-btn { flex: 1; min-width: 72px; background: transparent; border: 1px solid transparent; color: var(--secondary-slate); padding: 9px 10px; border-radius: 8px; font-size: 0.85em; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: 0.2s; }
+  .pulse-social-btn:hover { background: rgba(255,255,255,0.05); color: var(--text-light); }
+  .pulse-social-btn.liked { color: var(--accent-gold); background: rgba(212,175,55,0.1); border-color: rgba(212,175,55,0.3); }
+  .pulse-comments-box { display: none; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--border-color); }
+  .pulse-comment-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; max-height: 300px; overflow-y: auto; }
+  .pulse-comment-item { display: flex; gap: 10px; align-items: flex-start; }
+  .pulse-comment-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--primary-navy); border: 1px solid var(--accent-gold); display: flex; align-items: center; justify-content: center; font-size: 0.75em; font-weight: bold; color: var(--accent-gold); flex-shrink: 0; overflow: hidden; }
+  .pulse-comment-bubble { flex: 1; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 10px 12px; }
+  .pulse-comment-meta { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: 0.78em; }
+  .pulse-comment-author { font-weight: 700; color: var(--text-light); }
+  .pulse-comment-time { color: var(--secondary-slate); font-size: 0.9em; }
+  .pulse-comment-text { font-size: 0.86em; color: #E2E8F0; line-height: 1.45; margin: 0; white-space: pre-wrap; word-break: break-word; }
+  .pulse-comment-input-row { display: flex; gap: 8px; align-items: center; }
+  .pulse-comment-input-row input { flex: 1; padding: 10px 14px; font-size: 0.88em; border-radius: 20px; margin: 0; }
+  .pulse-comment-input-row button { width: auto; padding: 9px 16px; border-radius: 20px; font-size: 0.82em; }
+
+
 
 /* TERMINAL UI STYLING */
 .terminal-panel { background: #020617; border: 1px solid #1E3A8A; border-radius: 12px; padding: 25px; margin-bottom: 25px; font-family: 'Inter', monospace; position: relative; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
@@ -602,7 +644,7 @@ html, body {
 .term-accent { color: #10B981; font-size: 0.6em; margin-left: 5px; font-family: 'Inter', sans-serif; letter-spacing: 1px;}
 
   @media screen and (max-width: 1024px) {
-    .dashboard-layout { display: block !important; min-height: auto !important; }
+    .dashboard-layout[style*="flex"] { display: block !important; min-height: auto !important; }
     .sidebar { width: 100%; height: auto; position: sticky; top: 0; padding: 10px 15px; flex-direction: row; overflow-x: auto; white-space: nowrap; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 3000; align-items: center; border-bottom: 1px solid var(--border-color); border-right: none; gap: 10px; display: flex; -webkit-overflow-scrolling: touch; }
     
 /* 🔥 FIX: Sleek Visible Scrollbars for Desktop Users 🔥 */
@@ -1413,20 +1455,82 @@ html, body {
     </div>
     
   <div class="pulse-container">
-        <!-- 🔥 UPDATED: Pulse Input Area with Bounty Selector 🔥 -->
-        <div class="pulse-input-area" style="flex-direction:column; gap:10px;">
-            <textarea id="pulseInputText" class="pulse-textarea" placeholder="Share an insight, ask a question, or post a bounty (Max 280 chars)..." maxlength="280"></textarea>
-            <div style="display:flex; justify-content:space-between; width:100%; align-items:center; flex-wrap:wrap; gap:10px;">
-                <select id="pulseBountySelect" style="width:auto; padding:10px 15px; font-size:0.85em; border-radius:20px; background:rgba(212,175,55,0.05); color:var(--accent-gold); border:1px dashed var(--accent-gold); font-weight:bold; cursor:pointer; min-width: 200px;">
-                    <option value="0">Standard Post (Free)</option>
-                    <option value="1">🚨 1-Credit Bounty</option>
-                    <option value="3">🚨 3-Credit Bounty (Urgent)</option>
-                </select>
-                <button class="pulse-btn" id="btnSubmitPulse" onclick="submitPulse()" style="min-width:120px;">Post</button>
+        <!-- SOCIAL PULSE COMPOSER (LinkedIn / Facebook Style) -->
+        <div class="pulse-input-area" style="flex-direction:column; gap:12px;">
+            <textarea id="pulseInputText" class="pulse-textarea" style="min-height:95px;" placeholder="Share a deal milestone, market insight, event photo, or short video..." maxlength="2000" oninput="document.getElementById('pulseCharCount').innerText = this.value.length + '/2000'"></textarea>
+
+            <!-- Hidden file inputs -->
+            <input type="file" id="pulsePhotoInput" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none;" onchange="handlePulsePhotoSelect(event)">
+            <input type="file" id="pulseVideoInput" accept="video/mp4,video/webm,video/quicktime" style="display:none;" onchange="handlePulseVideoSelect(event)">
+
+            <!-- Optional YouTube / Vimeo URL input -->
+            <div id="pulseVideoLinkBar" style="display:none; width:100%; gap:8px; align-items:center;">
+                <input type="url" id="pulseVideoUrlInput" placeholder="Paste YouTube, Vimeo, or direct MP4 video link..." style="flex:1; padding:10px 14px; font-size:0.88em;">
+                <button type="button" class="btn-outline" style="width:auto; padding:9px 14px; font-size:0.82em;" onclick="applyPulseVideoLink()">Attach</button>
+            </div>
+
+            <!-- Live Media Preview -->
+            <div id="pulseMediaPreview" class="pulse-preview-box">
+                <button type="button" class="pulse-preview-remove" onclick="clearPulseMedia()" title="Remove media">×</button>
+                <div id="pulsePreviewInner"></div>
+                <div id="pulseMediaStatus" style="font-size:0.78em; color:var(--accent-gold); margin-top:6px;"></div>
+            </div>
+
+            <!-- Composer Toolbar -->
+            <div class="pulse-composer-toolbar">
+                <div class="pulse-media-tools">
+                    <button type="button" class="pulse-media-btn" onclick="document.getElementById('pulsePhotoInput').click()">📷 Photo</button>
+                    <button type="button" class="pulse-media-btn" onclick="document.getElementById('pulseVideoInput').click()">🎥 Short Video</button>
+                    <button type="button" class="pulse-media-btn" onclick="togglePulseVideoLinkBar()">🔗 Video Link</button>
+                    <select id="pulseCategorySelect" style="width:auto; padding:8px 12px; font-size:0.82em; border-radius:20px; background:rgba(255,255,255,0.04); color:var(--text-light); border:1px solid var(--border-color); cursor:pointer;">
+                        <option value="Update">💡 Insight</option>
+                        <option value="Market Intel">📊 Market Intel</option>
+                        <option value="Deal Teaser">💼 Deal Teaser</option>
+                        <option value="Event Recap">🥂 Event Recap</option>
+                        <option value="Hiring / Seeking">🎯 Hiring / Seeking</option>
+                    </select>
+                </div>
+
+                <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                    <span id="pulseCharCount" style="font-size:0.75em; color:var(--secondary-slate);">0/2000</span>
+                    <select id="pulseBountySelect" style="width:auto; padding:9px 14px; font-size:0.82em; border-radius:20px; background:rgba(212,175,55,0.05); color:var(--accent-gold); border:1px dashed var(--accent-gold); font-weight:bold; cursor:pointer; min-width:170px;">
+                        <option value="0">Standard Post (Free)</option>
+                        <option value="1">🚨 1-Credit Bounty</option>
+                        <option value="3">🚨 3-Credit Bounty (Urgent)</option>
+                    </select>
+                    <button class="pulse-btn" id="btnSubmitPulse" onclick="submitPulse()" style="min-width:110px;">Post</button>
+                </div>
             </div>
         </div>
+
+        <!-- Feed Filter Tabs -->
+        <div class="pulse-filter-bar">
+            <button type="button" class="pulse-filter-btn active" id="pFilterAll" onclick="setPulseFilter('all', this)">All Updates</button>
+            <button type="button" class="pulse-filter-btn" id="pFilterMedia" onclick="setPulseFilter('media', this)">📸 Photos & Videos</button>
+            <button type="button" class="pulse-filter-btn" id="pFilterBounty" onclick="setPulseFilter('bounty', this)">🚨 Active Bounties</button>
+        </div>
+
         <div id="pulseLoading" class="loader" style="margin-top:0;">Syncing feed...</div>
         <div id="pulseFeedArea" class="pulse-feed"></div>
+    </div>
+
+    <!-- Pulse Share Modal -->
+    <div id="pulseShareModal" class="modal-overlay" style="z-index:999999;">
+        <div class="modal-content" style="max-width:400px; text-align:center;">
+            <button class="close-modal" onclick="closeModal('pulseShareModal')">×</button>
+            <h3 style="color:var(--accent-gold); margin-top:0; border:none;">Share Executive Post</h3>
+            <p id="pulseShareSnippet" style="font-size:0.85em; color:var(--secondary-slate); margin-bottom:20px; background:var(--bg-dark); padding:12px; border-radius:8px; border:1px solid var(--border-color);"></p>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <button class="btn-primary" onclick="executePulseShare('copy')">📋 Copy Post & Portal Link</button>
+                <button class="btn-outline" style="border-color:#25D366; color:#25D366;" onclick="executePulseShare('whatsapp')">💬 Share via WhatsApp</button>
+                <button class="btn-outline" style="border-color:#0A66C2; color:#38BDF8;" onclick="executePulseShare('linkedin')">💼 Share on LinkedIn</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pulse Image Lightbox -->
+    <div id="pulseLightbox" class="modal-overlay" style="z-index:9999999; background:rgba(2,8,19,0.94);" onclick="this.style.display='none'">
+        <img id="pulseLightboxImg" src="" style="max-width:92vw; max-height:88vh; border-radius:12px; border:1px solid var(--accent-gold); box-shadow:0 20px 50px rgba(0,0,0,0.9);">
     </div>
 </div> <!-- 🔥 THIS CLOSES THE PULSE TAB CONTAINER 🔥 -->
 
@@ -2898,7 +3002,16 @@ const google = { script: { run: createRunner(null, null) } };
   let trackedReferrerEmail = "";
   let vdrTrackingId = null; // 🔥 NEW: Variable to hold tracking ID
   
+let activeSessionToken = "";
+try { activeSessionToken = localStorage.getItem('asiaCeoToken') || ""; } catch(e) {}
+
+function isAllowedOrigin(origin) {
+    if (!origin) return false;
+    return origin === "https://www.asiaceo.club" || origin === "https://asiaceo.club" || origin.endsWith(".wixsite.com") || origin.endsWith(".wix.com");
+}
+
 window.addEventListener('message', function(event) { 
+    if (!isAllowedOrigin(event.origin)) return;
     // 1. Handle regular web tracking
     if(event.data && event.data.action === 'loadUrlParams') { 
         if (event.data.ref) { try { trackedReferrerEmail = atob(event.data.ref); } catch(e) {} } 
@@ -2914,7 +3027,7 @@ window.addEventListener('message', function(event) {
     if(event.data && event.data.action === 'biometricSuccess') {
         // 🔥 Pull credentials directly from the iPhone's hardware payload!
         const storedEmail = event.data.email || localStorage.getItem('cardsUserEmail');
-        const storedPass = event.data.pass || localStorage.getItem('cardsUserPass');
+        const storedPass = event.data.pass || '';
         
         if (storedEmail && storedPass) {
             document.getElementById('userEmail').value = storedEmail;
@@ -3031,11 +3144,14 @@ function initializePortal() {
     }
 
     let savedSession = null;
+    let savedToken = null;
     try {
         savedSession = localStorage.getItem('cardsUserEmail') || localStorage.getItem('asiaCeoSession');
+        savedToken = localStorage.getItem('asiaCeoToken');
     } catch(e) { console.warn("Storage restricted"); }
 
-    if (savedSession) { 
+    if (savedSession && savedToken) {
+        activeSessionToken = savedToken; 
         loggedInUser = savedSession; 
         
         // 🔥 Instant kill the splash screen to prevent flashing
@@ -3373,7 +3489,7 @@ function loadAdminAnalytics() {
         if(al) al.style.display = 'none';
         if(ac) ac.style.display = 'block'; 
         console.warn("Admin Analytics Error: " + err.message);
-    }).getAdminAnalytics(loggedInUser); 
+    }).getAdminAnalytics(activeSessionToken); 
 }
     
 function loadAdminApprovals() { 
@@ -3413,10 +3529,10 @@ function loadAdminApprovals() {
         } else { 
             alert("Failed to load approval queue."); 
         } 
-    }).getPendingApprovals(loggedInUser); 
+    }).getPendingApprovals(activeSessionToken); 
 }
 
-  function processApproval(dbName, itemId, newStatus, btn) { btn.innerText = "..."; btn.disabled = true; google.script.run.withSuccessHandler(res => { if(res.success) { btn.closest('.list-card').remove(); loadAdminAnalytics(); } else { alert("Error: " + res.error); btn.innerText = newStatus; btn.disabled = false; } }).processAdminApproval(loggedInUser, dbName, itemId, newStatus); }
+  function processApproval(dbName, itemId, newStatus, btn) { btn.innerText = "..."; btn.disabled = true; google.script.run.withSuccessHandler(res => { if(res.success) { btn.closest('.list-card').remove(); loadAdminAnalytics(); } else { alert("Error: " + res.error); btn.innerText = newStatus; btn.disabled = false; } }).processAdminApproval(activeSessionToken, dbName, itemId, newStatus); }
   
    function attemptLogin() { 
     const e = document.getElementById('userEmail').value.trim();
@@ -3454,14 +3570,15 @@ function handleLoginResponse(res) {
 
         // 🔥 HIGH PRIORITY FIX: Always save session identity, even if Remember Me is off, so navigating away from verifyID doesn't kill the session.
         try {
-            localStorage.setItem('asiaCeoSession', loggedInUser); // Immutable session lock
+            activeSessionToken = res.sessionToken || "";
+            localStorage.setItem('asiaCeoSession', loggedInUser);
+            if (activeSessionToken) localStorage.setItem('asiaCeoToken', activeSessionToken);
+            localStorage.removeItem('cardsUserPass');
             
             if (document.getElementById('rememberMe').checked) { 
                 localStorage.setItem('cardsUserEmail', loggedInUser); 
-                localStorage.setItem('cardsUserPass', document.getElementById('userPassword').value);
             } else {
                 localStorage.removeItem('cardsUserEmail'); 
-                localStorage.removeItem('cardsUserPass');
             }
         } catch(e) {
             console.warn("iOS storage blocked, continuing...");
@@ -3561,7 +3678,7 @@ function handleLoginResponse(res) {
 }
 
   function showLoginError(msg) { document.getElementById('loginError').innerText = msg; document.getElementById('loginError').style.display = 'block'; }
-  function signOut() { localStorage.removeItem('cardsUserEmail'); localStorage.removeItem('cardsUserPass'); window.top.location.href = "https://www.asiaceo.net"; }
+  function signOut() { activeSessionToken = ''; localStorage.removeItem('asiaCeoToken'); localStorage.removeItem('asiaCeoSession'); localStorage.removeItem('cardsUserEmail'); localStorage.removeItem('cardsUserPass'); window.top.location.href = "https://www.asiaceo.net"; }
   
 function fetchExecutiveData() {
     const email = document.getElementById('regAutoFillEmail').value.trim();
@@ -3725,10 +3842,13 @@ function verifyOTP() {
             // Provide a secure fallback password for OTP users so the biometric bridge accepts the save request
             const userPass = document.getElementById('userPassword').value || "BIOMETRIC_AUTH_OTP";
 
-            // Save to local storage for auto-login
+            // Save signed session token to local storage (never plaintext password)
             try {
+                activeSessionToken = res.sessionToken || "";
+                if (activeSessionToken) localStorage.setItem('asiaCeoToken', activeSessionToken);
+                localStorage.setItem('asiaCeoSession', loggedInUser);
                 localStorage.setItem('cardsUserEmail', loggedInUser); 
-                localStorage.setItem('cardsUserPass', userPass);
+                localStorage.removeItem('cardsUserPass');
             } catch(e) {
                 console.warn("iOS storage blocked");
             }
@@ -3924,17 +4044,17 @@ function renderCards(data, containerId, showCheckboxes) {
                     <div class="avatar" style="padding:0; overflow:hidden;">${avatarHtml}</div>
                     <div class="card-title">
                         ${vouchDisplay}
-                        <h4 style="margin:0 0 4px 0; font-size:1.15em; display:flex; align-items:center; gap:6px;">${item.company} ${badge}</h4>
-                        <p style="margin:0; font-size:0.9em; font-weight:600;">${safeFirst} ${safeLast}</p>
-                        <p style="margin:0; font-size:0.85em;">${item.title} • ${item.country}</p>
+                        <h4 style="margin:0 0 4px 0; font-size:1.15em; display:flex; align-items:center; gap:6px;">${escapeHTML(item.company)} ${badge}</h4>
+                        <p style="margin:0; font-size:0.9em; font-weight:600;">${escapeHTML(safeFirst)} ${escapeHTML(safeLast)}</p>
+                        <p style="margin:0; font-size:0.85em;">${escapeHTML(item.title)} • ${escapeHTML(item.country)}</p>
                     </div>
                 </div>
                 ${aiDisplay}
                 <div class="card-body">
-                    <div class="card-tag"><strong>Industry:</strong> ${item.industry}</div>
-                    <div class="card-tag"><strong>Expertise:</strong> ${item.expertise}</div>
-                    <div class="card-tag"><strong>Looking For:</strong> ${item.lookingFor}</div>
-                    <div class="card-tag"><strong>Company Size:</strong> ${cSize}</div>
+                    <div class="card-tag"><strong>Industry:</strong> ${escapeHTML(item.industry)}</div>
+                    <div class="card-tag"><strong>Expertise:</strong> ${escapeHTML(item.expertise)}</div>
+                    <div class="card-tag"><strong>Looking For:</strong> ${escapeHTML(item.lookingFor)}</div>
+                    <div class="card-tag"><strong>Company Size:</strong> ${escapeHTML(cSize)}</div>
                 </div>
             </div>
             ${!showCheckboxes ? actionHtml : ''}
@@ -4118,7 +4238,7 @@ function renderDealCards(deals, containerId) {
     deals.forEach(deal => { 
         const card = document.createElement('div'); 
         card.className = 'profile-card'; 
-        card.innerHTML = `<div style="cursor: pointer;" onclick="silentLogView('Deal', '${deal.dealId || deal._id}', '${escape(deal.posterEmail)}')"><div class="deal-badge">${deal.type}</div><h4 style="margin: 0 0 10px 0; font-size: 1.1em; line-height: 1.3;">${deal.title}</h4><div class="card-tag"><strong>Industry:</strong> ${deal.industry}</div><div class="card-tag"><strong>Geography:</strong> ${deal.geo}</div><div class="card-tag"><strong>Size/Value:</strong> ${deal.size || "Undisclosed"}</div><hr style="border: 0; border-top: 1px solid var(--border-color); margin: 15px 0;"><div class="deal-desc" style="white-space: pre-line;">${deal.aiSummary || deal.desc}</div></div><div style="display:flex; gap:10px; width:100%; margin-top:15px; align-items: stretch;"><button class="btn-primary" style="flex:1; background:var(--accent-gold); color:#000; box-shadow:0 4px 15px rgba(212, 175, 55, 0.2);" onclick="openNDAModal('${escape(JSON.stringify(deal))}')">🔓 Unlock VDR (Sign NDA)</button><button class="icon-btn" style="border:1px solid var(--accent-gold); color:var(--accent-gold);" onclick="toggleBookmark('Deal', '${escape(JSON.stringify(deal))}', this)" title="Save to Bookmarks">🔖</button><button class="icon-btn" style="border:1px solid var(--secondary-slate); color:var(--secondary-slate);" onclick="generatePDF('Deal', '${escape(JSON.stringify(deal))}')" title="Export PDF Brief">📄</button></div>`; 
+        card.innerHTML = `<div style="cursor: pointer;" onclick="silentLogView('Deal', '${deal.dealId || deal._id}', '${escape(deal.posterEmail)}')"><div class="deal-badge">${escapeHTML(deal.type)}</div><h4 style="margin: 0 0 10px 0; font-size: 1.1em; line-height: 1.3;">${escapeHTML(deal.title)}</h4><div class="card-tag"><strong>Industry:</strong> ${escapeHTML(deal.industry)}</div><div class="card-tag"><strong>Geography:</strong> ${escapeHTML(deal.geo)}</div><div class="card-tag"><strong>Size/Value:</strong> ${escapeHTML(deal.size || "Undisclosed")}</div><hr style="border: 0; border-top: 1px solid var(--border-color); margin: 15px 0;"><div class="deal-desc" style="white-space: pre-line;">${escapeHTML(deal.aiSummary || deal.desc)}</div></div><div style="display:flex; gap:10px; width:100%; margin-top:15px; align-items: stretch;"><button class="btn-primary" style="flex:1; background:var(--accent-gold); color:#000; box-shadow:0 4px 15px rgba(212, 175, 55, 0.2);" onclick="openNDAModal('${escape(JSON.stringify(deal))}')">🔓 Unlock VDR (Sign NDA)</button><button class="icon-btn" style="border:1px solid var(--accent-gold); color:var(--accent-gold);" onclick="toggleBookmark('Deal', '${escape(JSON.stringify(deal))}', this)" title="Save to Bookmarks">🔖</button><button class="icon-btn" style="border:1px solid var(--secondary-slate); color:var(--secondary-slate);" onclick="generatePDF('Deal', '${escape(JSON.stringify(deal))}')" title="Export PDF Brief">📄</button></div>`; 
         container.appendChild(card); 
     }); 
 }
@@ -4304,7 +4424,7 @@ function openChat(email, name) {
             } else {
                 res.messages.forEach(m => {
                     let isMe = (m.senderEmail.toLowerCase() === loggedInUser.toLowerCase());
-                    html += `<div class="chat-bubble ${isMe ? 'chat-sent' : 'chat-received'}">${m.messageText}</div>`;
+                    html += `<div class="chat-bubble ${isMe ? 'chat-sent' : 'chat-received'}">${escapeHTML(m.messageText)}</div>`;
                 });
             }
             document.getElementById('chatMessages').innerHTML = html;
@@ -4345,7 +4465,7 @@ function sendChatMessage() {
     const emptyState = cm.querySelector('.empty-state');
     if(emptyState) emptyState.remove();
     
-    cm.innerHTML += `<div class="chat-bubble chat-sent" style="opacity:0.7;">${text}</div>`;
+    cm.innerHTML += `<div class="chat-bubble chat-sent" style="opacity:0.7;">${escapeHTML(text)}</div>`;
     cm.scrollTop = cm.scrollHeight;
     input.value = '';
     
@@ -4602,8 +4722,11 @@ function requestAccountDeletion() {
             google.script.run.withSuccessHandler(res => {
                 if(res && res.success) {
                     // 4. INSTANT LOGOUT & REDIRECT
+                    localStorage.removeItem('asiaCeoToken');
+                    localStorage.removeItem('asiaCeoSession');
                     localStorage.removeItem('cardsUserEmail'); 
                     localStorage.removeItem('cardsUserPass'); 
+                    activeSessionToken = "";
                     loggedInUser = "";
                     
                     document.getElementById('dashboardView').style.display = 'none';
@@ -5149,9 +5272,155 @@ function requestMeetup(id, ownerEmail, destination, btn) {
 }
 
 
+
 function submitTravelForm() { const err = document.getElementById('travelError'); err.style.display = 'none'; const msg = document.getElementById('travelMsg'); msg.style.display = 'none'; const data = { destination: document.getElementById('travDest').value.trim(), arrivalDate: document.getElementById('travArrDate').value, departureDate: document.getElementById('travDepDate').value, availability: document.getElementById('travAvail').value, description: document.getElementById('travDesc').value.trim() }; if(!data.destination || !data.arrivalDate || !data.departureDate || !data.description) { err.innerText = "Please fill in all required fields."; err.style.display = 'block'; return; } if (new Date(data.arrivalDate) > new Date(data.departureDate)) { err.innerText = "Departure date cannot be before arrival date."; err.style.display = 'block'; return; } document.getElementById('btnSubmitTravel').disabled = true; document.getElementById('postTravLoading').style.display = 'block'; google.script.run.withSuccessHandler(res => { document.getElementById('btnSubmitTravel').disabled = false; document.getElementById('postTravLoading').style.display = 'none'; if(res.success) { msg.innerText = "Travel plan posted successfully! Other members can now request meetups with you."; msg.style.display = 'block'; ['travDest', 'travArrDate', 'travDepDate', 'travDesc'].forEach(id => document.getElementById(id).value = ''); } else { err.innerText = res.error || "Failed to post travel plan."; err.style.display = 'block'; } }).withFailureHandler(error => { document.getElementById('btnSubmitTravel').disabled = false; document.getElementById('postTravLoading').style.display = 'none'; err.innerText = "Backend Error: " + error.message; err.style.display = 'block'; }).submitTravelPlan(data, loggedInUser); }
 
-// 3. Updated Feed Rendering Engine
+// ==========================================================
+// SOCIAL LIVE PULSE ENGINE (PHOTOS, SHORT VIDEOS, LIKES, COMMENTS, SHARES)
+// ==========================================================
+let allPulsePostsCache = [];
+let currentPulseFilter = 'all';
+let pendingPulseMedia = { type: 'none', file: null, base64Fallback: '', url: '' };
+let activeSharePost = { id: '', author: '', text: '' };
+
+function togglePulseVideoLinkBar() {
+    const bar = document.getElementById('pulseVideoLinkBar');
+    bar.style.display = (bar.style.display === 'flex') ? 'none' : 'flex';
+}
+
+function parseVideoEmbedUrl(url) {
+    if (!url) return null;
+    let ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+    if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}`;
+    let vimeoMatch = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    if (vimeoMatch) return `https://player.vimeo.com/video/${vimeoMatch[1]}`;
+    return null;
+}
+
+function applyPulseVideoLink() {
+    const rawUrl = document.getElementById('pulseVideoUrlInput').value.trim();
+    if (!rawUrl) return;
+    const embedUrl = parseVideoEmbedUrl(rawUrl);
+    const previewBox = document.getElementById('pulseMediaPreview');
+    const inner = document.getElementById('pulsePreviewInner');
+    const status = document.getElementById('pulseMediaStatus');
+
+    if (embedUrl) {
+        pendingPulseMedia = { type: 'embed', file: null, base64Fallback: '', url: embedUrl };
+        inner.innerHTML = `<div class="pulse-embed-wrap"><iframe src="${embedUrl}" allowfullscreen></iframe></div>`;
+        status.innerText = "Video embed ready to post.";
+        previewBox.style.display = 'block';
+        document.getElementById('pulseVideoLinkBar').style.display = 'none';
+    } else if (/\.(mp4|webm|mov)(\?.*)?$/i.test(rawUrl)) {
+        pendingPulseMedia = { type: 'video', file: null, base64Fallback: '', url: rawUrl };
+        inner.innerHTML = `<video src="${escapeHTML(rawUrl)}" controls playsinline></video>`;
+        status.innerText = "Direct video link ready to post.";
+        previewBox.style.display = 'block';
+        document.getElementById('pulseVideoLinkBar').style.display = 'none';
+    } else {
+        alert("Please paste a valid YouTube, Vimeo, or direct .mp4/.webm video URL.");
+    }
+}
+
+function handlePulsePhotoSelect(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    if (file.size > 10 * 1024 * 1024) {
+        alert("Photo must be under 10 MB.");
+        event.target.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+            const maxDim = 1080;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+                if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+                else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+
+            const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+            canvas.toBlob(blob => {
+                const compressedFile = new File([blob], (file.name || 'photo.jpg').replace(/\.[^.]+$/, '.jpg'), { type: 'image/jpeg' });
+                pendingPulseMedia = { type: 'image', file: compressedFile, base64Fallback: compressedDataUrl, url: '' };
+                document.getElementById('pulsePreviewInner').innerHTML = `<img src="${compressedDataUrl}" alt="Preview">`;
+                document.getElementById('pulseMediaStatus').innerText = `Photo ready (${Math.round(compressedFile.size / 1024)} KB compressed)`;
+                document.getElementById('pulseMediaPreview').style.display = 'block';
+            }, 'image/jpeg', 0.78);
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+function handlePulseVideoSelect(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    if (file.size > 10 * 1024 * 1024) {
+        alert("Short videos must be 10 MB or smaller (approx. 15–45 seconds). For longer videos, use '🔗 Video Link' with YouTube or Vimeo.");
+        event.target.value = "";
+        return;
+    }
+
+    const objUrl = URL.createObjectURL(file);
+    pendingPulseMedia = { type: 'video', file: file, base64Fallback: '', url: '' };
+    document.getElementById('pulsePreviewInner').innerHTML = `<video src="${objUrl}" controls playsinline></video>`;
+    document.getElementById('pulseMediaStatus').innerText = `Short video ready (${(file.size / (1024 * 1024)).toFixed(1)} MB) — will upload to Wix Media Manager on post.`;
+    document.getElementById('pulseMediaPreview').style.display = 'block';
+}
+
+function clearPulseMedia() {
+    pendingPulseMedia = { type: 'none', file: null, base64Fallback: '', url: '' };
+    document.getElementById('pulsePhotoInput').value = '';
+    document.getElementById('pulseVideoInput').value = '';
+    document.getElementById('pulseVideoUrlInput').value = '';
+    document.getElementById('pulsePreviewInner').innerHTML = '';
+    document.getElementById('pulseMediaStatus').innerText = '';
+    document.getElementById('pulseMediaPreview').style.display = 'none';
+}
+
+function uploadPulseMediaFile(file) {
+    return new Promise((resolve, reject) => {
+        google.script.run.withSuccessHandler(async res => {
+            if (!res || !res.success || !res.uploadUrl) {
+                reject(new Error((res && res.error) || "Could not get upload URL."));
+                return;
+            }
+            try {
+                const sep = res.uploadUrl.includes('?') ? '&' : '?';
+                const putUrl = `${res.uploadUrl}${sep}filename=${encodeURIComponent(res.fileName || file.name)}`;
+                const uploadResp = await fetch(putUrl, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': file.type || 'application/octet-stream' },
+                    body: file
+                });
+                if (!uploadResp.ok) throw new Error("Upload HTTP " + uploadResp.status);
+                const json = await uploadResp.json();
+                const finalUrl = (json && json.file && json.file.url) ? json.file.url : (json && json.url ? json.url : "");
+                if (!finalUrl) throw new Error("No media URL returned by Wix.");
+                resolve(finalUrl);
+            } catch (err) {
+                reject(err);
+            }
+        }).withFailureHandler(err => {
+            reject(new Error(err.message || "Backend upload init failed."));
+        }).getPulseMediaUploadUrl(file.type || 'application/octet-stream', file.name || 'media', loggedInUser);
+    });
+}
+
+function setPulseFilter(filterType, btn) {
+    currentPulseFilter = filterType;
+    document.querySelectorAll('.pulse-filter-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderPulseFeedList();
+}
+
 function loadPulseFeed() { 
     document.getElementById('pulseLoading').style.display = 'block'; 
     const feedArea = document.getElementById('pulseFeedArea'); 
@@ -5159,124 +5428,365 @@ function loadPulseFeed() {
     
     google.script.run.withSuccessHandler(res => { 
         document.getElementById('pulseLoading').style.display = 'none'; 
-        
         if (!res || !res.updates || res.updates.length === 0) { 
-            feedArea.innerHTML = '<div class="empty-state">No intel posted yet. Be the first to share an insight!</div>'; 
+            allPulsePostsCache = [];
+            feedArea.innerHTML = '<div class="empty-state">No intel posted yet. Be the first to share an insight, photo, or short video!</div>'; 
             return; 
         } 
-        
-        res.updates.forEach(u => { 
-            const card = document.createElement('div'); 
-            card.className = 'pulse-card'; 
-            
-            let actionHtml = ''; 
-            let actionText = '💬 Message';
-            
-            let bountyHtml = '';
-            
-            // Generate glowing red border and countdown if bounty is active
-            if (u.isBounty) {
-                if (u.bountyStatus === 'Active' && u.bountyExpiry) {
-                    let expiryTime = new Date(u.bountyExpiry).getTime();
-                    if (expiryTime - new Date().getTime() > 0) {
-                        card.style.borderColor = '#EF4444';
-                        card.style.boxShadow = '0 0 15px rgba(239, 68, 68, 0.15)';
-                        
-                        bountyHtml = `
-                            <div class="bounty-box" style="background: rgba(239, 68, 68, 0.1); border: 1px solid #EF4444; padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; display:flex; justify-content:space-between; align-items:center;">
-                                <span class="bounty-label" style="color:#EF4444; font-weight:bold; font-size:0.85em; letter-spacing:1px;">🚨 ${u.bountyAmount} CREDIT BOUNTY</span>
-                                <span class="bounty-timer" data-expiry="${u.bountyExpiry}" style="color:#FCA5A5; font-family:monospace; font-weight:bold; font-size:0.9em;">Calculating...</span>
-                            </div>
-                        `;
-                    }
-                }
-
-                // 🔥 ESCROW UI FIX: Handles claiming, releasing, and locked states
-                if (u.bountyStatus === 'Active' && (u.email || "").toLowerCase() !== loggedInUser.toLowerCase()) {
-                    // 🔥 GRAMMAR FIX: Dynamically adds 's' for plurals
-                    actionText = `🤝 Claim ${u.bountyAmount} Credit${u.bountyAmount > 1 ? 's' : ''}`;
-                    // 🔥 ENCODING FIX: Safely wrap name parsing
-                    let safeName = "";
-                    try { safeName = decodeURIComponent(escape(u.name || 'Executive')); } catch(e) { safeName = "Executive"; }
-                    actionHtml = `<div class="pulse-action"><button class="pulse-action-btn" style="border-color:#EF4444; background:#EF4444; color:#fff; font-weight:bold;" onclick="claimIntroBounty('${u.id}', '${escape(u.email)}', '${escape(safeName)}')">${actionText}</button></div>`; 
-                } else if (u.bountyStatus === 'In Progress' && (u.email || "").toLowerCase() === loggedInUser.toLowerCase()) {
-                    // Original poster sees the Release Points button
-                    actionHtml = `<div class="pulse-action"><button class="pulse-action-btn" style="border-color:#10B981; background:#10B981; color:#fff; font-weight:bold;" onclick="confirmBountyRelease('${u.id}')">Release ${u.bountyAmount} Points</button></div>`;
-                } else if (u.bountyStatus === 'In Progress') {
-                    // Others see it is locked
-                    bountyHtml = `<div style="color:#D4AF37; font-size:0.85em; margin-bottom:10px; font-weight:bold;">🔒 Intro in Progress</div>`;
-                    actionHtml = `<div class="pulse-action"><button class="pulse-action-btn" disabled style="opacity: 0.5; cursor: not-allowed;">Locked</button></div>`;
-                } else if (u.bountyStatus === 'Completed') {
-                    bountyHtml = `<div style="color:#10B981; font-size:0.85em; margin-bottom:10px; font-weight:bold;">✅ Bounty Paid</div>`;
-                    actionHtml = ''; // No action needed once paid
-                }
-            } 
-            
-            // Standard message button for non-bounty posts
-            if (!actionHtml && (u.email || "").toLowerCase() !== loggedInUser.toLowerCase()) { 
-                // 🔥 ENCODING FIX: Apply to standard messages too
-                let safeName = "Executive";
-                try { safeName = decodeURIComponent(escape(u.name || 'Executive')); } catch(e) {}
-                let safeEmail = escape(u.email); 
-                actionHtml = `<div class="pulse-action"><button class="pulse-action-btn" onclick="openChat('${safeEmail}', '${escape(safeName)}')">${actionText}</button></div>`; 
-            } 
-
-            let displayTime = "Recently";
-            if (u.time) {
-                let localD = new Date(u.time);
-                if (!isNaN(localD.getTime())) {
-                    displayTime = localD.toLocaleDateString() + " " + localD.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-                } else {
-                    displayTime = u.time;
-                }
-            }
-
-            const avatarHtml = u.profilePic 
-                ? `<img src="${u.profilePic}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">` 
-                : u.initials;
-                
-            // 🔥 ENCODING FIX: Safely render the name in the header
-            let displayHeaderName = "Executive";
-            try { displayHeaderName = decodeURIComponent(escape(u.name || 'Executive')); } catch(e) {}
-
-            card.innerHTML = `<div class="pulse-avatar" style="padding:0; overflow:hidden;">${avatarHtml}</div><div class="pulse-content"><div class="pulse-header"><div><p class="pulse-name">${displayHeaderName}</p><p class="pulse-title">${u.title} at ${u.company}</p></div><div class="pulse-time">${displayTime}</div></div>${bountyHtml}<p class="pulse-text">${escapeHTML(u.text)}</p>${actionHtml}</div>`;
-            
-            feedArea.appendChild(card); 
-        });
+        allPulsePostsCache = res.updates;
+        renderPulseFeedList();
     }).withFailureHandler(err => {
         document.getElementById('pulseLoading').style.display = 'none';
-        feedArea.innerHTML = `<div class="error-msg" style="display:block;">Failed to load feed: ${err.message}</div>`;
+        feedArea.innerHTML = `<div class="error-msg" style="display:block;">Failed to load feed: ${escapeHTML(err.message)}</div>`;
     }).getPulseUpdates(Date.now());
 }
-    
-// 1. Updated Submission Handler
-function submitPulse() { 
+
+function renderPulseFeedList() {
+    const feedArea = document.getElementById('pulseFeedArea');
+    feedArea.innerHTML = '';
+
+    let filtered = allPulsePostsCache;
+    if (currentPulseFilter === 'media') {
+        filtered = allPulsePostsCache.filter(u => u.mediaUrl && u.mediaType && u.mediaType !== 'none');
+    } else if (currentPulseFilter === 'bounty') {
+        filtered = allPulsePostsCache.filter(u => u.isBounty && u.bountyStatus === 'Active');
+    }
+
+    if (filtered.length === 0) {
+        feedArea.innerHTML = '<div class="empty-state">No posts match this filter yet.</div>';
+        return;
+    }
+
+    const myEmailLower = (loggedInUser || '').toLowerCase();
+
+    filtered.forEach(u => { 
+        const card = document.createElement('div'); 
+        card.className = 'pulse-card'; 
+        card.id = 'pulseCard_' + u.id;
+
+        let bountyHtml = '';
+        let bountyActionBtn = '';
+
+        if (u.isBounty) {
+            if (u.bountyStatus === 'Active' && u.bountyExpiry) {
+                let expiryTime = new Date(u.bountyExpiry).getTime();
+                if (expiryTime - new Date().getTime() > 0) {
+                    card.style.borderColor = '#EF4444';
+                    card.style.boxShadow = '0 0 15px rgba(239, 68, 68, 0.15)';
+                    bountyHtml = `
+                        <div class="bounty-box" style="background: rgba(239, 68, 68, 0.1); border: 1px solid #EF4444; padding: 8px 12px; border-radius: 8px; display:flex; justify-content:space-between; align-items:center;">
+                            <span class="bounty-label" style="color:#EF4444; font-weight:bold; font-size:0.85em; letter-spacing:1px;">🚨 ${u.bountyAmount} CREDIT BOUNTY</span>
+                            <span class="bounty-timer" data-expiry="${u.bountyExpiry}" style="color:#FCA5A5; font-family:monospace; font-weight:bold; font-size:0.9em;">Calculating...</span>
+                        </div>`;
+                }
+            }
+            if (u.bountyStatus === 'Active' && (u.email || "").toLowerCase() !== myEmailLower) {
+                let safeName = u.name || 'Executive';
+                try { safeName = decodeURIComponent(escape(safeName)); } catch(e) {}
+                bountyActionBtn = `<button class="pulse-social-btn" style="background:#EF4444; color:#fff;" onclick="claimIntroBounty('${u.id}', '${escape(u.email)}', '${escape(safeName)}')">🤝 Claim ${u.bountyAmount} Credit${u.bountyAmount > 1 ? 's' : ''}</button>`;
+            } else if (u.bountyStatus === 'In Progress' && (u.email || "").toLowerCase() === myEmailLower) {
+                bountyActionBtn = `<button class="pulse-social-btn" style="background:#10B981; color:#fff;" onclick="confirmBountyRelease('${u.id}')">✅ Release ${u.bountyAmount} Pts</button>`;
+            } else if (u.bountyStatus === 'In Progress') {
+                bountyHtml = `<div style="color:#D4AF37; font-size:0.85em; font-weight:bold;">🔒 Intro in Progress</div>`;
+            } else if (u.bountyStatus === 'Completed') {
+                bountyHtml = `<div style="color:#10B981; font-size:0.85em; font-weight:bold;">✅ Bounty Paid</div>`;
+            }
+        }
+
+        let displayTime = "Recently";
+        if (u.time) {
+            let localD = new Date(u.time);
+            if (!isNaN(localD.getTime())) {
+                displayTime = localD.toLocaleDateString() + " " + localD.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            }
+        }
+
+        const avatarHtml = u.profilePic 
+            ? `<img src="${u.profilePic}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">` 
+            : escapeHTML(u.initials || 'EX');
+
+        let displayHeaderName = u.name || 'Executive';
+        try { displayHeaderName = decodeURIComponent(escape(displayHeaderName)); } catch(e) {}
+
+        // Build Media Block (Photo, Short Video, or Embed)
+        let mediaHtml = '';
+        if (u.mediaUrl) {
+            if (u.mediaType === 'image') {
+                mediaHtml = `<div class="pulse-media-wrap"><img src="${escapeHTML(u.mediaUrl)}" loading="lazy" alt="Post photo" onclick="openPulseLightbox(this.src)"></div>`;
+            } else if (u.mediaType === 'video') {
+                mediaHtml = `<div class="pulse-media-wrap"><video src="${escapeHTML(u.mediaUrl)}" controls playsinline preload="metadata"></video></div>`;
+            } else if (u.mediaType === 'embed') {
+                mediaHtml = `<div class="pulse-media-wrap"><div class="pulse-embed-wrap"><iframe src="${escapeHTML(u.mediaUrl)}" allowfullscreen loading="lazy"></iframe></div></div>`;
+            }
+        }
+
+        const likedBy = Array.isArray(u.likedBy) ? u.likedBy.map(e => e.toLowerCase()) : [];
+        const isLiked = likedBy.includes(myEmailLower);
+        const likeCount = u.likeCount || likedBy.length || 0;
+        const comments = Array.isArray(u.comments) ? u.comments : [];
+        const shareCount = u.shareCount || 0;
+
+        let commentsListHtml = '';
+        comments.forEach(c => {
+            commentsListHtml += buildPulseCommentHtml(c);
+        });
+
+        let directMsgBtn = '';
+        if (!bountyActionBtn && (u.email || "").toLowerCase() !== myEmailLower) {
+            directMsgBtn = `<button class="pulse-social-btn" onclick="openChat('${escape(u.email)}', '${escape(displayHeaderName)}')">✉️ Message</button>`;
+        }
+
+        const categoryBadge = u.category && u.category !== 'Update'
+            ? `<span class="pulse-category-pill">${escapeHTML(u.category)}</span>`
+            : '';
+
+        card.innerHTML = `
+            <div class="pulse-card-top">
+                <div class="pulse-avatar" style="padding:0; overflow:hidden;">${avatarHtml}</div>
+                <div style="flex:1; min-width:0;">
+                    <div class="pulse-header" style="margin-bottom:2px;">
+                        <p class="pulse-name">${escapeHTML(displayHeaderName)} ${categoryBadge}</p>
+                        <div class="pulse-time">${displayTime}</div>
+                    </div>
+                    <p class="pulse-title">${escapeHTML(u.title || 'Executive')}${u.company ? ' at ' + escapeHTML(u.company) : ''}</p>
+                </div>
+            </div>
+            ${bountyHtml}
+            ${u.text ? `<p class="pulse-text" style="white-space:pre-wrap;">${escapeHTML(u.text)}</p>` : ''}
+            ${mediaHtml}
+            <div class="pulse-stats-row">
+                <span id="pulseLikeStat_${u.id}">${likeCount > 0 ? '👍 ' + likeCount + (likeCount === 1 ? ' Like' : ' Likes') : 'Be the first to like this'}</span>
+                <span style="cursor:pointer;" onclick="togglePulseComments('${u.id}')"><span id="pulseCmtStat_${u.id}">${comments.length} ${comments.length === 1 ? 'Comment' : 'Comments'}</span> • <span id="pulseShareStat_${u.id}">${shareCount} ${shareCount === 1 ? 'Share' : 'Shares'}</span></span>
+            </div>
+            <div class="pulse-social-bar">
+                <button class="pulse-social-btn ${isLiked ? 'liked' : ''}" id="pulseLikeBtn_${u.id}" onclick="handlePulseLike('${u.id}')">${isLiked ? '👍 Liked' : '👍 Like'}</button>
+                <button class="pulse-social-btn" onclick="togglePulseComments('${u.id}')">💬 Comment</button>
+                <button class="pulse-social-btn" onclick="openPulseShareModal('${u.id}')">↗️ Share</button>
+                ${bountyActionBtn || directMsgBtn}
+            </div>
+            <div class="pulse-comments-box" id="pulseCommentsBox_${u.id}">
+                <div class="pulse-comment-list" id="pulseCommentList_${u.id}">
+                    ${commentsListHtml || '<div style="font-size:0.82em; color:var(--secondary-slate); text-align:center; padding:8px;">No comments yet. Start the discussion!</div>'}
+                </div>
+                <div class="pulse-comment-input-row">
+                    <input type="text" id="pulseCommentInput_${u.id}" placeholder="Write a comment..." maxlength="600" onkeypress="if(event.key==='Enter') submitPulseComment('${u.id}')">
+                    <button class="btn-primary" id="pulseCommentBtn_${u.id}" onclick="submitPulseComment('${u.id}')">Reply</button>
+                </div>
+            </div>
+        `;
+        feedArea.appendChild(card); 
+    });
+}
+
+function buildPulseCommentHtml(c) {
+    const av = c.profilePic
+        ? `<img src="${c.profilePic}" style="width:100%; height:100%; object-fit:cover;">`
+        : escapeHTML(c.initials || 'EX');
+    let tStr = 'Just now';
+    if (c.time) {
+        let d = new Date(c.time);
+        if (!isNaN(d.getTime())) tStr = d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+    }
+    return `
+        <div class="pulse-comment-item">
+            <div class="pulse-comment-avatar">${av}</div>
+            <div class="pulse-comment-bubble">
+                <div class="pulse-comment-meta">
+                    <span class="pulse-comment-author">${escapeHTML(c.name || 'Executive')} <span style="font-weight:400; color:var(--secondary-slate);">• ${escapeHTML(c.company || c.title || '')}</span></span>
+                    <span class="pulse-comment-time">${tStr}</span>
+                </div>
+                <p class="pulse-comment-text">${escapeHTML(c.text || '')}</p>
+            </div>
+        </div>`;
+}
+
+function openPulseLightbox(src) {
+    document.getElementById('pulseLightboxImg').src = src;
+    document.getElementById('pulseLightbox').style.display = 'flex';
+}
+
+function handlePulseLike(postId) {
+    const post = allPulsePostsCache.find(p => p.id === postId);
+    const btn = document.getElementById('pulseLikeBtn_' + postId);
+    const stat = document.getElementById('pulseLikeStat_' + postId);
+    if (!post || !btn) return;
+
+    const myEmailLower = (loggedInUser || '').toLowerCase();
+    let likedBy = Array.isArray(post.likedBy) ? post.likedBy.map(e => e.toLowerCase()) : [];
+    const wasLiked = likedBy.includes(myEmailLower);
+
+    // Optimistic UI update
+    if (wasLiked) {
+        likedBy = likedBy.filter(e => e !== myEmailLower);
+        btn.classList.remove('liked');
+        btn.innerText = '👍 Like';
+    } else {
+        likedBy.push(myEmailLower);
+        btn.classList.add('liked');
+        btn.innerText = '👍 Liked';
+    }
+    post.likedBy = likedBy;
+    post.likeCount = likedBy.length;
+    if (stat) stat.innerText = post.likeCount > 0 ? `👍 ${post.likeCount} ${post.likeCount === 1 ? 'Like' : 'Likes'}` : 'Be the first to like this';
+
+    google.script.run.withSuccessHandler(res => {
+        if (res && res.success) {
+            post.likeCount = res.likeCount;
+            if (stat) stat.innerText = res.likeCount > 0 ? `👍 ${res.likeCount} ${res.likeCount === 1 ? 'Like' : 'Likes'}` : 'Be the first to like this';
+        }
+    }).togglePulseLike(postId, loggedInUser);
+}
+
+function togglePulseComments(postId) {
+    const box = document.getElementById('pulseCommentsBox_' + postId);
+    if (!box) return;
+    box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+    if (box.style.display === 'block') {
+        const inp = document.getElementById('pulseCommentInput_' + postId);
+        if (inp) inp.focus();
+    }
+}
+
+function submitPulseComment(postId) {
+    const inp = document.getElementById('pulseCommentInput_' + postId);
+    const btn = document.getElementById('pulseCommentBtn_' + postId);
+    const text = (inp.value || '').trim();
+    if (!text) return;
+
+    btn.disabled = true;
+    btn.innerText = '...';
+
+    google.script.run.withSuccessHandler(res => {
+        btn.disabled = false;
+        btn.innerText = 'Reply';
+        if (res && res.success && res.comment) {
+            inp.value = '';
+            const post = allPulsePostsCache.find(p => p.id === postId);
+            if (post) {
+                if (!Array.isArray(post.comments)) post.comments = [];
+                post.comments.push(res.comment);
+            }
+            const list = document.getElementById('pulseCommentList_' + postId);
+            if (list) {
+                if (list.innerText.includes('No comments yet')) list.innerHTML = '';
+                list.insertAdjacentHTML('beforeend', buildPulseCommentHtml(res.comment));
+                list.scrollTop = list.scrollHeight;
+            }
+            const stat = document.getElementById('pulseCmtStat_' + postId);
+            if (stat) stat.innerText = `${res.commentCount} ${res.commentCount === 1 ? 'Comment' : 'Comments'}`;
+        } else {
+            alert((res && res.error) || "Could not post comment.");
+        }
+    }).withFailureHandler(err => {
+        btn.disabled = false;
+        btn.innerText = 'Reply';
+        alert("Comment Error: " + err.message);
+    }).addPulseComment(postId, text, loggedInUser);
+}
+
+function openPulseShareModal(postId) {
+    const post = allPulsePostsCache.find(p => p.id === postId);
+    if (!post) return;
+    activeSharePost = {
+        id: postId,
+        author: post.name || 'ASIA CEO Member',
+        text: (post.text || '').substring(0, 180)
+    };
+    document.getElementById('pulseShareSnippet').innerText = `"${activeSharePost.text}${post.text && post.text.length > 180 ? '...' : ''}" — ${activeSharePost.author}`;
+    openModal('pulseShareModal');
+}
+
+function executePulseShare(channel) {
+    const shareMsg = `${activeSharePost.author} on ASIA CEO COMMUNITY:
+"${activeSharePost.text}"
+
+Join the executive network: https://www.asiaceo.club`;
+    if (channel === 'copy') {
+        navigator.clipboard.writeText(shareMsg).then(() => alert("Post copied to clipboard!"));
+    } else if (channel === 'whatsapp') {
+        window.open(`https://wa.me/?text=${encodeURIComponent(shareMsg)}`, '_blank');
+    } else if (channel === 'linkedin') {
+        window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent('https://www.asiaceo.club')}`, '_blank');
+    }
+    closeModal('pulseShareModal');
+
+    google.script.run.withSuccessHandler(res => {
+        if (res && res.success) {
+            const post = allPulsePostsCache.find(p => p.id === activeSharePost.id);
+            if (post) post.shareCount = res.shareCount;
+            const stat = document.getElementById('pulseShareStat_' + activeSharePost.id);
+            if (stat) stat.innerText = `${res.shareCount} ${res.shareCount === 1 ? 'Share' : 'Shares'}`;
+        }
+    }).incrementPulseShare(activeSharePost.id);
+}
+
+async function submitPulse() { 
     const textObj = document.getElementById('pulseInputText'); 
     const text = textObj.value.trim(); 
     const bountyVal = document.getElementById('pulseBountySelect').value;
+    const categoryVal = document.getElementById('pulseCategorySelect').value;
     
-    if(!text) return; 
-    if(text.length > 280) { alert("Please keep your update under 280 characters."); return; } 
+    if (!text && pendingPulseMedia.type === 'none') {
+        alert("Please write an update or attach a photo/video.");
+        return;
+    }
+    if (text.length > 2000) { alert("Please keep your update under 2,000 characters."); return; } 
     
     const btn = document.getElementById('btnSubmitPulse'); 
-    btn.innerText = "Processing..."; btn.disabled = true; 
-    
-    const data = { text: text, bounty: parseInt(bountyVal) || 0 };
+    btn.disabled = true;
 
-    google.script.run.withSuccessHandler(res => { 
-        btn.innerText = "Post"; btn.disabled = false; 
-        if(res.success) { 
-            textObj.value = ''; 
-            document.getElementById('pulseBountySelect').value = "0";
-            if(res.newCredits !== undefined) document.getElementById('creditBalance').innerText = res.newCredits;
-            loadPulseFeed(); 
-        } else { 
-            alert(res.error || "Failed to post."); 
-        } 
-    }).withFailureHandler(err => { 
-        btn.innerText = "Post"; btn.disabled = false; 
-        alert("Backend Error: " + err.message); 
-    }).postPulseUpdate(data, loggedInUser); 
+    let finalMediaUrl = pendingPulseMedia.url || '';
+    let finalMediaType = pendingPulseMedia.type || 'none';
+
+    try {
+        if (pendingPulseMedia.file) {
+            btn.innerText = pendingPulseMedia.type === 'video' ? "Uploading Video..." : "Uploading Photo...";
+            try {
+                finalMediaUrl = await uploadPulseMediaFile(pendingPulseMedia.file);
+            } catch (uploadErr) {
+                // Automatic safe fallback for compressed photos so posting never breaks
+                if (pendingPulseMedia.type === 'image' && pendingPulseMedia.base64Fallback) {
+                    console.warn("Wix Media upload unavailable, using compressed fallback:", uploadErr.message);
+                    finalMediaUrl = pendingPulseMedia.base64Fallback;
+                } else {
+                    btn.innerText = "Post";
+                    btn.disabled = false;
+                    alert("Video upload failed (" + uploadErr.message + "). Tip: Make sure Wix Media v2 permissions are enabled, or use '🔗 Video Link' with YouTube/Vimeo.");
+                    return;
+                }
+            }
+        }
+
+        btn.innerText = "Publishing...";
+        const data = {
+            text: text,
+            bounty: parseInt(bountyVal) || 0,
+            category: categoryVal,
+            mediaUrl: finalMediaUrl,
+            mediaType: finalMediaUrl ? finalMediaType : 'none'
+        };
+
+        google.script.run.withSuccessHandler(res => { 
+            btn.innerText = "Post"; btn.disabled = false; 
+            if (res && res.success) { 
+                textObj.value = ''; 
+                document.getElementById('pulseCharCount').innerText = '0/2000';
+                document.getElementById('pulseBountySelect').value = "0";
+                document.getElementById('pulseCategorySelect').value = "Update";
+                clearPulseMedia();
+                if (res.newCredits !== undefined) document.getElementById('creditBalance').innerText = res.newCredits;
+                loadPulseFeed(); 
+            } else { 
+                alert((res && res.error) || "Failed to post."); 
+            } 
+        }).withFailureHandler(err => { 
+            btn.innerText = "Post"; btn.disabled = false; 
+            alert("Backend Error: " + err.message); 
+        }).postPulseUpdate(data, loggedInUser);
+    } catch (e) {
+        btn.innerText = "Post"; btn.disabled = false;
+        alert("Post Error: " + e.message);
+    }
 }
 
 // 2. Global Timer for active bounties
@@ -5488,7 +5998,7 @@ function loadAdminWarmIntros() {
         } else { 
             document.getElementById('warmIntroQueueContainer').innerHTML = `<div class="error-msg" style="display:block;">Error loading intro requests.</div>`; 
         } 
-    }).getPendingWarmIntros(loggedInUser); 
+    }).getPendingWarmIntros(activeSessionToken); 
 }
 
 function processWarmIntro(id, btn) { 
@@ -5502,7 +6012,7 @@ function processWarmIntro(id, btn) {
             btn.innerText = "Mark as Brokered"; 
             btn.disabled = false; 
         } 
-    }).markWarmIntroProcessed(id, loggedInUser); 
+    }).markWarmIntroProcessed(id, activeSessionToken); 
 }
 
 
@@ -5926,7 +6436,7 @@ function sendVdrMessage() {
         document.getElementById(loadingId).remove();
         hist.innerHTML += `<div class="chat-bubble chat-received" style="max-width:85%; color:#EF4444; border-color:#EF4444;"><b>System Error:</b> ${err.message}</div>`;
         hist.scrollTop = hist.scrollHeight;
-    }).askAiBanker(currentVdrDealId, text, loggedInUser);
+    }).askAiBanker(currentVdrDealId, text, activeSessionToken);
 }
 
 
@@ -6459,8 +6969,8 @@ function loadDispatchBanner() {
             banner.innerHTML = `
                 <div class="dispatch-icon">${icon}</div>
                 <div class="dispatch-content">
-                    <h4 class="dispatch-title" style="color: ${color};">${ann.title}</h4>
-                    <p class="dispatch-text" style="white-space: pre-wrap;">${ann.message}</p>
+                    <h4 class="dispatch-title" style="color: ${color};">${escapeHTML(ann.title)}</h4>
+                    <p class="dispatch-text" style="white-space: pre-wrap;">${escapeHTML(ann.message)}</p>
                 </div>
                 ${ctaHtml}
                 <button class="dispatch-close" onclick="dismissDispatch('${ann._id}')" title="Dismiss">&times;</button>
@@ -6515,7 +7025,7 @@ function submitBroadcast() {
     }).withFailureHandler(error => {
         btn.innerText = "Publish to Network"; btn.disabled = false;
         err.innerText = "Backend Error: " + error.message; err.style.display = 'block';
-    }).broadcastAnnouncement(data, loggedInUser);
+    }).broadcastAnnouncement(data, activeSessionToken);
 }
 
 // ==========================================
@@ -6864,4 +7374,3 @@ function triggerPartnerVerification(verifyId) {
 </script>
 </body>
 </html>   
-
