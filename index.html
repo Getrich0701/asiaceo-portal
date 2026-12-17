@@ -4599,6 +4599,7 @@ function initializePortal() {
         document.getElementById('aiConciergeBtnDesktop').style.display = 'flex'; 
         document.getElementById('aiConciergeBtnMobile').style.display = 'flex';
         
+        switchTab('pulse', true);
         refreshDashboard(); 
     }
 
@@ -6863,29 +6864,59 @@ function renderPulseRailMatches(recs) {
 }
 
 function parseShortEventDate(dateStr) {
-    if (!dateStr) return { mon: 'VIP', day: '•' };
-    const d = new Date(dateStr);
+    if (!dateStr) return { mon: 'VIP', day: '•', ts: null };
+    const raw = String(dateStr).trim();
+    // Normalize ordinal suffixes (e.g. "26th Jan 2027" -> "26 Jan 2027") and date ranges ("26-27 Jan 2027" -> "26 Jan 2027")
+    let cleaned = raw
+        .replace(/(\d+)(st|nd|rd|th)\b/gi, '$1')
+        .replace(/(\d+)\s*[-–to]+\s*\d+\s+([A-Za-z]+)/i, '$1 $2');
+    let d = new Date(cleaned);
+    // If year was omitted (e.g. "26 Jan"), assume current or next year
+    if (!isNaN(d.getTime()) && d.getFullYear() < 2020) {
+        const now = new Date();
+        d.setFullYear(now.getFullYear());
+        if (d.getTime() < now.getTime() - 86400000) d.setFullYear(now.getFullYear() + 1);
+    }
     if (!isNaN(d.getTime())) {
         const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-        return { mon: months[d.getMonth()], day: String(d.getDate()).padStart(2, '0') };
+        return { mon: months[d.getMonth()], day: String(d.getDate()).padStart(2, '0'), ts: d.getTime() };
     }
-    const parts = String(dateStr).trim().split(/[\s,/-]+/);
+    const parts = cleaned.split(/[\s,/-]+/);
     if (parts.length >= 2) {
-        return { mon: parts[0].substring(0, 3).toUpperCase(), day: parts[1].substring(0, 2) };
+        // Detect if day comes first (e.g. "26 Jan")
+        if (/^\d+$/.test(parts[0]) && /^[A-Za-z]+$/.test(parts[1])) {
+            return { mon: parts[1].substring(0, 3).toUpperCase(), day: parts[0].padStart(2, '0'), ts: null };
+        }
+        return { mon: parts[0].substring(0, 3).toUpperCase(), day: parts[1].substring(0, 2), ts: null };
     }
-    return { mon: 'EVENT', day: '★' };
+    return { mon: 'EVENT', day: '★', ts: null };
 }
 
 function renderPulseRailEvents(items) {
     const list = document.getElementById('pulseRailEventsList');
     if (!list) return;
-    if (!items || items.length === 0) {
+
+    const todayStart = new Date();
+    todayStart.setHours(0, 0, 0, 0);
+    const todayTs = todayStart.getTime();
+
+    // Filter out expired events and sort soonest upcoming first
+    const upcoming = (items || [])
+        .map(ev => ({ ev, dt: parseShortEventDate(ev.date) }))
+        .filter(({ dt }) => dt.ts === null || dt.ts >= todayTs)
+        .sort((a, b) => {
+            if (a.dt.ts === null && b.dt.ts === null) return 0;
+            if (a.dt.ts === null) return 1;
+            if (b.dt.ts === null) return -1;
+            return a.dt.ts - b.dt.ts;
+        });
+
+    if (upcoming.length === 0) {
         list.innerHTML = '<div class="pulse-rail-empty">No upcoming events scheduled yet.</div>';
         return;
     }
     list.innerHTML = '';
-    items.slice(0, 4).forEach(ev => {
-        const dt = parseShortEventDate(ev.date);
+    upcoming.slice(0, 4).forEach(({ ev, dt }) => {
         const targetTab = ev.isTicket ? 'tickets' : 'manageEvents';
         const badgeText = ev.isTicket
             ? (ev.hasClaimed ? '✓ Claimed' : `${ev.available} left`)
