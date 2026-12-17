@@ -2010,6 +2010,48 @@ input:focus, select:focus, textarea:focus {
     }
 }
 
+
+/* Membership Tiers Right-Rail Widget (Platform-Aware) */
+.pulse-tier-list { display: flex; flex-direction: column; gap: 10px; }
+.pulse-tier-box {
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 12px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.pulse-tier-box:hover { border-color: var(--brand-azure); transform: translateY(-1px); }
+.pulse-tier-box.featured {
+    border-color: rgba(212, 175, 55, 0.55);
+    background: linear-gradient(145deg, rgba(212, 175, 55, 0.08) 0%, var(--bg-dark) 100%);
+}
+.pulse-tier-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 6px; }
+.pulse-tier-name { font-size: 0.84em; font-weight: 700; color: var(--text-light); }
+.pulse-tier-price { font-size: 0.74em; font-weight: 700; color: var(--accent-gold); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pulse-tier-bullets { margin: 0 0 10px 0; padding-left: 15px; font-size: 0.73em; color: var(--secondary-slate); line-height: 1.45; }
+.pulse-tier-bullets li { margin-bottom: 3px; }
+.pulse-tier-cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    width: 100%; padding: 7px 10px; border-radius: 8px;
+    font-size: 0.75em; font-weight: 700; text-decoration: none; cursor: pointer;
+    border: 1px solid var(--brand-azure); color: var(--brand-azure);
+    background: var(--brand-azure-soft); transition: 0.2s;
+}
+.pulse-tier-cta:hover { background: var(--brand-azure); color: #FFFFFF; }
+.pulse-tier-box.featured .pulse-tier-cta {
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
+    color: #000000; border: none;
+}
+.pulse-tier-box.featured .pulse-tier-cta:hover { opacity: 0.92; }
+.pulse-proposal-btn {
+    margin-top: 10px; width: 100%; padding: 8px 10px; border-radius: 8px;
+    background: transparent; border: 1px dashed var(--border-color);
+    color: var(--secondary-slate); font-size: 0.74em; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: 0.2s;
+}
+.pulse-proposal-btn:hover { border-color: var(--brand-azure); color: var(--brand-azure); }
+
 /* Right-Rail Nominate Card */
 .pulse-nominate-card {
     background: linear-gradient(135deg, #182030 0%, #24344D 100%);
@@ -2816,6 +2858,16 @@ input:focus, select:focus, textarea:focus {
             </div>
             <div id="pulseRailEventsList" class="pulse-rail-list">
                 <div class="pulse-rail-empty">Loading upcoming events...</div>
+            </div>
+        </div>
+
+        <!-- Widget 2.5: Membership Packages (Platform-Aware: Web Pricing vs Native App Concierge) -->
+        <div class="pulse-rail-card" id="pulseRailMembershipCard">
+            <div class="pulse-rail-header">
+                <h4 class="pulse-rail-title" id="pulseRailMembershipTitle"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--accent-gold);"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg> Membership Packages</h4>
+            </div>
+            <div id="pulseRailMembershipBody">
+                <div class="pulse-rail-empty">Loading membership options...</div>
             </div>
         </div>
 
@@ -5541,9 +5593,10 @@ function renderCards(data, containerId, showCheckboxes) {
         if(cSize === "10-Jan" || cSize === "1-Oct" || cSize === "Jan-10") cSize = "1-10";
         if(cSize === "Nov-50" || cSize === "11-May") cSize = "11-50";
 
+        const safeInitCard = escapeHTML(initials);
         const avatarHtml = item.profilePic 
-            ? `<img src="${item.profilePic}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">` 
-            : initials;
+            ? `<img src="${escapeHTML(item.profilePic)}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;" onerror="this.onerror=null; this.parentElement.innerText='${safeInitCard}';">` 
+            : safeInitCard;
 
         const badge = item.isPresident ? `<span class="verified-badge" style="color:#3B82F6; font-size:0.8em; margin-left:5px;">🌍 PRESIDENT</span>` : (item.verified ? `<span class="verified-badge" style="color:var(--accent-gold); font-size:0.8em; margin-left:5px;">✔ VIP</span>` : ''); 
         
@@ -6979,7 +7032,8 @@ function renderPulseRailMatches(recs) {
         try { safeLast = decodeURIComponent(escape(safeLast)); } catch(e) {}
         const fullName = (safeFirst + ' ' + safeLast).trim();
         const initials = item.company ? item.company.substring(0, 2).toUpperCase() : (safeFirst.substring(0, 2).toUpperCase() || 'EX');
-        const avatarHtml = item.profilePic ? `<img src="${escapeHTML(item.profilePic)}" alt="">` : escapeHTML(initials);
+        const safeInit = escapeHTML(initials);
+        const avatarHtml = item.profilePic ? `<img src="${escapeHTML(item.profilePic)}" alt="" onerror="this.onerror=null; this.parentElement.innerText='${safeInit}';">` : safeInit;
         const pct = item.synergyPercent ? `${item.synergyPercent}%` : 'Match';
         const reason = item.aiReason || item.industry || 'High executive synergy';
         const safeItemStr = escape(JSON.stringify(item));
@@ -7081,7 +7135,175 @@ function renderPulseRailEvents(items) {
     });
 }
 
+
+function isNativeAppEnvironment() {
+    const ua = navigator.userAgent || '';
+    const isIOSBridge = !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.biometricBridge);
+    const isAndroidBridge = !!window.AndroidBridge;
+    const isIOSWebView = /iPad|iPhone|iPod/.test(ua) && !window.MSStream && !/Safari/i.test(ua);
+    const isAndroidWebView = /; wv\)/i.test(ua);
+    const isCustomAppUA = /AsiaCEOApp/i.test(ua);
+    return isIOSBridge || isAndroidBridge || isIOSWebView || isAndroidWebView || isCustomAppUA;
+}
+
+function renderPulseRailMembership() {
+    const body = document.getElementById('pulseRailMembershipBody');
+    const titleEl = document.getElementById('pulseRailMembershipTitle');
+    if (!body) return;
+
+    if (isNativeAppEnvironment()) {
+        // 100% Apple App Store (3.1.1 / 3.1.3) & Google Play Compliant View:
+        // Zero prices, zero external checkout links, zero digital-goods steering.
+        if (titleEl) {
+            titleEl.innerHTML = `<svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--accent-gold);"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg> Executive Privileges`;
+        }
+        body.innerHTML = `
+            <div class="pulse-tier-list">
+                <div class="pulse-tier-box featured">
+                    <div class="pulse-tier-head">
+                        <span class="pulse-tier-name">C-Level &amp; Corporate Tiers</span>
+                    </div>
+                    <ul class="pulse-tier-bullets">
+                        <li>Global executive events &amp; private salons</li>
+                        <li>C-Suite Magazine interviews &amp; speaking panels</li>
+                        <li>Curated B2B &amp; investor introductions</li>
+                    </ul>
+                    <button type="button" class="pulse-tier-cta" id="btnAppBriefing" onclick="requestMembershipBriefingUI('Executive Membership', this)">Request Membership Briefing</button>
+                </div>
+            </div>
+        `;
+        return;
+    }
+
+    // Standard Web Browser View (Desktop & Mobile Web): Full Pricing + Direct Links + PDF Proposal
+    body.innerHTML = `
+        <div class="pulse-tier-list">
+            <div class="pulse-tier-box">
+                <div class="pulse-tier-head">
+                    <span class="pulse-tier-name">Standard</span>
+                    <span class="pulse-tier-price">USD 230/yr</span>
+                </div>
+                <ul class="pulse-tier-bullets">
+                    <li>Global events at discounted rates</li>
+                    <li>Connect with members via our portal</li>
+                </ul>
+                <a class="pulse-tier-cta" href="https://www.asiaceo.club/standardmembership" target="_blank" rel="noopener noreferrer">Register Standard ↗</a>
+            </div>
+
+            <div class="pulse-tier-box featured">
+                <div class="pulse-tier-head">
+                    <span class="pulse-tier-name">C-Level</span>
+                    <span class="pulse-tier-price">USD 2,200/yr</span>
+                </div>
+                <ul class="pulse-tier-bullets">
+                    <li>Product &amp; service promotions</li>
+                    <li>Interviews, magazine ads &amp; speaking</li>
+                    <li>50 direct peer connections / yr</li>
+                </ul>
+                <a class="pulse-tier-cta" href="https://www.asiaceo.club/c-levelmembership" target="_blank" rel="noopener noreferrer">Register C-Level ↗</a>
+            </div>
+
+            <div class="pulse-tier-box">
+                <div class="pulse-tier-head">
+                    <span class="pulse-tier-name">Corporate</span>
+                    <span class="pulse-tier-price">USD 5,000/yr</span>
+                </div>
+                <ul class="pulse-tier-bullets">
+                    <li>Exclusive VIP events &amp; investor matching</li>
+                    <li>300 direct business matches / yr</li>
+                    <li>Interviews, ads &amp; speaking exposure</li>
+                </ul>
+                <a class="pulse-tier-cta" href="https://www.asiaceo.club/corporatemembership" target="_blank" rel="noopener noreferrer">Register Corporate ↗</a>
+            </div>
+        </div>
+        <button type="button" class="pulse-proposal-btn" onclick="downloadMembershipProposalPDF()">
+            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Download Corporate Proposal (PDF)
+        </button>
+    `;
+}
+
+function requestMembershipBriefingUI(tierName, btn) {
+    if (!loggedInUser) return;
+    const orig = btn.innerText;
+    btn.innerText = "Sending Request...";
+    btn.disabled = true;
+    google.script.run.withSuccessHandler(res => {
+        if (res && res.success) {
+            btn.innerText = "✓ Briefing Sent to Email";
+            btn.style.background = "#10B981";
+            btn.style.color = "#FFFFFF";
+        } else {
+            alert((res && res.error) ? res.error : "Unable to submit request.");
+            btn.innerText = orig;
+            btn.disabled = false;
+        }
+    }).withFailureHandler(err => {
+        alert("Error: " + (err ? err.message : "Please try again."));
+        btn.innerText = orig;
+        btn.disabled = false;
+    }).requestMembershipBriefing(tierName, loggedInUser);
+}
+
+function downloadMembershipProposalPDF() {
+    if (typeof html2pdf === 'undefined') {
+        window.open('https://www.asiaceo.club/corporatemembership', '_blank');
+        return;
+    }
+    const el = document.createElement('div');
+    el.style.cssText = 'padding:36px; font-family:Inter,Arial,sans-serif; color:#0F172A; background:#FFFFFF;';
+    el.innerHTML = `
+        <div style="border-bottom:3px solid #D4AF37; padding-bottom:14px; margin-bottom:22px; display:flex; justify-content:space-between; align-items:flex-end;">
+            <div>
+                <div style="font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#B8933E;">ASIA CEO COMMUNITY</div>
+                <h1 style="margin:4px 0 0 0; font-size:24px; color:#0F172A;">Corporate &amp; Executive Membership Proposal</h1>
+            </div>
+            <div style="font-size:11px; color:#64748B;">asiaceo.club · asiaceo.net</div>
+        </div>
+        <p style="font-size:13px; color:#334155; line-height:1.6; margin-bottom:20px;">
+            ASIA CEO COMMUNITY connects vetted founders, C-suite executives, and institutional investors across 50+ global chapters. Annual memberships are eligible for corporate business development, executive education, and marketing budgets.
+        </p>
+        <div style="border:1px solid #E2E8F0; border-radius:10px; padding:16px; margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:15px; margin-bottom:6px;">
+                <span>Standard Membership</span><span style="color:#B8933E;">USD 230 / year</span>
+            </div>
+            <ul style="margin:0 0 8px 0; padding-left:18px; font-size:12px; color:#475569; line-height:1.6;">
+                <li>Access to global events at discounted member rates</li>
+                <li>Connect with other executives through our member portal</li>
+            </ul>
+            <div style="font-size:11px; color:#2563EB;">Registration: https://www.asiaceo.club/standardmembership</div>
+        </div>
+        <div style="border:2px solid #D4AF37; border-radius:10px; padding:16px; margin-bottom:14px; background:#FFFDF7;">
+            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:15px; margin-bottom:6px;">
+                <span>C-Level Membership (Recommended for Founders &amp; CEOs)</span><span style="color:#B8933E;">USD 2,200 / year</span>
+            </div>
+            <ul style="margin:0 0 8px 0; padding-left:18px; font-size:12px; color:#475569; line-height:1.6;">
+                <li>Elevate your profile with product and service promotions</li>
+                <li>Gain exposure through interviews, ads in C-Suite Magazine, and speaking engagements</li>
+                <li>Connect with influential peers (50 direct connections for 1 year)</li>
+            </ul>
+            <div style="font-size:11px; color:#2563EB;">Registration: https://www.asiaceo.club/c-levelmembership</div>
+        </div>
+        <div style="border:1px solid #E2E8F0; border-radius:10px; padding:16px; margin-bottom:20px;">
+            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:15px; margin-bottom:6px;">
+                <span>Corporate Membership (Enterprise &amp; Deal-Making)</span><span style="color:#B8933E;">USD 5,000 / year</span>
+            </div>
+            <ul style="margin:0 0 8px 0; padding-left:18px; font-size:12px; color:#475569; line-height:1.6;">
+                <li>Attend exclusive VIP &amp; invite-only events</li>
+                <li>Business matching opportunities (300 direct connections for 1 year)</li>
+                <li>Dedicated investor matching services</li>
+                <li>Gain exposure through interviews, ads in publications, and speaking engagements</li>
+            </ul>
+            <div style="font-size:11px; color:#2563EB;">Registration: https://www.asiaceo.club/corporatemembership</div>
+        </div>
+        <div style="font-size:11px; color:#64748B; border-top:1px solid #E2E8F0; padding-top:12px;">
+            For corporate invoicing or bespoke sponsorship inquiries, contact ceo@asiaceo.club.
+        </div>
+    `;
+    html2pdf().set({ margin: 0.4, filename: 'Asia_CEO_Membership_Proposal.pdf', html2canvas: { scale: 2 }, jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' } }).from(el).save();
+}
+
 function loadPulseRightRail() {
+    renderPulseRailMembership();
     if (!loggedInUser) return;
 
     // 1. AI Synergy Matches
@@ -8984,6 +9206,8 @@ document.addEventListener('DOMContentLoaded', function() {
 }
 
 // iPhone Save Modal UI (Pre-loader + Async Decoding + Auto-Scroll Fix)
+function closeIosDownloadModal() { let m = document.getElementById('iosDownloadModal'); if (m) m.remove(); }
+
 function showIosDownloadModal() {
     let existingModal = document.getElementById('iosDownloadModal');
     if (existingModal) existingModal.remove();
