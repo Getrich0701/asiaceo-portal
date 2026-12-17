@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en-US" data-theme="dark">
 <head>
   
 <script>
@@ -8,7 +8,7 @@
 </script>
 <base target="_top">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=0">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
 <style>
@@ -833,6 +833,1193 @@ html, body {
     }
 }
     
+
+/* ==========================================================================
+   ASIA CEO COMMUNITY — CORPORATE DESIGN SYSTEM (asiaceo.net)
+   Executive Light Mode (Default) + Private Lounge Dark Mode Toggle
+   ========================================================================== */
+
+[data-theme="light"] {
+    --brand-azure: #4090F0;
+    --brand-azure-dark: #2563EB;
+    --brand-azure-soft: rgba(64, 144, 240, 0.10);
+    --brand-charcoal: #182030;
+    --brand-champagne: #E0D0C0;
+
+    --bg-dark: #F6F8FB;
+    --card-bg: #FFFFFF;
+    --primary-navy: #F1F5F9;
+    --sidebar-navy: #182030;
+    --secondary-slate: #475569;
+    --accent-gold: #B8933E;
+    --accent-gold-dark: #9A782C;
+    --border-color: #E2E8F0;
+    --text-light: #0F172A;
+
+    /* Unify fragmented tab accents to Corporate Azure Blue */
+    --elite-purple: #2563EB;
+    --procure-teal: #2563EB;
+    --travel-blue: #2563EB;
+
+    --input-bg: #FFFFFF;
+    --input-readonly-bg: #F1F5F9;
+    --header-bg: rgba(255, 255, 255, 0.94);
+    --card-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    --card-shadow-hover: 0 12px 28px rgba(15, 23, 42, 0.10);
+    --hero-bg: linear-gradient(135deg, #182030 0%, #24344D 100%);
+}
+
+:root, [data-theme="dark"] {
+    --brand-azure: #4090F0;
+    --brand-azure-dark: #2563EB;
+    --brand-azure-soft: rgba(64, 144, 240, 0.14);
+    --brand-charcoal: #182030;
+    --brand-champagne: #E0D0C0;
+
+    --bg-dark: #0B1120;
+    --card-bg: #131C31;
+    --primary-navy: #1A2640;
+    --sidebar-navy: #070B14;
+    --secondary-slate: #94A3B8;
+    --accent-gold: #D4AF37;
+    --accent-gold-dark: #B5952F;
+    --border-color: rgba(255, 255, 255, 0.09);
+    --text-light: #F8FAFC;
+
+    /* Unify fragmented tab accents to Corporate Azure Blue */
+    --elite-purple: #4090F0;
+    --procure-teal: #4090F0;
+    --travel-blue: #4090F0;
+
+    --input-bg: #0D1526;
+    --input-readonly-bg: #070B14;
+    --header-bg: rgba(11, 17, 32, 0.94);
+    --card-shadow: 0 4px 18px rgba(0, 0, 0, 0.30);
+    --card-shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.45);
+    --hero-bg: linear-gradient(135deg, #131C31 0%, #0B1120 100%);
+}
+
+/* --- Typography Hierarchy --- */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    background-color: var(--bg-dark) !important;
+    color: var(--text-light) !important;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3, .card-title h4, .list-card-title, .omni-category-header {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+    letter-spacing: -0.015em;
+    color: var(--text-light);
+}
+
+/* Reserve Playfair Display strictly for editorial & VIP prestige */
+.company-header, .sidebar-logo, .vip-brand-text, .vip-name, .dispatch-title {
+    font-family: 'Playfair Display', Georgia, serif !important;
+}
+
+/* Tabular numbers for financial & credit figures */
+.credits-display, .analytics-number, .term-value, .inv-num, .strength-percent {
+    font-variant-numeric: tabular-nums;
+}
+
+h2 {
+    border-bottom: 2px solid var(--brand-azure) !important;
+}
+
+h3.section-title {
+    color: var(--text-light) !important;
+    font-weight: 700;
+}
+
+/* --- Main Canvas & Header --- */
+.main-content-wrapper {
+    background-image: none !important;
+    background-color: var(--bg-dark) !important;
+}
+
+.top-header {
+    background: var(--header-bg) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06) !important;
+}
+
+.omni-search-input {
+    background-color: var(--input-bg) !important;
+    color: var(--text-light) !important;
+    border: 1px solid var(--border-color) !important;
+}
+.omni-search-input:focus {
+    border-color: var(--brand-azure) !important;
+    background-color: var(--card-bg) !important;
+    box-shadow: 0 0 0 3px var(--brand-azure-soft) !important;
+}
+
+/* --- Sidebar (Always Anchored Corporate Charcoal Ink) --- */
+.sidebar {
+    background: var(--sidebar-navy) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+.sidebar-logo {
+    color: #FFFFFF !important;
+    text-shadow: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+.sidebar-btn {
+    color: #CBD5E1 !important;
+}
+.sidebar-btn:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #FFFFFF !important;
+}
+.sidebar-btn.active {
+    background: rgba(64, 144, 240, 0.16) !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(64, 144, 240, 0.40) !important;
+    box-shadow: inset 3px 0 0 var(--brand-azure) !important;
+}
+.sidebar-dropdown-content a {
+    color: #94A3B8 !important;
+}
+.sidebar-dropdown-content a:hover, .sidebar-dropdown-content a.active {
+    background: rgba(64, 144, 240, 0.12) !important;
+    color: #FFFFFF !important;
+    border-color: rgba(64, 144, 240, 0.35) !important;
+}
+
+/* --- Surfaces, Cards & Inputs --- */
+.container, .profile-card, .list-card, .analytics-card, .search-container, .pulse-container, .pricing-card {
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    box-shadow: var(--card-shadow) !important;
+}
+.profile-card:hover, .list-card:hover {
+    border-color: var(--brand-azure) !important;
+    box-shadow: var(--card-shadow-hover) !important;
+}
+
+input, select, textarea {
+    background-color: var(--input-bg) !important;
+    color: var(--text-light) !important;
+    border: 1px solid var(--border-color) !important;
+}
+input:focus, select:focus, textarea:focus {
+    border-color: var(--brand-azure) !important;
+    box-shadow: 0 0 0 3px var(--brand-azure-soft) !important;
+}
+.readonly-field {
+    background-color: var(--input-readonly-bg) !important;
+    color: var(--secondary-slate) !important;
+}
+
+/* --- Primary Brand Actions (Corporate Azure Blue) --- */
+.btn-primary, .pulse-btn {
+    background: linear-gradient(135deg, var(--brand-azure), var(--brand-azure-dark)) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.22) !important;
+}
+.btn-primary:hover, .pulse-btn:hover {
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.32) !important;
+}
+.btn-secondary {
+    color: var(--brand-azure-dark) !important;
+    border: 1px solid var(--brand-azure) !important;
+}
+[data-theme="dark"] .btn-secondary {
+    color: var(--brand-azure) !important;
+}
+.btn-secondary:hover {
+    background: var(--brand-azure-soft) !important;
+}
+.btn-outline:hover, .btn-text:hover, .icon-btn:hover {
+    border-color: var(--brand-azure) !important;
+    color: var(--brand-azure) !important;
+    box-shadow: 0 2px 10px var(--brand-azure-soft) !important;
+}
+.link-text {
+    color: var(--brand-azure-dark) !important;
+}
+[data-theme="dark"] .link-text {
+    color: var(--brand-azure) !important;
+}
+
+/* --- Credits Pill (Prestige Champagne Gold) --- */
+.credits-display {
+    background: rgba(184, 147, 62, 0.10) !important;
+    border: 1px solid rgba(184, 147, 62, 0.35) !important;
+    color: var(--accent-gold) !important;
+}
+
+/* --- Unified Hero Banners (Keep crisp white text on Charcoal Ink gradient in both modes) --- */
+.content-area > div > .container[style*="linear-gradient"] {
+    background: var(--hero-bg) !important;
+    border: 1px solid rgba(64, 144, 240, 0.25) !important;
+    color: #FFFFFF !important;
+}
+.content-area > div > .container[style*="linear-gradient"] h2,
+.content-area > div > .container[style*="linear-gradient"] h3 {
+    color: #FFFFFF !important;
+    border-bottom-color: var(--brand-azure) !important;
+}
+.content-area > div > .container[style*="linear-gradient"] p {
+    color: #CBD5E1 !important;
+}
+
+/* --- Light Mode Contrast Fixes for Hardcoded Dark Components --- */
+[data-theme="light"] .pulse-card {
+    background: #FFFFFF !important;
+    border: 1px solid var(--border-color) !important;
+    box-shadow: var(--card-shadow) !important;
+}
+[data-theme="light"] .pulse-text,
+[data-theme="light"] .pulse-comment-text {
+    color: #1E293B !important;
+}
+[data-theme="light"] .pulse-comment-bubble {
+    background: #F8FAFC !important;
+    border-color: #E2E8F0 !important;
+}
+[data-theme="light"] .pulse-media-btn,
+[data-theme="light"] .pulse-filter-btn {
+    background: #F8FAFC !important;
+    color: #334155 !important;
+    border-color: #CBD5E1 !important;
+}
+[data-theme="light"] .pulse-filter-btn.active {
+    background: var(--brand-azure-soft) !important;
+    border-color: var(--brand-azure) !important;
+    color: var(--brand-azure-dark) !important;
+}
+[data-theme="light"] .pulse-preview-box {
+    background: #F8FAFC !important;
+    border-color: var(--brand-azure) !important;
+}
+[data-theme="light"] .pulse-stats-row {
+    border-bottom-color: #E2E8F0 !important;
+}
+[data-theme="light"] .pulse-social-btn:hover {
+    background: #F1F5F9 !important;
+    color: #0F172A !important;
+}
+[data-theme="light"] .pulse-social-btn.liked {
+    color: var(--brand-azure-dark) !important;
+    background: var(--brand-azure-soft) !important;
+    border-color: rgba(64, 144, 240, 0.35) !important;
+}
+[data-theme="light"] .card-tag {
+    background: #F8FAFC !important;
+    border-color: #E2E8F0 !important;
+    color: #1E293B !important;
+}
+[data-theme="light"] .perk-card,
+[data-theme="light"] .ticket-card {
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    box-shadow: var(--card-shadow) !important;
+}
+[data-theme="light"] .tkt-desc {
+    color: #475569 !important;
+}
+[data-theme="light"] .ticket-info {
+    border-right-color: #E2E8F0 !important;
+}
+[data-theme="light"] .ticket-action {
+    background: #F8FAFC !important;
+}
+[data-theme="light"] .perk-code-display,
+[data-theme="light"] .tkt-code-reveal {
+    background: #F8FAFC !important;
+    border-color: var(--brand-azure) !important;
+}
+[data-theme="light"] .perk-code-text,
+[data-theme="light"] .tkt-code-text {
+    color: var(--brand-azure-dark) !important;
+}
+[data-theme="light"] .perk-redeem-link {
+    background: #F1F5F9 !important;
+    color: #0F172A !important;
+}
+[data-theme="light"] .dispatch-banner {
+    background: linear-gradient(135deg, #182030 0%, #24344D 100%) !important;
+    border-left-color: var(--brand-azure) !important;
+}
+[data-theme="light"] .dispatch-text {
+    color: #E2E8F0 !important;
+}
+[data-theme="light"] .profile-strength-card {
+    background: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%) !important;
+    border-color: var(--brand-azure) !important;
+    color: #0F172A !important;
+}
+[data-theme="light"] .progress-track {
+    background: #E2E8F0 !important;
+}
+[data-theme="light"] .progress-fill {
+    background: linear-gradient(90deg, var(--brand-azure-dark), var(--brand-azure)) !important;
+}
+[data-theme="light"] .chat-sent {
+    background-color: var(--brand-azure-dark) !important;
+    border-color: var(--brand-azure-dark) !important;
+    color: #FFFFFF !important;
+}
+[data-theme="light"] .chat-received {
+    background-color: #FFFFFF !important;
+    border-color: #E2E8F0 !important;
+    color: #0F172A !important;
+}
+[data-theme="light"] .empty-state {
+    background: #F8FAFC !important;
+    border-color: #CBD5E1 !important;
+    color: #475569 !important;
+}
+[data-theme="light"] .modal-content {
+    background: #FFFFFF !important;
+    border-color: var(--brand-azure) !important;
+}
+[data-theme="light"] .error-msg {
+    color: #B91C1C !important;
+    background: #FEF2F2 !important;
+}
+[data-theme="light"] .success-msg {
+    color: #047857 !important;
+    background: #ECFDF5 !important;
+}
+[data-theme="light"] #recommendationsSection,
+[data-theme="light"] #nexusEngineSection {
+    background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%) !important;
+    border-color: var(--brand-azure) !important;
+    box-shadow: var(--card-shadow) !important;
+}
+[data-theme="light"] .omni-dropdown,
+[data-theme="light"] .profile-dropdown-item {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+}
+[data-theme="light"] .profile-dropdown-item:hover {
+    background: #F1F5F9 !important;
+    border-left-color: var(--brand-azure) !important;
+}
+[data-theme="light"] #globalSplashScreen {
+    background: radial-gradient(circle at center, #FFFFFF 0%, #F1F5F9 100%) !important;
+}
+
+/* --- Theme Toggle Button --- */
+#themeToggleBtn {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85em !important;
+    font-weight: 600;
+    padding: 8px 14px !important;
+    white-space: nowrap;
+}
+#authThemeToggle {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 9999;
+    background: var(--card-bg);
+    color: var(--text-light);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 0.82em;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--card-shadow);
+    transition: 0.2s;
+}
+#authThemeToggle:hover {
+    border-color: var(--brand-azure);
+    color: var(--brand-azure);
+}
+
+/* ==========================================================================
+   LIVE PULSE 660PX CENTERED FEED + STICKY RIGHT RAIL (DESKTOP)
+   ========================================================================== */
+@media screen and (min-width: 1025px) {
+    .main-content-wrapper, .content-area {
+        overflow-x: clip !important; /* Enables position: sticky inside right rail */
+    }
+}
+
+.pulse-workspace {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 660px) 310px;
+    gap: 28px;
+    align-items: start;
+    justify-content: center;
+}
+
+.pulse-main-col {
+    min-width: 0;
+    width: 100%;
+}
+
+.pulse-right-rail {
+    position: sticky;
+    top: 112px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.pulse-rail-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: var(--card-shadow);
+}
+
+.pulse-rail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.pulse-rail-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+    font-size: 0.92em;
+    font-weight: 700;
+    color: var(--text-light);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.pulse-rail-link {
+    font-size: 0.76em;
+    font-weight: 600;
+    color: var(--brand-azure-dark);
+    cursor: pointer;
+    text-decoration: none;
+}
+[data-theme="dark"] .pulse-rail-link {
+    color: var(--brand-azure);
+}
+.pulse-rail-link:hover {
+    text-decoration: underline;
+}
+
+.pulse-rail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pulse-rail-match {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    padding: 10px;
+    border-radius: 10px;
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.pulse-rail-match:hover {
+    border-color: var(--brand-azure);
+    transform: translateY(-1px);
+}
+
+.pulse-rail-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--sidebar-navy);
+    color: #FFFFFF;
+    border: 1.5px solid var(--brand-azure);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8em;
+    font-weight: 700;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+.pulse-rail-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pulse-rail-match-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.pulse-rail-name-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 2px;
+}
+
+.pulse-rail-name {
+    font-size: 0.86em;
+    font-weight: 700;
+    color: var(--text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pulse-match-pill {
+    font-size: 0.68em;
+    font-weight: 700;
+    color: var(--accent-gold);
+    background: rgba(184, 147, 62, 0.12);
+    border: 1px solid rgba(184, 147, 62, 0.35);
+    padding: 2px 7px;
+    border-radius: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.pulse-rail-sub {
+    font-size: 0.76em;
+    color: var(--secondary-slate);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+
+.pulse-rail-reason {
+    font-size: 0.72em;
+    color: var(--brand-azure-dark);
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+[data-theme="dark"] .pulse-rail-reason {
+    color: var(--brand-azure);
+}
+
+.pulse-rail-event {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    padding: 10px;
+    border-radius: 10px;
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.pulse-rail-event:hover {
+    border-color: var(--brand-azure);
+    transform: translateY(-1px);
+}
+
+.pulse-event-date-box {
+    width: 44px;
+    min-height: 44px;
+    border-radius: 9px;
+    background: var(--brand-azure-soft);
+    border: 1px solid rgba(64, 144, 240, 0.30);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    text-align: center;
+    padding: 4px 2px;
+}
+.pulse-event-month {
+    font-size: 0.62em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--brand-azure-dark);
+    line-height: 1.1;
+}
+[data-theme="dark"] .pulse-event-month {
+    color: var(--brand-azure);
+}
+.pulse-event-day {
+    font-size: 0.95em;
+    font-weight: 800;
+    color: var(--text-light);
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+}
+
+.pulse-rail-event-info {
+    flex: 1;
+    min-width: 0;
+}
+.pulse-rail-event-title {
+    font-size: 0.84em;
+    font-weight: 700;
+    color: var(--text-light);
+    line-height: 1.3;
+    margin-bottom: 3px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.pulse-rail-event-meta {
+    font-size: 0.74em;
+    color: var(--secondary-slate);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+}
+.pulse-rail-event-badge {
+    font-size: 0.72em;
+    font-weight: 700;
+    color: #059669;
+    white-space: nowrap;
+}
+[data-theme="dark"] .pulse-rail-event-badge {
+    color: #10B981;
+}
+
+.pulse-rail-empty {
+    font-size: 0.8em;
+    color: var(--secondary-slate);
+    text-align: center;
+    padding: 14px 8px;
+}
+
+/* Collapse cleanly to centered 660px single column on tablets & mobile */
+@media screen and (max-width: 1180px) {
+    .pulse-workspace {
+        grid-template-columns: minmax(0, 660px);
+        max-width: 660px;
+    }
+    .pulse-right-rail {
+        position: static;
+        top: auto;
+    }
+}
+
+.pulse-main-col > .container[style*="var(--hero-bg)"] h2 {
+    color: #FFFFFF !important;
+    border-bottom: none !important;
+}
+.pulse-main-col > .container[style*="var(--hero-bg)"] p {
+    color: #CBD5E1 !important;
+}
+
+/* ==========================================================================
+   LUCIDE MONOCHROME SVG ICON SYSTEM
+   ========================================================================== */
+.ui-icon {
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+.ui-spin {
+    animation: spin 0.9s linear infinite;
+}
+.sidebar-btn {
+    align-items: center !important;
+    gap: 10px;
+}
+.sidebar-btn-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+.sidebar-dropdown-content a {
+    display: flex !important;
+    align-items: center;
+    gap: 9px;
+}
+.sidebar-btn .ui-icon,
+.sidebar-dropdown-content a .ui-icon {
+    opacity: 0.82;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+.sidebar-btn.active .ui-icon,
+.sidebar-dropdown-content a.active .ui-icon,
+.sidebar-btn:hover .ui-icon,
+.sidebar-dropdown-content a:hover .ui-icon {
+    opacity: 1;
+    color: var(--brand-azure);
+}
+.top-actions .btn-text {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    min-width: 40px;
+    padding: 8px 10px;
+}
+.pulse-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.pulse-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10B981;
+    display: inline-block;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+}
+#authThemeToggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+/* ==========================================================================
+   LIVE PULSE RIGHT RAIL — KNOWLEDGE STREAM & C-SUITE MAGAZINE WIDGET
+   ========================================================================== */
+@media screen and (min-width: 1181px) {
+    .pulse-right-rail {
+        max-height: calc(100vh - 128px);
+        overflow-y: auto;
+        padding-right: 4px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-color) transparent;
+    }
+    .pulse-right-rail::-webkit-scrollbar {
+        width: 5px;
+    }
+    .pulse-right-rail::-webkit-scrollbar-thumb {
+        background: var(--border-color);
+        border-radius: 8px;
+    }
+}
+
+.pulse-rail-episode {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    padding: 10px;
+    border-radius: 10px;
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.pulse-rail-episode:hover {
+    border-color: var(--brand-azure);
+    transform: translateY(-1px);
+}
+
+.pulse-episode-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--brand-azure-soft);
+    border: 1px solid rgba(64, 144, 240, 0.28);
+    color: var(--brand-azure-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+[data-theme="dark"] .pulse-episode-icon {
+    color: var(--brand-azure);
+}
+.pulse-episode-icon.audio {
+    background: rgba(184, 147, 62, 0.12);
+    border-color: rgba(184, 147, 62, 0.35);
+    color: var(--accent-gold);
+}
+
+.pulse-episode-info {
+    flex: 1;
+    min-width: 0;
+}
+.pulse-episode-title {
+    font-size: 0.83em;
+    font-weight: 700;
+    color: var(--text-light);
+    line-height: 1.3;
+    margin-bottom: 3px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.pulse-episode-guest {
+    font-size: 0.74em;
+    color: var(--secondary-slate);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+.pulse-episode-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.68em;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+.pulse-media-tag {
+    color: var(--brand-azure-dark);
+    background: var(--brand-azure-soft);
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+[data-theme="dark"] .pulse-media-tag {
+    color: var(--brand-azure);
+}
+.pulse-media-tag.audio {
+    color: var(--accent-gold);
+    background: rgba(184, 147, 62, 0.12);
+}
+.pulse-media-dur {
+    color: var(--secondary-slate);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.pulse-mag-spotlight {
+    margin-top: 14px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #182030 0%, #24344D 100%);
+    border: 1px solid rgba(184, 147, 62, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.pulse-mag-spotlight:hover {
+    transform: translateY(-1px);
+    border-color: var(--accent-gold);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+}
+.pulse-mag-kicker {
+    font-size: 0.64em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #E0D0C0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 3px;
+}
+.pulse-mag-title {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-size: 1.02em;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0 0 2px 0;
+}
+.pulse-mag-sub {
+    font-size: 0.72em;
+    color: #CBD5E1;
+    margin: 0;
+}
+.pulse-mag-cta {
+    flex-shrink: 0;
+    padding: 6px 11px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(224, 208, 192, 0.40);
+    color: #FFFFFF;
+    font-size: 0.72em;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   GROWTH & ACQUISITION ENGINE (Velvet Rope Auth, 2-Step Apply, Quick-Start, Nominate)
+   ========================================================================== */
+#authContainer.wrapper {
+    max-width: 1080px !important;
+    margin: 36px auto 80px auto !important;
+    padding: 20px !important;
+}
+.auth-velvet-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+}
+.auth-showcase {
+    background: linear-gradient(145deg, #131C31 0%, #070B14 100%);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    border-radius: 18px;
+    padding: 36px 32px;
+    color: #F8FAFC;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+.auth-showcase::before {
+    content: "";
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(64, 144, 240, 0.18) 0%, transparent 70%);
+    pointer-events: none;
+}
+.auth-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    color: #E0D0C0;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    padding: 5px 12px;
+    border-radius: 20px;
+    width: fit-content;
+    margin-bottom: 18px;
+}
+.auth-hero-title {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-size: 2.05em;
+    line-height: 1.2;
+    color: #FFFFFF;
+    margin: 0 0 14px 0;
+}
+.auth-hero-sub {
+    font-size: 0.92em;
+    color: #94A3B8;
+    line-height: 1.6;
+    margin: 0 0 24px 0;
+}
+.auth-metrics-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+.auth-metric-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 12px 10px;
+    text-align: center;
+}
+.auth-metric-num {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.25em;
+    font-weight: 800;
+    color: #FFFFFF;
+    font-variant-numeric: tabular-nums;
+}
+.auth-metric-lbl {
+    font-size: 0.68em;
+    color: #94A3B8;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-top: 2px;
+}
+.auth-teaser-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.auth-teaser-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 13px 15px;
+    position: relative;
+}
+.auth-teaser-tag {
+    font-size: 0.65em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #4090F0;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.auth-teaser-title {
+    font-size: 0.88em;
+    font-weight: 700;
+    color: #F8FAFC;
+    margin-bottom: 4px;
+}
+.auth-teaser-blur {
+    font-size: 0.78em;
+    color: #94A3B8;
+    filter: blur(3.5px);
+    user-select: none;
+    pointer-events: none;
+}
+.auth-forms-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.auth-forms-col > .container {
+    margin-bottom: 0 !important;
+}
+
+/* 2-Step Registration Pills */
+.reg-stepper {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+.reg-step-pill {
+    flex: 1;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 0.78em;
+    font-weight: 700;
+    text-align: center;
+    background: var(--bg-dark);
+    color: var(--secondary-slate);
+    border: 1px solid var(--border-color);
+    transition: all 0.2s ease;
+}
+.reg-step-pill.active {
+    background: var(--brand-azure-soft);
+    color: var(--brand-azure);
+    border-color: var(--brand-azure);
+}
+.nomination-banner {
+    display: none;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    color: var(--accent-gold);
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 0.84em;
+    font-weight: 600;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+@media screen and (max-width: 920px) {
+    .auth-velvet-grid {
+        grid-template-columns: 1fr;
+    }
+    .auth-showcase {
+        padding: 24px 20px;
+        order: 2;
+    }
+    .auth-forms-col {
+        order: 1;
+    }
+}
+
+/* First-7-Days Quick-Start Bar */
+.quickstart-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--brand-azure);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--card-shadow);
+}
+.quickstart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.quickstart-title {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 0.92em;
+    font-weight: 700;
+    color: var(--text-light);
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+.quickstart-badge {
+    font-size: 0.72em;
+    font-weight: 700;
+    color: var(--brand-azure);
+    background: var(--brand-azure-soft);
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-variant-numeric: tabular-nums;
+}
+.quickstart-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+.quickstart-step {
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.quickstart-step:hover {
+    border-color: var(--brand-azure);
+    transform: translateY(-1px);
+}
+.quickstart-step.done {
+    border-color: rgba(16, 185, 129, 0.45);
+    opacity: 0.78;
+}
+.quickstart-step.done .qs-step-text {
+    text-decoration: line-through;
+}
+.qs-step-text {
+    font-size: 0.78em;
+    font-weight: 600;
+    color: var(--text-light);
+    line-height: 1.35;
+}
+@media screen and (max-width: 700px) {
+    .quickstart-steps {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Right-Rail Nominate Card */
+.pulse-nominate-card {
+    background: linear-gradient(135deg, #182030 0%, #24344D 100%);
+    border: 1px solid rgba(212, 175, 55, 0.40);
+    border-radius: 14px;
+    padding: 18px 20px;
+    color: #FFFFFF;
+    box-shadow: var(--card-shadow);
+}
+
 </style>
 </head>
 
@@ -844,7 +2031,53 @@ html, body {
 </div>
 
 
+<button id="authThemeToggle" type="button" onclick="togglePortalTheme()" title="Switch Light / Dark Mode"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> Light Mode</button>
 <div id="authContainer" class="wrapper">
+  <div class="auth-velvet-grid">
+    <!-- Left Column: Velvet Rope Executive Showcase -->
+    <div class="auth-showcase">
+      <div>
+        <div class="auth-kicker"><svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg> Private Executive Network</div>
+        <h1 class="auth-hero-title">Where Asia's Founders, CEOs &amp; Capital Converge.</h1>
+        <p class="auth-hero-sub">Vetted C-suite leaders, cross-border M&amp;A deal flow, AI synergy matchmaking, and private regional chapters across Asia, the Middle East, and Europe.</p>
+
+        <div class="auth-metrics-row">
+          <div class="auth-metric-box">
+            <div class="auth-metric-num">15+</div>
+            <div class="auth-metric-lbl">Global Chapters</div>
+          </div>
+          <div class="auth-metric-box">
+            <div class="auth-metric-num">100%</div>
+            <div class="auth-metric-lbl">Vetted C-Suite</div>
+          </div>
+          <div class="auth-metric-box">
+            <div class="auth-metric-num">NDA</div>
+            <div class="auth-metric-lbl">Protected VDR</div>
+          </div>
+        </div>
+
+        <div class="auth-teaser-stack">
+          <div class="auth-teaser-card">
+            <div class="auth-teaser-tag"><span>Live Deal Board · Capital Raise</span><span style="display:inline-flex; align-items:center; gap:4px; color:#E0D0C0;"><svg class="ui-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Members Only</span></div>
+            <div class="auth-teaser-title">Series B Regional Fintech Expansion · $15M Target</div>
+            <div class="auth-teaser-blur">Profitable APAC payment infrastructure seeking strategic co-investors and regional bank partners...</div>
+          </div>
+          <div class="auth-teaser-card">
+            <div class="auth-teaser-tag"><span>VIP Ticket Hub · Upcoming</span><span style="display:inline-flex; align-items:center; gap:4px; color:#10B981;">Complimentary Pass</span></div>
+            <div class="auth-teaser-title">Asia CEO Private Founders Dinner &amp; Deal Salon</div>
+            <div class="auth-teaser-blur">Invite-only executive roundtable with family offices, managing partners, and chapter presidents...</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:22px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:space-between; font-size:0.78em; color:#94A3B8;">
+        <span>Standard registration is complimentary upon approval.</span>
+        <span style="color:#E0D0C0; font-weight:700;">asiaceo.net</span>
+      </div>
+    </div>
+
+    <!-- Right Column: Auth Views -->
+    <div class="auth-forms-col">
   <div id="loginView" class="container">
 <div style="margin-top:20px; border-top:1px solid var(--border-color); padding-top:20px; text-align:center;">
         <p style="margin:0 0 10px 0; font-size:0.85em; color:var(--secondary-slate); text-transform:uppercase; letter-spacing:1px; font-weight:bold;">VIP Access</p>
@@ -928,33 +2161,33 @@ html, body {
   </div> 
 
 <div id="registerView" style="display:none;" class="container">
-    <div class="company-header" style="text-align:center;">Asia CEO Community</div><h2 style="border:none; text-align:center; width:100%;">New Registration</h2>
-<p style="text-align:center; color:var(--secondary-slate); font-size:0.9em; margin-bottom:25px;">Standard Registration is free. Premium Membership Tiers are available upon approval.</p>
+    <div class="company-header" style="text-align:center;">Asia CEO Community</div><h2 style="border:none; text-align:center; width:100%;">Apply for Membership</h2>
+    <div id="nominationBanner" class="nomination-banner"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg> You have been personally nominated to apply for ASIA CEO COMMUNITY.</div>
+    <p style="text-align:center; color:var(--secondary-slate); font-size:0.88em; margin-bottom:18px;">Standard membership is complimentary upon committee approval.</p>
+    <div class="reg-stepper">
+      <div id="regStepPill1" class="reg-step-pill active">1. Identity &amp; Role</div>
+      <div id="regStepPill2" class="reg-step-pill">2. Give / Get &amp; Verify</div>
+    </div>
     <div id="registerError" class="error-msg"></div>
 
-<!-- 🔥 NEW: Frictionless Executive Auto-Fill 🔥 -->
-    <div class="input-group" style="background:rgba(212, 175, 55, 0.05); padding:20px; border-radius:12px; border:1px dashed var(--accent-gold); margin-bottom:25px;">
-        <label style="color:var(--accent-gold); font-size:0.9em; display:flex; align-items:center; gap:8px;">
-            <span>⚡</span> Auto-Fill via Work Email (Optional)
-        </label>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <input type="email" id="regAutoFillEmail" placeholder="e.g. ceo@yourcompany.com" style="flex:1; min-width:200px; background:var(--bg-dark);">
-            <button class="btn-primary" style="width:auto; padding:12px 24px;" onclick="fetchExecutiveData()" id="btnFetchData">Scan & Auto-Fill</button>
-        </div>
-        <p style="font-size:0.8em; color:var(--secondary-slate); margin:8px 0 0 0;">Enter your business email to securely auto-populate your professional profile.</p>
+    <div id="regStep1">
+      <div class="profile-grid">
+        <div class="input-group"><label>First Name <span style="color:#EF4444;">*</span></label><input type="text" id="regFirstName"></div>
+        <div class="input-group"><label>Last Name <span style="color:#EF4444;">*</span></label><input type="text" id="regLastName"></div>
+        <div class="input-group"><label>Company Name <span style="color:#EF4444;">*</span></label><input type="text" id="regCompany"></div>
+        <div class="input-group"><label>Business Title <span style="color:#EF4444;">*</span></label><input type="text" id="regTitle"></div>
+        <div class="input-group"><label>Email Address <span style="color:#EF4444;">*</span></label><input type="email" id="regEmail" autocomplete="new-email"></div>
+        <div class="input-group"><label>Create Password <span style="color:#EF4444;">*</span></label><input type="password" id="regPassword" autocomplete="new-password"></div>
+      </div>
+      <button type="button" onclick="goToRegStep(2)" class="btn-primary" style="padding:15px; gap:8px;">Continue to Step 2 <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
     </div>
-    
-<div class="profile-grid">
-      <div class="input-group"><label>First Name <span style="color:#EF4444;">*</span></label><input type="text" id="regFirstName"></div>
-      <div class="input-group"><label>Last Name <span style="color:#EF4444;">*</span></label><input type="text" id="regLastName"></div>
-      <div class="input-group"><label>Company Name <span style="color:#EF4444;">*</span></label><input type="text" id="regCompany"></div>
-      <div class="input-group"><label>Business Title <span style="color:#EF4444;">*</span></label><input type="text" id="regTitle"></div>
-      <div class="input-group"><label>Core Expertise <span style="color:#EF4444;">*</span></label><input type="text" id="regExpertise" placeholder="e.g. Fintech, M&A"></div>
-      <div class="input-group"><label>What I Can Offer (Give)</label><input type="text" id="regOffer" placeholder="e.g. Warm intros to Dubai Family Offices"></div>
-      <div class="input-group"><label>Looking For (Get)</label><input type="text" id="regLooking" placeholder="e.g. Series A Lead Investor"></div>
-      <div class="input-group"><label>Email Address <span style="color:#EF4444;">*</span></label><input type="email" id="regEmail" autocomplete="new-email"></div>
-      <div class="input-group"><label>Create Password <span style="color:#EF4444;">*</span></label><input type="password" id="regPassword" autocomplete="new-password"></div>
-      <div class="input-group"><label>Mobile Number <span style="color:#EF4444;">*</span></label><input type="tel" id="regMobile"></div>
+
+    <div id="regStep2" style="display:none;">
+      <div class="profile-grid">
+        <div class="input-group"><label>Core Expertise <span style="color:#EF4444;">*</span></label><input type="text" id="regExpertise" placeholder="e.g. Fintech, M&A"></div>
+        <div class="input-group"><label>Mobile Number <span style="color:#EF4444;">*</span></label><input type="tel" id="regMobile"></div>
+        <div class="input-group"><label>What I Can Offer (Give)</label><input type="text" id="regOffer" placeholder="e.g. Warm intros to Dubai Family Offices"></div>
+        <div class="input-group"><label>Looking For (Get)</label><input type="text" id="regLooking" placeholder="e.g. Series A Lead Investor"></div>
 <div class="input-group">
           <label>Country / Region <span style="color:#EF4444;">*</span></label>
           <select id="regCountry" required>
@@ -1188,10 +2421,16 @@ html, body {
         <label style="display:flex; align-items:flex-start; gap:10px; font-size:0.85em; color:var(--secondary-slate); margin-bottom:10px; cursor:pointer;"><input type="checkbox" id="regTerms" style="width:20px; height:20px; margin:0; flex-shrink:0;"><span>I have read and agree to the <a href="https://www.asiaceo.club/terms-and-conditions" target="_blank" class="link-text">Terms and Conditions</a>.</span></label>
         <label style="display:flex; align-items:flex-start; gap:10px; font-size:0.85em; color:var(--secondary-slate); margin-bottom:10px; cursor:pointer;"><input type="checkbox" id="regPrivacy" style="width:20px; height:20px; margin:0; flex-shrink:0;"><span>I have read and agree to the <a href="https://www.asiaceo.club/privacypolicy" target="_blank" class="link-text">Privacy Policy</a>.</span></label>
     </div>
-    <button onclick="submitRegistration()" class="btn-primary" id="btnRegister" style="padding:16px;">Submit Application</button>
+    <div style="display:flex; gap:10px;">
+        <button type="button" onclick="goToRegStep(1)" class="btn-outline" style="flex:1; padding:15px;">← Back</button>
+        <button onclick="submitRegistration()" class="btn-primary" id="btnRegister" style="flex:2; padding:15px;">Submit Application</button>
+      </div>
+    </div> <!-- closes #regStep2 -->
     <div id="registerLoading" class="loader">Processing application...</div>
     <div style="text-align:center; margin-top:20px;"><button class="btn-text" onclick="showLoginView()" style="display:inline-block; border:none; background:none;">← Back to Login</button></div>
   </div>
+    </div> <!-- closes .auth-forms-col -->
+  </div> <!-- closes .auth-velvet-grid -->
 </div>
 
 <div id="dashboardView" style="display:none;" class="dashboard-layout">
@@ -1200,44 +2439,44 @@ html, body {
       <div class="sidebar-logo">Asia CEO</div>
 
 <div class="sidebar-menu" id="mobileNavGroup">
-    <button id="tabPulse" class="sidebar-btn active" onclick="switchTab('pulse')">Live Pulse <span style="color:#10B981;">●</span></button>
-    <button id="tabRadar" class="sidebar-btn" onclick="switchTab('radar')">📡 Live Radar</button>
-    <button id="tabSearch" class="sidebar-btn" onclick="switchTab('search')">Directory</button>
+    <button id="tabPulse" class="sidebar-btn active" onclick="switchTab('pulse')"><span class="sidebar-btn-label"><svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg> Live Pulse</span><span class="pulse-live-dot"></span></button>
+    <button id="tabRadar" class="sidebar-btn" onclick="switchTab('radar')"><span class="sidebar-btn-label"><svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg> Live Radar</span></button>
+    <button id="tabSearch" class="sidebar-btn" onclick="switchTab('search')"><span class="sidebar-btn-label"><svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Directory</span></button>
     
     <!-- THE EXCHANGE DROPDOWN -->
     <div class="sidebar-dropdown">
-        <button class="sidebar-btn" onclick="toggleMobileSidebarDropdown(event, this.parentElement)">💼 The Exchange ▾</button>
+        <button class="sidebar-btn" onclick="toggleMobileSidebarDropdown(event, this.parentElement)"><span class="sidebar-btn-label"><svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg> The Exchange</span><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="sidebar-dropdown-content">
-            <a id="tabGroupDeals" onclick="switchTab('dealBoard')">Deals & M&A</a>
-            <a id="tabGroupTalent" onclick="switchTab('talentBoard')">Executive Talent</a>
-            <a id="tabGroupBoard" onclick="switchTab('boardBoard')">Board Advisory</a>
-            <a id="tabGroupProcure" onclick="switchTab('procurementBoard')">B2B Services</a>
-            <a id="tabGroupExpansion" onclick="switchTab('marketEntryBoard')">Market Expansion</a>
+            <a id="tabGroupDeals" onclick="switchTab('dealBoard')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg> Deals & M&A</a>
+            <a id="tabGroupTalent" onclick="switchTab('talentBoard')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg> Executive Talent</a>
+            <a id="tabGroupBoard" onclick="switchTab('boardBoard')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg> Board Advisory</a>
+            <a id="tabGroupProcure" onclick="switchTab('procurementBoard')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg> B2B Services</a>
+            <a id="tabGroupExpansion" onclick="switchTab('marketEntryBoard')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg> Market Expansion</a>
         </div>
     </div>
 
     <!-- VIP HUB DROPDOWN -->
     <div class="sidebar-dropdown">
-        <button class="sidebar-btn" onclick="toggleMobileSidebarDropdown(event, this.parentElement)">✨ VIP Hub ▾</button>
+        <button class="sidebar-btn" onclick="toggleMobileSidebarDropdown(event, this.parentElement)"><span class="sidebar-btn-label"><svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg> VIP Hub</span><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="sidebar-dropdown-content">
-            <a id="tabPresidents" onclick="switchTab('presidents')">🌍 Chapter Presidents</a>
-            <a id="tabPartners" onclick="switchTab('partners')">🤝 Official Partners</a>
-            <a id="tabPostPartner" onclick="switchTab('postPartner')">📝 Partner Application</a>
-            <a id="tabPerks" onclick="switchTab('perks')">🎁 Member Perks</a>
-            <a id="tabTickets" onclick="switchTab('tickets')">🎟️ VIP Tickets</a>
-            <a id="tabGroupTravel" onclick="switchTab('travelBoard')">✈️ Travel Hub</a>
-            <a id="tabGroupEvents" onclick="switchTab('manageEvents')">📅 Manage Events</a>
+            <a id="tabPresidents" onclick="switchTab('presidents')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg> Chapter Presidents</a>
+            <a id="tabPartners" onclick="switchTab('partners')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg> Official Partners</a>
+            <a id="tabPostPartner" onclick="switchTab('postPartner')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> Partner Application</a>
+            <a id="tabPerks" onclick="switchTab('perks')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg> Member Perks</a>
+            <a id="tabTickets" onclick="switchTab('tickets')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg> VIP Tickets</a>
+            <a id="tabGroupTravel" onclick="switchTab('travelBoard')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg> Travel Hub</a>
+            <a id="tabGroupEvents" onclick="switchTab('manageEvents')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> Manage Events</a>
         </div>
     </div>
 
-    <!-- 🔥 THE "MORE" MENU -->
+    <!-- THE "MORE" MENU -->
     <div class="sidebar-dropdown" id="navMoreDropdown">
-        <button class="sidebar-btn" onclick="toggleMobileSidebarDropdown(event, this.parentElement)">⚙️ More ▾</button>
+        <button class="sidebar-btn" onclick="toggleMobileSidebarDropdown(event, this.parentElement)"><span class="sidebar-btn-label"><svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg> More</span><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="sidebar-dropdown-content">
-            <a id="tabLeaderboard" onclick="switchTab('leaderboard')">🏆 Leaderboard</a>
-            <a id="tabGroupBookmarks" onclick="switchTab('bookmarks')">Saved 🔖</a>
-            <a id="tabReferrals" onclick="switchTab('referrals')" style="display:none; color:var(--accent-gold);">Partner Hub</a>
-            <a id="tabAdmin" onclick="switchTab('admin')" style="display:none; color:#EF4444;">Admin 👑</a>
+            <a id="tabLeaderboard" onclick="switchTab('leaderboard')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> Leaderboard</a>
+            <a id="tabGroupBookmarks" onclick="switchTab('bookmarks')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg> Saved</a>
+            <a id="tabReferrals" onclick="switchTab('referrals')" style="display:none; color:var(--accent-gold);"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg> Partner Hub</a>
+            <a id="tabAdmin" onclick="switchTab('admin')" style="display:none; color:#EF4444;"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg> Admin</a>
         </div>
     </div>
 </div>
@@ -1257,16 +2496,20 @@ html, body {
         <!-- 🔥 FIX: Changed 0 to ... to prevent the "guest shell" flash -->
         <span class="credits-display"><span style="color:var(--secondary-slate); margin-right:5px;">Credits:</span> <span id="creditBalance" style="color: var(--accent-gold);"></span></span>
   
-        <button class="btn-text" id="aiConciergeBtnDesktop" onclick="toggleAiChat()" title="AI Concierge" style="display:none; border-color: var(--accent-gold); color: var(--accent-gold); box-shadow: 0 0 10px rgba(212, 175, 55, 0.2); font-weight: 600; gap: 8px;">
-            <span>🤖</span> Ask AI
+        <button class="btn-text" id="aiConciergeBtnDesktop" onclick="toggleAiChat()" title="AI Concierge" style="display:none; border-color: var(--accent-gold); color: var(--accent-gold); box-shadow: 0 0 10px rgba(212, 175, 55, 0.2); font-weight: 600; gap: 7px; padding: 8px 14px; font-size: 0.86em;">
+            <svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg> Ask AI
         </button>
 
-        <button class="btn-text" id="btnRefreshNative" onclick="refreshDashboard()" title="Sync Network"><span>🔄</span></button>
+        <button class="btn-text" id="btnNominateNav" type="button" onclick="openNominateModal()" title="Nominate a CEO" style="font-size:0.84em; font-weight:600; padding:8px 13px; border-color:rgba(212,175,55,0.45); color:var(--accent-gold);"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg> Nominate</button>
+
+        <button class="btn-text" id="themeToggleBtn" type="button" onclick="togglePortalTheme()" title="Switch Light / Dark Mode"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> Light</button>
+
+        <button class="btn-text" id="btnRefreshNative" onclick="refreshDashboard()" title="Sync Network"><svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></button>
 
         <!-- Alerts -->
         <div style="position:relative; display:inline-block;">
             <button class="btn-text" id="btnNotif" onclick="toggleNotifDropdown(event)" style="cursor:pointer;" title="Alerts">
-                <span style="pointer-events:none;">🔔</span>
+                <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
                 <div id="notifBadge" class="notification-badge" style="pointer-events:none;">0</div>
             </button>
             <div id="notifDropdown" class="omni-dropdown" style="right:0; left:auto; width:340px; padding:0;">
@@ -1276,20 +2519,20 @@ html, body {
 
         <!-- Messages -->
         <button class="btn-text" id="btnMessagesNav" onclick="switchTab('messages')" title="Secure Inbox">
-            <span>💬</span><div id="messageBadge" class="notification-badge">0</div>
+            <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div id="messageBadge" class="notification-badge">0</div>
         </button>
 
         <!-- Profile Dropdown (Replaces standalone History and Logout) -->
         <div style="position:relative; display:inline-block;">
             <button class="btn-text" id="btnProfileNav" onclick="toggleProfileMenu(event)" title="My Account">
-                <span>👤</span>
+                <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                 <!-- Moved history badge here to alert them on the profile icon -->
                 <div id="historyBadge" class="notification-badge" style="pointer-events:none;">!</div>
             </button>
             <div id="profileMenuDropdown" class="omni-dropdown" style="right:0; left:auto; width:220px; padding:0; overflow:hidden;">
-                <a class="profile-dropdown-item" onclick="switchTab('profile'); document.getElementById('profileMenuDropdown').style.display='none';">👤 My Profile</a>
-                <a class="profile-dropdown-item" onclick="switchTab('history'); document.getElementById('profileMenuDropdown').style.display='none';">📋 Activity History</a>
-                <a class="profile-dropdown-item danger" onclick="signOut()">🚪 Sign Out</a>
+                <a class="profile-dropdown-item" onclick="switchTab('profile'); document.getElementById('profileMenuDropdown').style.display='none';"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> My Profile</a>
+                <a class="profile-dropdown-item" onclick="switchTab('history'); document.getElementById('profileMenuDropdown').style.display='none';"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Activity History</a>
+                <a class="profile-dropdown-item danger" onclick="signOut()"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg> Sign Out</a>
             </div>
         </div>
     </div>
@@ -1443,13 +2686,37 @@ html, body {
 <div id="pulseTabContainer" style="display:none;">
     
     <!-- THE EXECUTIVE DISPATCH BANNER -->
-    <div id="executiveDispatchBanner" class="dispatch-banner"></div>
+    <div id="executiveDispatchBanner" class="dispatch-banner" style="max-width:1000px; margin-left:auto; margin-right:auto;"></div>
 
-    <div class="container" style="background:linear-gradient(135deg, #0f172a, var(--bg-dark)); padding: 25px 35px;">
+    <div class="pulse-workspace">
+      <div class="pulse-main-col">
+    <div class="container" style="background:var(--hero-bg); padding: 22px 28px; color:#FFFFFF;">
         <h2 style="border-bottom:none; margin:0; padding:0; display:flex; align-items:center; gap:10px;">
             <span style="color:#10B981; font-size:0.8em;">●</span> The Executive Pulse
         </h2>
         <p style="color:var(--secondary-slate); font-size:0.9em; margin-top:5px;">Real-time market intel, quick asks, and movements from the Asia CEO network.</p>
+    </div>
+    
+    <!-- FIRST-7-DAYS EXECUTIVE QUICK-START BAR -->
+    <div id="execQuickStartCard" class="quickstart-card" style="display:none;">
+        <div class="quickstart-header">
+            <h4 class="quickstart-title"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--brand-azure);"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg> Executive Quick-Start <span id="qsProgressBadge" class="quickstart-badge">0/3</span></h4>
+            <button type="button" onclick="dismissQuickStart()" style="background:none; border:none; color:var(--secondary-slate); font-size:0.78em; cursor:pointer; font-weight:600;">Dismiss ×</button>
+        </div>
+        <div class="quickstart-steps">
+            <div class="quickstart-step" id="qsStep1" onclick="triggerQuickStartStep(1)">
+                <span id="qsIcon1" style="color:var(--brand-azure);"><svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
+                <span class="qs-step-text">Complete your Give / Get profile</span>
+            </div>
+            <div class="quickstart-step" id="qsStep2" onclick="triggerQuickStartStep(2)">
+                <span id="qsIcon2" style="color:var(--brand-azure);"><svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
+                <span class="qs-step-text">Message 1 AI Match or claim a VIP pass</span>
+            </div>
+            <div class="quickstart-step" id="qsStep3" onclick="triggerQuickStartStep(3)">
+                <span id="qsIcon3" style="color:var(--brand-azure);"><svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
+                <span class="qs-step-text">Post a 1-line intro on Live Pulse</span>
+            </div>
+        </div>
     </div>
     
   <div class="pulse-container">
@@ -1477,24 +2744,24 @@ html, body {
             <!-- Composer Toolbar -->
             <div class="pulse-composer-toolbar">
                 <div class="pulse-media-tools">
-                    <button type="button" class="pulse-media-btn" onclick="document.getElementById('pulsePhotoInput').click()">📷 Photo</button>
-                    <button type="button" class="pulse-media-btn" onclick="document.getElementById('pulseVideoInput').click()">🎥 Short Video</button>
-                    <button type="button" class="pulse-media-btn" onclick="togglePulseVideoLinkBar()">🔗 Video Link</button>
+                    <button type="button" class="pulse-media-btn" onclick="document.getElementById('pulsePhotoInput').click()"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg> Photo</button>
+                    <button type="button" class="pulse-media-btn" onclick="document.getElementById('pulseVideoInput').click()"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg> Short Video</button>
+                    <button type="button" class="pulse-media-btn" onclick="togglePulseVideoLinkBar()"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></svg> Video Link</button>
                     <select id="pulseCategorySelect" style="width:auto; padding:8px 12px; font-size:0.82em; border-radius:20px; background:rgba(255,255,255,0.04); color:var(--text-light); border:1px solid var(--border-color); cursor:pointer;">
-                        <option value="Update">💡 Insight</option>
-                        <option value="Market Intel">📊 Market Intel</option>
-                        <option value="Deal Teaser">💼 Deal Teaser</option>
-                        <option value="Event Recap">🥂 Event Recap</option>
-                        <option value="Hiring / Seeking">🎯 Hiring / Seeking</option>
+                        <option value="Update">Insight</option>
+                        <option value="Market Intel">Market Intel</option>
+                        <option value="Deal Teaser">Deal Teaser</option>
+                        <option value="Event Recap">Event Recap</option>
+                        <option value="Hiring / Seeking">Hiring / Seeking</option>
                     </select>
                 </div>
 
                 <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
                     <span id="pulseCharCount" style="font-size:0.75em; color:var(--secondary-slate);">0/2000</span>
-                    <select id="pulseBountySelect" style="width:auto; padding:9px 14px; font-size:0.82em; border-radius:20px; background:rgba(212,175,55,0.05); color:var(--accent-gold); border:1px dashed var(--accent-gold); font-weight:bold; cursor:pointer; min-width:170px;">
+                    <select id="pulseBountySelect" style="width:auto; padding:9px 14px; font-size:0.82em; border-radius:20px; background:rgba(184,147,62,0.08); color:var(--accent-gold); border:1px dashed var(--accent-gold); font-weight:700; cursor:pointer; min-width:170px;">
                         <option value="0">Standard Post (Free)</option>
-                        <option value="1">🚨 1-Credit Bounty</option>
-                        <option value="3">🚨 3-Credit Bounty (Urgent)</option>
+                        <option value="1">1-Credit Bounty</option>
+                        <option value="3">3-Credit Bounty (Urgent)</option>
                     </select>
                     <button class="pulse-btn" id="btnSubmitPulse" onclick="submitPulse()" style="min-width:110px;">Post</button>
                 </div>
@@ -1503,14 +2770,93 @@ html, body {
 
         <!-- Feed Filter Tabs -->
         <div class="pulse-filter-bar">
-            <button type="button" class="pulse-filter-btn active" id="pFilterAll" onclick="setPulseFilter('all', this)">All Updates</button>
-            <button type="button" class="pulse-filter-btn" id="pFilterMedia" onclick="setPulseFilter('media', this)">📸 Photos & Videos</button>
-            <button type="button" class="pulse-filter-btn" id="pFilterBounty" onclick="setPulseFilter('bounty', this)">🚨 Active Bounties</button>
+            <button type="button" class="pulse-filter-btn active" id="pFilterAll" onclick="setPulseFilter('all', this)"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg> All Updates</button>
+            <button type="button" class="pulse-filter-btn" id="pFilterMedia" onclick="setPulseFilter('media', this)"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg> Photos & Videos</button>
+            <button type="button" class="pulse-filter-btn" id="pFilterBounty" onclick="setPulseFilter('bounty', this)"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> Active Bounties</button>
         </div>
 
         <div id="pulseLoading" class="loader" style="margin-top:0;">Syncing feed...</div>
         <div id="pulseFeedArea" class="pulse-feed"></div>
     </div>
+      </div> <!-- closes .pulse-main-col -->
+
+      <!-- STICKY RIGHT RAIL (Desktop) -->
+      <aside class="pulse-right-rail">
+        <!-- Widget 1: AI Synergy Matches -->
+        <div class="pulse-rail-card" id="pulseRailMatchesCard">
+            <div class="pulse-rail-header">
+                <h4 class="pulse-rail-title"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--brand-azure);"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg> AI Synergy Matches</h4>
+                <a class="pulse-rail-link" onclick="switchTab('search')">View All →</a>
+            </div>
+            <div id="pulseRailMatchesList" class="pulse-rail-list">
+                <div class="pulse-rail-empty">Finding high-synergy peers...</div>
+            </div>
+        </div>
+
+        <!-- Widget 2: Upcoming Events -->
+        <div class="pulse-rail-card" id="pulseRailEventsCard">
+            <div class="pulse-rail-header">
+                <h4 class="pulse-rail-title"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--brand-azure);"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> Upcoming Events</h4>
+                <a class="pulse-rail-link" onclick="switchTab('tickets')">VIP Tickets →</a>
+            </div>
+            <div id="pulseRailEventsList" class="pulse-rail-list">
+                <div class="pulse-rail-empty">Loading upcoming events...</div>
+            </div>
+        </div>
+
+        <!-- Widget 3: Knowledge Stream & C-Suite Magazine (asiaceo.net) -->
+        <div class="pulse-rail-card" id="pulseRailMediaCard">
+            <div class="pulse-rail-header">
+                <h4 class="pulse-rail-title"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--brand-azure);"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg> Knowledge Stream</h4>
+                <a class="pulse-rail-link" href="https://www.asiaceo.net" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:3px;">Explore <svg class="ui-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+            </div>
+            <div class="pulse-rail-list">
+                <a class="pulse-rail-episode" href="https://www.asiaceo.net" target="_blank" rel="noopener noreferrer">
+                    <div class="pulse-episode-icon"><svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></div>
+                    <div class="pulse-episode-info">
+                        <div class="pulse-episode-title">A Unique Mobile Drinks Service · Ep. 3</div>
+                        <div class="pulse-episode-guest">Pippa &amp; Trevor · The Little Bar Cart</div>
+                        <div class="pulse-episode-meta"><span class="pulse-media-tag">Video</span><span class="pulse-media-dur">29 mins</span></div>
+                    </div>
+                </a>
+                <a class="pulse-rail-episode" href="https://www.asiaceo.net" target="_blank" rel="noopener noreferrer">
+                    <div class="pulse-episode-icon"><svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></div>
+                    <div class="pulse-episode-info">
+                        <div class="pulse-episode-title">Venturing into Trading Card Games · Ep. 2</div>
+                        <div class="pulse-episode-guest">Frederick Ng · BBT Group</div>
+                        <div class="pulse-episode-meta"><span class="pulse-media-tag">Video</span><span class="pulse-media-dur">30 mins</span></div>
+                    </div>
+                </a>
+                <a class="pulse-rail-episode" href="https://www.asiaceo.net" target="_blank" rel="noopener noreferrer">
+                    <div class="pulse-episode-icon audio"><svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></div>
+                    <div class="pulse-episode-info">
+                        <div class="pulse-episode-title">Wellness Multiplied #15: Wellness as a Culture</div>
+                        <div class="pulse-episode-guest">Jasmine Liu &amp; Dasho Benji</div>
+                        <div class="pulse-episode-meta"><span class="pulse-media-tag audio">Podcast</span><span class="pulse-media-dur">22 mins</span></div>
+                    </div>
+                </a>
+            </div>
+
+            <a class="pulse-mag-spotlight" href="https://www.asiaceo.net" target="_blank" rel="noopener noreferrer">
+                <div style="min-width:0;">
+                    <div class="pulse-mag-kicker"><svg class="ui-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg> Publication</div>
+                    <div class="pulse-mag-title">C-Suite Magazine</div>
+                    <p class="pulse-mag-sub">Founder &amp; VC insights from asiaceo.net</p>
+                </div>
+                <span class="pulse-mag-cta">Read <svg class="ui-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
+            </a>
+        </div>
+
+        <!-- Widget 4: Nominate a CEO Peer -->
+        <div class="pulse-nominate-card">
+            <div style="display:flex; align-items:center; gap:8px; font-size:0.88em; font-weight:700; color:#FFFFFF; margin-bottom:6px;">
+                <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#E0D0C0;"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg> Nominate a Fellow CEO
+            </div>
+            <p style="font-size:0.78em; color:#CBD5E1; line-height:1.45; margin:0 0 12px 0;">Invite a vetted founder or C-suite peer. Earn <strong style="color:#E0D0C0;">+2 Credits &amp; +50 Rainmaker Pts</strong> upon approval.</p>
+            <button type="button" class="btn-primary" style="padding:9px 14px; font-size:0.8em; width:100%;" onclick="openNominateModal()">Share Personal Invite</button>
+        </div>
+      </aside>
+    </div> <!-- closes .pulse-workspace -->
 
     <!-- Pulse Share Modal -->
     <div id="pulseShareModal" class="modal-overlay" style="z-index:999999;">
@@ -1519,9 +2865,9 @@ html, body {
             <h3 style="color:var(--accent-gold); margin-top:0; border:none;">Share Executive Post</h3>
             <p id="pulseShareSnippet" style="font-size:0.85em; color:var(--secondary-slate); margin-bottom:20px; background:var(--bg-dark); padding:12px; border-radius:8px; border:1px solid var(--border-color);"></p>
             <div style="display:flex; flex-direction:column; gap:10px;">
-                <button class="btn-primary" onclick="executePulseShare('copy')">📋 Copy Post & Portal Link</button>
-                <button class="btn-outline" style="border-color:#25D366; color:#25D366;" onclick="executePulseShare('whatsapp')">💬 Share via WhatsApp</button>
-                <button class="btn-outline" style="border-color:#0A66C2; color:#38BDF8;" onclick="executePulseShare('linkedin')">💼 Share on LinkedIn</button>
+                <button class="btn-primary" style="gap:8px;" onclick="executePulseShare('copy')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy Post & Portal Link</button>
+                <button class="btn-outline" style="border-color:#25D366; color:#25D366; display:inline-flex; align-items:center; justify-content:center; gap:8px;" onclick="executePulseShare('whatsapp')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Share via WhatsApp</button>
+                <button class="btn-outline" style="border-color:#0A66C2; color:#38BDF8; display:inline-flex; align-items:center; justify-content:center; gap:8px;" onclick="executePulseShare('linkedin')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg> Share on LinkedIn</button>
             </div>
         </div>
     </div>
@@ -2340,9 +3686,14 @@ html, body {
 <!-- End Digital Membership Card -->
 
 <!-- 🔥 CORRECT BUTTON PLACEMENT (Outside the card, spanning the screen) -->
-<button id="btnDownloadPass" class="btn-primary" style="width: 100%; max-width: 400px; margin: 0 auto 30px auto; display: flex; font-size: 1em; padding: 14px;" onclick="generateLockScreenPass(this)">
-   📥 Download VIP Lock Screen Pass
+<div style="display:flex; flex-direction:column; gap:10px; max-width:400px; margin:0 auto 30px auto;">
+<button id="btnDownloadPass" class="btn-primary" style="width: 100%; display: flex; font-size: 0.96em; padding: 13px; gap:8px;" onclick="generateLockScreenPass(this)">
+   <svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Download VIP Lock Screen Pass
 </button>
+<button id="btnShareLinkedinCard" class="btn-outline" style="width: 100%; display: flex; align-items:center; justify-content:center; font-size: 0.92em; padding: 12px; gap:8px; border-color:var(--accent-gold); color:var(--accent-gold);" onclick="openLinkedinFlexModal()">
+   <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg> Share Membership on LinkedIn
+</button>
+</div>
 
 
 <div class="analytics-grid"><div class="analytics-card"><div class="analytics-number" id="statSearchApp">0</div><div class="analytics-label">Search Appearances</div></div><div class="analytics-card"><div class="analytics-number" id="statProfileReq">0</div><div class="analytics-label">Connection Requests</div></div><div class="analytics-card"><div class="analytics-number" style="color:var(--accent-gold);" id="statDealViews">0</div><div class="analytics-label">Deal Views</div></div><div class="analytics-card" style="border-color:#10B981; background:rgba(16, 185, 129, 0.05);"><div class="analytics-number" style="color:#10B981;" id="statVouches">0</div><div class="analytics-label">Trust Vouches</div></div></div>
@@ -2693,8 +4044,8 @@ html, body {
     </div>
 </div>
 
-<div id="aiConciergeBtnMobile" onclick="toggleAiChat()" style="display:none; position:fixed; top:85px; right:25px; background:linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark)); color:#000; width:65px; height:65px; border-radius:50%; align-items:center; justify-content:center; font-size:1.8em; cursor:pointer; box-shadow:0 10px 30px rgba(212, 175, 55, 0.4); z-index:99999; border: 2px solid #fff; transition: transform 0.3s;">
-    🤖
+<div id="aiConciergeBtnMobile" onclick="toggleAiChat()" style="display:none; position:fixed; top:85px; right:25px; background:linear-gradient(135deg, var(--brand-azure), var(--brand-azure-dark)); color:#FFFFFF; width:56px; height:56px; border-radius:50%; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 10px 28px rgba(37, 99, 235, 0.38); z-index:99999; border: 2px solid #fff; transition: transform 0.3s;">
+    <svg class="ui-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
 </div>
 
 
@@ -2716,6 +4067,42 @@ html, body {
     </div>
 
 </div>
+
+<!-- 1-CLICK NOMINATE A CEO MODAL -->
+<div id="nominateModal" class="modal-overlay" style="z-index:999999;">
+    <div class="modal-content" style="max-width:440px; text-align:center;">
+        <button class="close-modal" onclick="closeModal('nominateModal')">×</button>
+        <div style="width:48px; height:48px; border-radius:50%; background:var(--brand-azure-soft); color:var(--brand-azure); display:flex; align-items:center; justify-content:center; margin:0 auto 12px auto;">
+            <svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+        </div>
+        <h3 style="color:var(--text-light); margin:0 0 8px 0; border:none;">Nominate a Fellow CEO</h3>
+        <p style="font-size:0.86em; color:var(--secondary-slate); margin:0 0 16px 0; line-height:1.5;">Share your personal nomination link. When your peer is approved, you receive <strong style="color:var(--accent-gold);">+2 Credits &amp; +50 Rainmaker Points</strong>.</p>
+        <input type="text" id="nominateLinkInput" readonly class="readonly-field" style="text-align:center; font-size:0.82em; margin-bottom:14px; cursor:pointer;" onclick="this.select()">
+        <div style="display:flex; flex-direction:column; gap:10px;">
+            <button type="button" class="btn-primary" style="gap:8px;" onclick="shareNomination('copy')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy Nomination Link</button>
+            <button type="button" class="btn-outline" style="border-color:#25D366; color:#25D366; display:inline-flex; align-items:center; justify-content:center; gap:8px;" onclick="shareNomination('whatsapp')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Invite via WhatsApp</button>
+            <button type="button" class="btn-outline" style="border-color:#0A66C2; color:#38BDF8; display:inline-flex; align-items:center; justify-content:center; gap:8px;" onclick="shareNomination('linkedin')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg> Invite via LinkedIn</button>
+        </div>
+        <div id="nominateCopyMsg" style="font-size:0.8em; color:#10B981; margin-top:10px; min-height:18px; font-weight:600;"></div>
+    </div>
+</div>
+
+<!-- LINKEDIN ANNOUNCEMENT GRAPHIC MODAL -->
+<div id="linkedinFlexModal" class="modal-overlay" style="z-index:999999;">
+    <div class="modal-content" style="max-width:460px; text-align:center; max-height:90vh; overflow-y:auto;">
+        <button class="close-modal" onclick="closeModal('linkedinFlexModal')">×</button>
+        <h3 style="color:var(--text-light); margin:0 0 6px 0; border:none;">LinkedIn Announcement Kit</h3>
+        <p style="font-size:0.84em; color:var(--secondary-slate); margin:0 0 14px 0;">Download your official membership card graphic and share it with your network.</p>
+        <canvas id="linkedinFlexCanvas" width="1080" height="1080" style="width:100%; max-width:300px; height:auto; border-radius:12px; border:1px solid rgba(212,175,55,0.4); margin:0 auto 14px auto; display:block;"></canvas>
+        <div style="display:flex; flex-direction:column; gap:9px;">
+            <button type="button" class="btn-primary" style="gap:8px;" onclick="downloadLinkedinGraphic()"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Download Square Graphic (PNG)</button>
+            <button type="button" class="btn-outline" style="display:inline-flex; align-items:center; justify-content:center; gap:8px;" onclick="copyLinkedinCaption()"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy Announcement Caption</button>
+            <button type="button" class="btn-outline" style="border-color:#0A66C2; color:#38BDF8; display:inline-flex; align-items:center; justify-content:center; gap:8px;" onclick="window.open('https://www.linkedin.com/feed/?shareActive=true', '_blank')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg> Open LinkedIn Post</button>
+        </div>
+        <div id="linkedinFlexMsg" style="font-size:0.8em; color:#10B981; margin-top:10px; min-height:18px; font-weight:600;"></div>
+    </div>
+</div>
+
 <div id="iosConfirmModal" class="modal-overlay" style="align-items:flex-start; padding-top:10vh; z-index:999999;">
     <div class="modal-content" style="text-align:center; max-width: 400px;">
         <button class="close-modal" onclick="closeModal('iosConfirmModal')">×</button>
@@ -2730,6 +4117,34 @@ html, body {
 </div>
 
 <script>
+
+
+// ==========================================
+// EXECUTIVE LIGHT / DARK THEME CONTROLLER
+// ==========================================
+function applyPortalTheme(theme) {
+    const t = (theme === 'dark') ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('asiaCeoTheme', t); } catch(e) {}
+    const themeSvg = (t === 'dark') ? '<svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>' : '<svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+    const labelShort = (t === 'dark') ? 'Light' : 'Dark';
+    const labelFull = (t === 'dark') ? 'Light Mode' : 'Dark Mode';
+    const hdrBtn = document.getElementById('themeToggleBtn');
+    if (hdrBtn) hdrBtn.innerHTML = themeSvg + ' ' + labelShort;
+    const authBtn = document.getElementById('authThemeToggle');
+    if (authBtn) authBtn.innerHTML = themeSvg + ' ' + labelFull;
+}
+
+function togglePortalTheme() {
+    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    applyPortalTheme(current === 'dark' ? 'light' : 'dark');
+}
+
+(function initPortalTheme() {
+    let savedTheme = 'dark';
+    try { savedTheme = localStorage.getItem('asiaCeoTheme') || 'dark'; } catch(e) {}
+    applyPortalTheme(savedTheme);
+})();
 
 function clearAllNotifications(e) { e.stopPropagation(); document.getElementById('notifDropdown').innerHTML = '<div style="padding:15px; text-align:center; color:var(--secondary-slate); font-size:0.9em;">All caught up!</div>'; }
 
@@ -3012,8 +4427,14 @@ window.addEventListener('message', function(event) {
     if (!isAllowedOrigin(event.origin)) return;
     // 1. Handle regular web tracking
     if(event.data && event.data.action === 'loadUrlParams') { 
-        if (event.data.ref) { try { trackedReferrerEmail = atob(event.data.ref); } catch(e) {} } 
+        if (event.data.ref) { 
+            try { trackedReferrerEmail = atob(event.data.ref); } catch(e) {} 
+            if (typeof showNominationBannerIfReferred === 'function') showNominationBannerIfReferred();
+        } 
         if (event.data.vdrTrack) { vdrTrackingId = event.data.vdrTrack; } 
+        if (event.data.actionParam === 'claim' || event.data.claim) {
+            if (!loggedInUser && typeof showClaimView === 'function') showClaimView();
+        }
         
         // 🔥 NEW: Catch the O2O Partner Verification ID from the Wix Parent Window
         if (event.data.verifyID) {
@@ -3103,6 +4524,19 @@ function initializePortal() {
 
     window.parent.postMessage({ action: 'pageReady' }, "*");
 
+    // Direct URL param support for ?ref= and ?action=claim (Event Table-Tent QR Deep Link)
+    try {
+        const _urlP = new URLSearchParams(window.location.search);
+        const _refP = _urlP.get('ref');
+        if (_refP) {
+            try { trackedReferrerEmail = atob(_refP); } catch(e) {}
+            if (typeof showNominationBannerIfReferred === 'function') showNominationBannerIfReferred();
+        }
+        if ((_urlP.get('action') === 'claim' || _urlP.get('claim') === '1') && !localStorage.getItem('asiaCeoToken')) {
+            setTimeout(() => { if (!loggedInUser && typeof showClaimView === 'function') showClaimView(); }, 150);
+        }
+    } catch(e) {}
+
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
     if (isIOS) {
         let billingBtn = document.getElementById('btnBillingNav');
@@ -3161,7 +4595,7 @@ function initializePortal() {
 
         document.getElementById('loginView').style.display = 'none';
         document.getElementById('authContainer').style.display = 'none';
-        document.getElementById('dashboardView').style.display = 'flex';
+        document.getElementById('dashboardView').style.display = 'flex'; const _at = document.getElementById('authThemeToggle'); if(_at) _at.style.display = 'none';
         document.getElementById('aiConciergeBtnDesktop').style.display = 'flex'; 
         document.getElementById('aiConciergeBtnMobile').style.display = 'flex';
         
@@ -3233,7 +4667,7 @@ function switchTab(t, bypassHistory = false) {
     let setActive = (id) => document.querySelectorAll('#' + id).forEach(el => el.classList.add('active'));
 
     if(t==='profile') { loadMyProfile(); } 
-    else if(t==='pulse') { setActive('tabPulse'); setTimeout(() => { loadPulseFeed(); loadDispatchBanner(); }, 50); } 
+    else if(t==='pulse') { setActive('tabPulse'); setTimeout(() => { loadPulseFeed(); loadDispatchBanner(); loadPulseRightRail(); initQuickStartBar(); }, 50); } 
     else if(t==='radar') { setActive('tabRadar'); loadLiveRadar(); } 
     else if(t==='history') { if(document.getElementById('historyBadge')) document.getElementById('historyBadge').style.display = 'none'; localStorage.setItem(loggedInUser + '_historyCount', latestHistoryCount); loadFullHistory(); } 
     else if(t==='messages') { if (activeChatEmail !== "") openChat(activeChatEmail, activeChatName); else loadInbox(); } 
@@ -3612,14 +5046,14 @@ function handleLoginResponse(res) {
         
         document.getElementById('loginView').style.display = 'none';
         document.getElementById('authContainer').style.display = 'none'; 
-        document.getElementById('dashboardView').style.display = 'flex'; 
+        document.getElementById('dashboardView').style.display = 'flex'; const _at = document.getElementById('authThemeToggle'); if(_at) _at.style.display = 'none'; 
         document.getElementById('aiConciergeBtnDesktop').style.display = 'flex'; 
         document.getElementById('aiConciergeBtnMobile').style.display = 'flex';                
         silentHistoryCheck();
 
         if(res.recommendations && res.recommendations.length > 0) { 
             document.getElementById('recommendationsSection').style.display = 'block';
-            renderCards(res.recommendations.slice(0, 3), 'recCards', false); 
+            renderCards(res.recommendations.slice(0, 3), 'recCards', false); if (typeof renderPulseRailMatches === 'function') renderPulseRailMatches(res.recommendations); 
         } 
         
         checkVDRTracking();
@@ -3678,46 +5112,6 @@ function handleLoginResponse(res) {
   function showLoginError(msg) { document.getElementById('loginError').innerText = msg; document.getElementById('loginError').style.display = 'block'; }
   function signOut() { activeSessionToken = ''; localStorage.removeItem('asiaCeoToken'); localStorage.removeItem('asiaCeoSession'); localStorage.removeItem('cardsUserEmail'); localStorage.removeItem('cardsUserPass'); window.top.location.href = "https://www.asiaceo.net"; }
   
-function fetchExecutiveData() {
-    const email = document.getElementById('regAutoFillEmail').value.trim();
-    if (!email || !email.includes("@")) {
-        alert("Please enter a valid work email address.");
-        return;
-    }
-    
-    const btn = document.getElementById('btnFetchData');
-    btn.innerText = "Scanning Network...";
-    btn.disabled = true;
-
-    // Send the Email to your secure Wix Backend
-    google.script.run.withSuccessHandler(res => {
-        btn.innerText = "Scan & Auto-Fill";
-        btn.disabled = false;
-        
-        if (res && res.success) {
-            if(res.data.first_name) document.getElementById('regFirstName').value = res.data.first_name;
-            if(res.data.last_name) document.getElementById('regLastName').value = res.data.last_name;
-            if(res.data.headline) document.getElementById('regTitle').value = res.data.headline.split(' at ')[0];
-            if(res.data.company) document.getElementById('regCompany').value = res.data.company;
-            if(res.data.country) document.getElementById('regCountry').value = res.data.country;
-            document.getElementById('regEmail').value = email; 
-            
-            if(res.data.profile_pic_url) {
-                document.getElementById('regHiddenBase64Pic').value = res.data.profile_pic_url;
-                document.getElementById('regPicPreview').src = res.data.profile_pic_url;
-                document.getElementById('regPicPreview').style.display = 'block';
-            }
-            alert("Profile successfully populated!");
-        } else {
-            alert(res.error || "Could not fetch profile data. Please fill manually.");
-        }
-    }).withFailureHandler(err => {
-        btn.innerText = "Scan & Auto-Fill";
-        btn.disabled = false;
-        alert("Backend Error: " + err.message);
-    }).scrapeExecutiveProfile(email); 
-}
-    
 function submitRegistration() { 
     const err = document.getElementById('registerError'); err.style.display = 'none'; 
     const termsBox = document.getElementById('regTerms');
@@ -3876,7 +5270,7 @@ function verifyOTP() {
    
             document.getElementById('otpView').style.display = 'none'; 
             document.getElementById('authContainer').style.display = 'none'; 
-            document.getElementById('dashboardView').style.display = 'flex';
+            document.getElementById('dashboardView').style.display = 'flex'; const _at = document.getElementById('authThemeToggle'); if(_at) _at.style.display = 'none';
             document.getElementById('aiConciergeBtnDesktop').style.display = 'flex'; 
             document.getElementById('aiConciergeBtnMobile').style.display = 'flex';
             
@@ -3884,7 +5278,7 @@ function verifyOTP() {
             
             if(res.recommendations && res.recommendations.length > 0) { 
                 document.getElementById('recommendationsSection').style.display = 'block';
-                renderCards(res.recommendations.slice(0, 3), 'recCards', false); 
+                renderCards(res.recommendations.slice(0, 3), 'recCards', false); if (typeof renderPulseRailMatches === 'function') renderPulseRailMatches(res.recommendations); 
             } 
             
             checkVDRTracking();
@@ -4835,7 +6229,7 @@ const inqBody = document.getElementById('container-deals-inquiries');
 
 function refreshDashboard() { 
     const btn = document.getElementById('btnRefreshNative'); 
-    if(btn) { btn.innerHTML = "<span>⏳</span>"; btn.disabled = true; }
+    if(btn) { btn.innerHTML = '<svg class="ui-icon ui-spin" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>'; btn.disabled = true; }
     
     google.script.run.withSuccessHandler(res => { 
         if(res && res.success) { 
@@ -4856,7 +6250,7 @@ function refreshDashboard() {
             
             if (res.recommendations && res.recommendations.length > 0) { 
                 document.getElementById('recCards').innerHTML = ''; 
-                setTimeout(() => { renderCards(res.recommendations.slice(0, 3), 'recCards', false); }, 200); 
+                setTimeout(() => { renderCards(res.recommendations.slice(0, 3), 'recCards', false); if (typeof renderPulseRailMatches === 'function') renderPulseRailMatches(res.recommendations); }, 200); 
             } 
         } 
         silentHistoryCheck(); 
@@ -4883,11 +6277,11 @@ function refreshDashboard() {
         else if(activeTab === 'admin') loadAdminAnalytics(); 
         
         if(btn) {
-            setTimeout(() => { btn.innerHTML = "<span>🔄</span>"; btn.disabled = false; }, 1000); 
+            setTimeout(() => { btn.innerHTML = '<svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>'; btn.disabled = false; }, 1000); 
         }
     }).withFailureHandler(err => { 
         alert("Network Timeout. Please try refreshing again."); 
-        if(btn) { btn.innerHTML = "<span>🔄</span>"; btn.disabled = false; }
+        if(btn) { btn.innerHTML = '<svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>'; btn.disabled = false; }
     }).getUserProfile(loggedInUser, Date.now()); 
 }
     
@@ -5419,6 +6813,165 @@ function setPulseFilter(filterType, btn) {
     renderPulseFeedList();
 }
 
+
+// ==========================================================
+// LIVE PULSE RIGHT RAIL CONTROLLERS (AI MATCHES + EVENTS)
+// ==========================================================
+let cachedPulseMatches = [];
+let pulseRailEventsLoaded = false;
+
+function renderPulseRailMatches(recs) {
+    const list = document.getElementById('pulseRailMatchesList');
+    if (!list) return;
+    if (Array.isArray(recs) && recs.length > 0) {
+        cachedPulseMatches = recs;
+    }
+    if (!cachedPulseMatches || cachedPulseMatches.length === 0) {
+        list.innerHTML = '<div class="pulse-rail-empty">Complete your Give/Get profile to unlock AI executive matches.</div>';
+        return;
+    }
+
+    list.innerHTML = '';
+    cachedPulseMatches.slice(0, 3).forEach(item => {
+        let safeFirst = item.firstName || 'Executive';
+        let safeLast = item.lastName || '';
+        try { safeFirst = decodeURIComponent(escape(safeFirst)); } catch(e) {}
+        try { safeLast = decodeURIComponent(escape(safeLast)); } catch(e) {}
+        const fullName = (safeFirst + ' ' + safeLast).trim();
+        const initials = item.company ? item.company.substring(0, 2).toUpperCase() : (safeFirst.substring(0, 2).toUpperCase() || 'EX');
+        const avatarHtml = item.profilePic ? `<img src="${escapeHTML(item.profilePic)}" alt="">` : escapeHTML(initials);
+        const pct = item.synergyPercent ? `${item.synergyPercent}%` : 'Match';
+        const reason = item.aiReason || item.industry || 'High executive synergy';
+        const safeItemStr = escape(JSON.stringify(item));
+
+        const el = document.createElement('div');
+        el.className = 'pulse-rail-match';
+        el.onclick = () => showProfileModal(safeItemStr);
+        el.innerHTML = `
+            <div class="pulse-rail-avatar">${avatarHtml}</div>
+            <div class="pulse-rail-match-info">
+                <div class="pulse-rail-name-row">
+                    <span class="pulse-rail-name">${escapeHTML(fullName)}</span>
+                    <span class="pulse-match-pill">${escapeHTML(pct)}</span>
+                </div>
+                <div class="pulse-rail-sub">${escapeHTML(item.title || 'Executive')}${item.company ? ' @ ' + escapeHTML(item.company) : ''}</div>
+                <div class="pulse-rail-reason">${escapeHTML(reason)}</div>
+            </div>
+        `;
+        list.appendChild(el);
+    });
+}
+
+function parseShortEventDate(dateStr) {
+    if (!dateStr) return { mon: 'VIP', day: '•' };
+    const d = new Date(dateStr);
+    if (!isNaN(d.getTime())) {
+        const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+        return { mon: months[d.getMonth()], day: String(d.getDate()).padStart(2, '0') };
+    }
+    const parts = String(dateStr).trim().split(/[\s,/-]+/);
+    if (parts.length >= 2) {
+        return { mon: parts[0].substring(0, 3).toUpperCase(), day: parts[1].substring(0, 2) };
+    }
+    return { mon: 'EVENT', day: '★' };
+}
+
+function renderPulseRailEvents(items) {
+    const list = document.getElementById('pulseRailEventsList');
+    if (!list) return;
+    if (!items || items.length === 0) {
+        list.innerHTML = '<div class="pulse-rail-empty">No upcoming events scheduled yet.</div>';
+        return;
+    }
+    list.innerHTML = '';
+    items.slice(0, 4).forEach(ev => {
+        const dt = parseShortEventDate(ev.date);
+        const targetTab = ev.isTicket ? 'tickets' : 'manageEvents';
+        const badgeText = ev.isTicket
+            ? (ev.hasClaimed ? '✓ Claimed' : `${ev.available} left`)
+            : 'RSVP';
+
+        const el = document.createElement('div');
+        el.className = 'pulse-rail-event';
+        el.onclick = () => switchTab(targetTab);
+        el.innerHTML = `
+            <div class="pulse-event-date-box">
+                <span class="pulse-event-month">${escapeHTML(dt.mon)}</span>
+                <span class="pulse-event-day">${escapeHTML(dt.day)}</span>
+            </div>
+            <div class="pulse-rail-event-info">
+                <div class="pulse-rail-event-title">${escapeHTML(ev.title || 'Executive Event')}</div>
+                <div class="pulse-rail-event-meta">
+                    <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHTML(ev.sub || ev.date || 'Upcoming')}</span>
+                    <span class="pulse-rail-event-badge">${escapeHTML(badgeText)}</span>
+                </div>
+            </div>
+        `;
+        list.appendChild(el);
+    });
+}
+
+function loadPulseRightRail() {
+    if (!loggedInUser) return;
+
+    // 1. AI Synergy Matches
+    if (cachedPulseMatches.length > 0) {
+        renderPulseRailMatches(cachedPulseMatches);
+    } else {
+        google.script.run.withSuccessHandler(res => {
+            if (res && res.recommendations) {
+                renderPulseRailMatches(res.recommendations);
+            } else {
+                renderPulseRailMatches([]);
+            }
+        }).withFailureHandler(() => {
+            renderPulseRailMatches([]);
+        }).getUserProfile(loggedInUser, Date.now());
+    }
+
+    // 2. Upcoming Events (VIP Tickets first, supplemented by Platform Events)
+    if (pulseRailEventsLoaded) return;
+    google.script.run.withSuccessHandler(res => {
+        let combined = [];
+        if (res && res.success && Array.isArray(res.tickets)) {
+            res.tickets.forEach(t => {
+                combined.push({
+                    title: t.title,
+                    date: t.date,
+                    sub: t.sponsor || 'VIP Partner Event',
+                    available: t.available,
+                    hasClaimed: t.hasClaimed,
+                    isTicket: true
+                });
+            });
+        }
+        if (combined.length >= 3) {
+            pulseRailEventsLoaded = true;
+            renderPulseRailEvents(combined);
+            return;
+        }
+        google.script.run.withSuccessHandler(evRes => {
+            pulseRailEventsLoaded = true;
+            if (evRes && evRes.success && Array.isArray(evRes.events)) {
+                evRes.events.forEach(e => {
+                    combined.push({
+                        title: e.title,
+                        date: e.date,
+                        sub: e.date || 'Global Chapter Event',
+                        isTicket: false
+                    });
+                });
+            }
+            renderPulseRailEvents(combined);
+        }).withFailureHandler(() => {
+            pulseRailEventsLoaded = true;
+            renderPulseRailEvents(combined);
+        }).getAllAdminEvents();
+    }).withFailureHandler(() => {
+        renderPulseRailEvents([]);
+    }).getActiveTickets(loggedInUser);
+}
+
 function loadPulseFeed() { 
     document.getElementById('pulseLoading').style.display = 'block'; 
     const feedArea = document.getElementById('pulseFeedArea'); 
@@ -5438,6 +6991,17 @@ function loadPulseFeed() {
         feedArea.innerHTML = `<div class="error-msg" style="display:block;">Failed to load feed: ${escapeHTML(err.message)}</div>`;
     }).getPulseUpdates(Date.now());
 }
+
+
+const PULSE_ICON_LIKE = '<svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
+const PULSE_ICON_LIKE_SM = '<svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
+const PULSE_ICON_COMMENT = '<svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>';
+const PULSE_ICON_SHARE = '<svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>';
+const PULSE_ICON_MAIL = '<svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>';
+const PULSE_ICON_FLAME = '<svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>';
+const PULSE_ICON_HANDSHAKE = '<svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>';
+const PULSE_ICON_CHECK = '<svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>';
+const PULSE_ICON_LOCK = '<svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
 
 function renderPulseFeedList() {
     const feedArea = document.getElementById('pulseFeedArea');
@@ -5473,7 +7037,7 @@ function renderPulseFeedList() {
                     card.style.boxShadow = '0 0 15px rgba(239, 68, 68, 0.15)';
                     bountyHtml = `
                         <div class="bounty-box" style="background: rgba(239, 68, 68, 0.1); border: 1px solid #EF4444; padding: 8px 12px; border-radius: 8px; display:flex; justify-content:space-between; align-items:center;">
-                            <span class="bounty-label" style="color:#EF4444; font-weight:bold; font-size:0.85em; letter-spacing:1px;">🚨 ${u.bountyAmount} CREDIT BOUNTY</span>
+                            <span class="bounty-label" style="color:#EF4444; font-weight:bold; font-size:0.85em; letter-spacing:1px; display:inline-flex; align-items:center; gap:6px;">${PULSE_ICON_FLAME} ${u.bountyAmount} CREDIT BOUNTY</span>
                             <span class="bounty-timer" data-expiry="${u.bountyExpiry}" style="color:#FCA5A5; font-family:monospace; font-weight:bold; font-size:0.9em;">Calculating...</span>
                         </div>`;
                 }
@@ -5481,13 +7045,13 @@ function renderPulseFeedList() {
             if (u.bountyStatus === 'Active' && (u.email || "").toLowerCase() !== myEmailLower) {
                 let safeName = u.name || 'Executive';
                 try { safeName = decodeURIComponent(escape(safeName)); } catch(e) {}
-                bountyActionBtn = `<button class="pulse-social-btn" style="background:#EF4444; color:#fff;" onclick="claimIntroBounty('${u.id}', '${escape(u.email)}', '${escape(safeName)}')">🤝 Claim ${u.bountyAmount} Credit${u.bountyAmount > 1 ? 's' : ''}</button>`;
+                bountyActionBtn = `<button class="pulse-social-btn" style="background:#EF4444; color:#fff;" onclick="claimIntroBounty('${u.id}', '${escape(u.email)}', '${escape(safeName)}')">${PULSE_ICON_HANDSHAKE} Claim ${u.bountyAmount} Credit${u.bountyAmount > 1 ? 's' : ''}</button>`;
             } else if (u.bountyStatus === 'In Progress' && (u.email || "").toLowerCase() === myEmailLower) {
-                bountyActionBtn = `<button class="pulse-social-btn" style="background:#10B981; color:#fff;" onclick="confirmBountyRelease('${u.id}')">✅ Release ${u.bountyAmount} Pts</button>`;
+                bountyActionBtn = `<button class="pulse-social-btn" style="background:#10B981; color:#fff;" onclick="confirmBountyRelease('${u.id}')">${PULSE_ICON_CHECK} Release ${u.bountyAmount} Pts</button>`;
             } else if (u.bountyStatus === 'In Progress') {
-                bountyHtml = `<div style="color:#D4AF37; font-size:0.85em; font-weight:bold;">🔒 Intro in Progress</div>`;
+                bountyHtml = `<div style="color:#D4AF37; font-size:0.85em; font-weight:bold; display:inline-flex; align-items:center; gap:6px;">${PULSE_ICON_LOCK} Intro in Progress</div>`;
             } else if (u.bountyStatus === 'Completed') {
-                bountyHtml = `<div style="color:#10B981; font-size:0.85em; font-weight:bold;">✅ Bounty Paid</div>`;
+                bountyHtml = `<div style="color:#10B981; font-size:0.85em; font-weight:bold; display:inline-flex; align-items:center; gap:6px;">${PULSE_ICON_CHECK} Bounty Paid</div>`;
             }
         }
 
@@ -5531,7 +7095,7 @@ function renderPulseFeedList() {
 
         let directMsgBtn = '';
         if (!bountyActionBtn && (u.email || "").toLowerCase() !== myEmailLower) {
-            directMsgBtn = `<button class="pulse-social-btn" onclick="openChat('${escape(u.email)}', '${escape(displayHeaderName)}')">✉️ Message</button>`;
+            directMsgBtn = `<button class="pulse-social-btn" onclick="openChat('${escape(u.email)}', '${escape(displayHeaderName)}')">${PULSE_ICON_MAIL} Message</button>`;
         }
 
         const categoryBadge = u.category && u.category !== 'Update'
@@ -5553,13 +7117,13 @@ function renderPulseFeedList() {
             ${u.text ? `<p class="pulse-text" style="white-space:pre-wrap;">${escapeHTML(u.text)}</p>` : ''}
             ${mediaHtml}
             <div class="pulse-stats-row">
-                <span id="pulseLikeStat_${u.id}">${likeCount > 0 ? '👍 ' + likeCount + (likeCount === 1 ? ' Like' : ' Likes') : 'Be the first to like this'}</span>
+                <span id="pulseLikeStat_${u.id}" style="display:inline-flex; align-items:center; gap:5px;">${likeCount > 0 ? PULSE_ICON_LIKE_SM + ' ' + likeCount + (likeCount === 1 ? ' Like' : ' Likes') : 'Be the first to like this'}</span>
                 <span style="cursor:pointer;" onclick="togglePulseComments('${u.id}')"><span id="pulseCmtStat_${u.id}">${comments.length} ${comments.length === 1 ? 'Comment' : 'Comments'}</span> • <span id="pulseShareStat_${u.id}">${shareCount} ${shareCount === 1 ? 'Share' : 'Shares'}</span></span>
             </div>
             <div class="pulse-social-bar">
-                <button class="pulse-social-btn ${isLiked ? 'liked' : ''}" id="pulseLikeBtn_${u.id}" onclick="handlePulseLike('${u.id}')">${isLiked ? '👍 Liked' : '👍 Like'}</button>
-                <button class="pulse-social-btn" onclick="togglePulseComments('${u.id}')">💬 Comment</button>
-                <button class="pulse-social-btn" onclick="openPulseShareModal('${u.id}')">↗️ Share</button>
+                <button class="pulse-social-btn ${isLiked ? 'liked' : ''}" id="pulseLikeBtn_${u.id}" onclick="handlePulseLike('${u.id}')">${PULSE_ICON_LIKE} ${isLiked ? 'Liked' : 'Like'}</button>
+                <button class="pulse-social-btn" onclick="togglePulseComments('${u.id}')">${PULSE_ICON_COMMENT} Comment</button>
+                <button class="pulse-social-btn" onclick="openPulseShareModal('${u.id}')">${PULSE_ICON_SHARE} Share</button>
                 ${bountyActionBtn || directMsgBtn}
             </div>
             <div class="pulse-comments-box" id="pulseCommentsBox_${u.id}">
@@ -5617,20 +7181,20 @@ function handlePulseLike(postId) {
     if (wasLiked) {
         likedBy = likedBy.filter(e => e !== myEmailLower);
         btn.classList.remove('liked');
-        btn.innerText = '👍 Like';
+        btn.innerHTML = PULSE_ICON_LIKE + ' Like';
     } else {
         likedBy.push(myEmailLower);
         btn.classList.add('liked');
-        btn.innerText = '👍 Liked';
+        btn.innerHTML = PULSE_ICON_LIKE + ' Liked';
     }
     post.likedBy = likedBy;
     post.likeCount = likedBy.length;
-    if (stat) stat.innerText = post.likeCount > 0 ? `👍 ${post.likeCount} ${post.likeCount === 1 ? 'Like' : 'Likes'}` : 'Be the first to like this';
+    if (stat) stat.innerHTML = post.likeCount > 0 ? `${PULSE_ICON_LIKE_SM} ${post.likeCount} ${post.likeCount === 1 ? 'Like' : 'Likes'}` : 'Be the first to like this';
 
     google.script.run.withSuccessHandler(res => {
         if (res && res.success) {
             post.likeCount = res.likeCount;
-            if (stat) stat.innerText = res.likeCount > 0 ? `👍 ${res.likeCount} ${res.likeCount === 1 ? 'Like' : 'Likes'}` : 'Be the first to like this';
+            if (stat) stat.innerHTML = res.likeCount > 0 ? `${PULSE_ICON_LIKE_SM} ${res.likeCount} ${res.likeCount === 1 ? 'Like' : 'Likes'}` : 'Be the first to like this';
         }
     }).togglePulseLike(postId, loggedInUser);
 }
@@ -7369,6 +8933,242 @@ function triggerPartnerVerification(verifyId) {
         callbackId: callbackId 
     }, "*");
 }
+
+// ==========================================
+// GROWTH & ACQUISITION CONTROLLERS
+// ==========================================
+function showNominationBannerIfReferred() {
+    const b = document.getElementById('nominationBanner');
+    if (b && trackedReferrerEmail) b.style.display = 'block';
+}
+
+function goToRegStep(step) {
+    const err = document.getElementById('registerError');
+    if (err) err.style.display = 'none';
+    if (step === 2) {
+        const fn = (document.getElementById('regFirstName').value || '').trim();
+        const ln = (document.getElementById('regLastName').value || '').trim();
+        const co = (document.getElementById('regCompany').value || '').trim();
+        const ti = (document.getElementById('regTitle').value || '').trim();
+        const em = (document.getElementById('regEmail').value || '').trim();
+        const pw = document.getElementById('regPassword').value || '';
+        if (!fn || !ln || !co || !ti || !em.includes('@') || pw.length < 4) {
+            if (err) {
+                err.innerText = "Please complete your name, company, title, valid email, and password (4+ chars) to continue.";
+                err.style.display = 'block';
+            }
+            return;
+        }
+        document.getElementById('regStep1').style.display = 'none';
+        document.getElementById('regStep2').style.display = 'block';
+        document.getElementById('regStepPill1').classList.remove('active');
+        document.getElementById('regStepPill2').classList.add('active');
+    } else {
+        document.getElementById('regStep2').style.display = 'none';
+        document.getElementById('regStep1').style.display = 'block';
+        document.getElementById('regStepPill2').classList.remove('active');
+        document.getElementById('regStepPill1').classList.add('active');
+    }
+}
+
+// 1-Click Nominate a CEO Modal
+function openNominateModal() {
+    let encoded = '';
+    try { encoded = btoa(loggedInUser || ''); } catch(e) {}
+    const link = 'https://www.asiaceo.club/weeklyconnection?ref=' + encodeURIComponent(encoded);
+    const inp = document.getElementById('nominateLinkInput');
+    if (inp) inp.value = link;
+    const msg = document.getElementById('nominateCopyMsg');
+    if (msg) msg.innerText = '';
+    openModal('nominateModal');
+}
+
+function shareNomination(channel) {
+    const inp = document.getElementById('nominateLinkInput');
+    const link = inp ? inp.value : 'https://www.asiaceo.club/weeklyconnection';
+    const inviteText = `I'm part of ASIA CEO COMMUNITY—a vetted network of founders, C-suite leaders, and investors across Asia. I'd like to nominate you for a complimentary seat: ${link}`;
+    const msg = document.getElementById('nominateCopyMsg');
+    if (channel === 'copy') {
+        navigator.clipboard.writeText(link).then(() => {
+            if (msg) msg.innerText = 'Nomination link copied to clipboard!';
+        });
+    } else if (channel === 'whatsapp') {
+        window.open('https://wa.me/?text=' + encodeURIComponent(inviteText), '_blank');
+    } else if (channel === 'linkedin') {
+        window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(link), '_blank');
+    }
+}
+
+// First-7-Days Executive Quick-Start Bar
+function getQuickStartKey() { return 'asiaCeoQS_' + (loggedInUser || 'guest').toLowerCase(); }
+
+function initQuickStartBar() {
+    const card = document.getElementById('execQuickStartCard');
+    if (!card || !loggedInUser) return;
+    let state = { dismissed: false, s1: false, s2: false, s3: false };
+    try {
+        const raw = localStorage.getItem(getQuickStartKey());
+        if (raw) state = Object.assign(state, JSON.parse(raw));
+    } catch(e) {}
+    if (state.dismissed || (state.s1 && state.s2 && state.s3)) {
+        card.style.display = 'none';
+        return;
+    }
+    card.style.display = 'block';
+    const doneCount = [state.s1, state.s2, state.s3].filter(Boolean).length;
+    const badge = document.getElementById('qsProgressBadge');
+    if (badge) badge.innerText = doneCount + '/3';
+    [1, 2, 3].forEach(n => {
+        const el = document.getElementById('qsStep' + n);
+        const ic = document.getElementById('qsIcon' + n);
+        if (el) el.classList.toggle('done', !!state['s' + n]);
+        if (ic) ic.style.color = state['s' + n] ? '#10B981' : 'var(--brand-azure)';
+    });
+}
+
+function markQuickStartStep(n) {
+    if (!loggedInUser) return;
+    let state = { dismissed: false, s1: false, s2: false, s3: false };
+    try {
+        const raw = localStorage.getItem(getQuickStartKey());
+        if (raw) state = Object.assign(state, JSON.parse(raw));
+        state['s' + n] = true;
+        localStorage.setItem(getQuickStartKey(), JSON.stringify(state));
+    } catch(e) {}
+    initQuickStartBar();
+}
+
+function triggerQuickStartStep(n) {
+    markQuickStartStep(n);
+    if (n === 1) {
+        switchTab('profile');
+    } else if (n === 2) {
+        switchTab('search');
+    } else if (n === 3) {
+        const ta = document.getElementById('pulseInputText');
+        if (ta) { ta.focus(); ta.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    }
+}
+
+function dismissQuickStart() {
+    try {
+        const raw = localStorage.getItem(getQuickStartKey());
+        const state = raw ? JSON.parse(raw) : {};
+        state.dismissed = true;
+        localStorage.setItem(getQuickStartKey(), JSON.stringify(state));
+    } catch(e) {}
+    const card = document.getElementById('execQuickStartCard');
+    if (card) card.style.display = 'none';
+}
+
+// LinkedIn Announcement Graphic Generator (1080x1080 Canvas)
+function openLinkedinFlexModal() {
+    openModal('linkedinFlexModal');
+    const msg = document.getElementById('linkedinFlexMsg');
+    if (msg) msg.innerText = '';
+    const canvas = document.getElementById('linkedinFlexCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const w = 1080, h = 1080;
+
+    // Background gradient
+    const bg = ctx.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, '#131C31');
+    bg.addColorStop(0.55, '#0B1120');
+    bg.addColorStop(1, '#050811');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle Azure glow
+    const glow = ctx.createRadialGradient(w * 0.85, h * 0.15, 20, w * 0.85, h * 0.15, 420);
+    glow.addColorStop(0, 'rgba(64, 144, 240, 0.22)');
+    glow.addColorStop(1, 'rgba(64, 144, 240, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, w, h);
+
+    // Champagne Gold Outer Frame
+    ctx.strokeStyle = 'rgba(212, 175, 55, 0.55)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(48, 48, w - 96, h - 96);
+
+    const name = (document.getElementById('cardName') && document.getElementById('cardName').innerText) || 'Executive Member';
+    const title = (document.getElementById('cardTitle') && document.getElementById('cardTitle').innerText) || 'Chief Executive Officer';
+    const company = (document.getElementById('cardCompany') && document.getElementById('cardCompany').innerText) || 'ASIA CEO COMMUNITY';
+    const badge = (document.getElementById('vipCardBadge') && document.getElementById('vipCardBadge').innerText) || 'VIP MEMBER';
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#E0D0C0';
+    ctx.font = '700 28px Inter, sans-serif';
+    ctx.fillText('OFFICIAL MEMBER', w / 2, 175);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 68px Georgia, serif';
+    ctx.fillText('ASIA CEO COMMUNITY', w / 2, 265);
+
+    // Divider line
+    ctx.strokeStyle = '#4090F0';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(w / 2 - 90, 325);
+    ctx.lineTo(w / 2 + 90, 325);
+    ctx.stroke();
+
+    // Member Name
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 64px Georgia, serif';
+    ctx.fillText(name.substring(0, 28), w / 2, 520);
+
+    // Role & Company
+    ctx.fillStyle = '#D4AF37';
+    ctx.font = '600 32px Inter, sans-serif';
+    ctx.fillText(title.toUpperCase().substring(0, 40), w / 2, 590);
+
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '500 30px Inter, sans-serif';
+    ctx.fillText(company.substring(0, 44), w / 2, 645);
+
+    // Tier Pill
+    ctx.fillStyle = 'rgba(212, 175, 55, 0.14)';
+    ctx.strokeStyle = '#D4AF37';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(w / 2 - 190, 720, 380, 64, 32);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#D4AF37';
+    ctx.font = '700 24px Inter, sans-serif';
+    ctx.fillText(badge.toUpperCase(), w / 2, 761);
+
+    // Footer
+    ctx.fillStyle = '#64748B';
+    ctx.font = '600 24px Inter, sans-serif';
+    ctx.fillText('asiaceo.net  •  asiaceo.club', w / 2, 955);
+}
+
+function downloadLinkedinGraphic() {
+    const canvas = document.getElementById('linkedinFlexCanvas');
+    if (!canvas) return;
+    const link = document.createElement('a');
+    link.download = 'Asia-CEO-Community-Member.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    const msg = document.getElementById('linkedinFlexMsg');
+    if (msg) msg.innerText = 'Graphic downloaded! Attach it to your LinkedIn post.';
+}
+
+function copyLinkedinCaption() {
+    const badge = (document.getElementById('vipCardBadge') && document.getElementById('vipCardBadge').innerText) || 'Member';
+    const caption = `Honored to be part of ASIA CEO COMMUNITY (${badge}) — connecting with founders, C-suite executives, and investors across Asia, the Middle East, and Europe.
+
+Looking forward to meaningful collaborations and cross-border opportunities ahead.
+
+#AsiaCEO #ExecutiveNetwork #Leadership #Founders`;
+    navigator.clipboard.writeText(caption).then(() => {
+        const msg = document.getElementById('linkedinFlexMsg');
+        if (msg) msg.innerText = 'Caption copied! Ready to paste on LinkedIn.';
+    });
+}
+
 </script>
 </body>
 </html>   
