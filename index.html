@@ -3479,7 +3479,7 @@ input:focus, select:focus, textarea:focus {
     <option value="Yemen">Yemen</option>
     <option value="Zambia">Zambia</option>
     <option value="Zimbabwe">Zimbabwe</option>
-</select><input type="text" id="invCompany" placeholder="Search Company Name..."><select id="invTitle"><option value="">All Business Titles</option></select><button onclick="performInviteSearch()" class="btn-primary" style="width:100%;">Search Database</button></div></div><div id="invLoading" style="display:none;"></div><div id="invSearchResultsArea" style="display:none;"><div id="bulkActionBar" class="bulk-action-bar" style="display:none; position:sticky; top:90px; z-index:40; background:var(--card-bg); padding:15px; border-radius:12px; border:1px solid var(--accent-gold); box-shadow:0 10px 30px rgba(0,0,0,0.5); margin-bottom:20px;"><div><strong style="color:var(--text-light); font-size:1.1em; font-family:'Playfair Display', serif;">Send Event Invitations</strong></div><div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; width:100%; margin-top:10px;"><select id="globalEventSelect" style="flex:1; min-width:200px;"><option value="">-- Select Your Event --</option></select><button class="btn-primary" id="btnBulkInvite" onclick="promptBulkInvite()" style="flex:1; white-space:nowrap;">Invite Selected (0)</button></div></div><div id="invCardContainer" class="card-grid"></div></div></div>
+</select><input type="text" id="invCompany" placeholder="Search Company Name..."><select id="invTitle"><option value="">All Business Titles</option></select><button onclick="performInviteSearch()" class="btn-primary" style="width:100%;">Search Database</button></div></div><div id="invLoading" style="display:none;"></div><div id="invSearchResultsArea" style="display:none;"><h3 class="section-title" id="invResultsCountHeader">Select Guests</h3><div id="bulkActionBar" class="bulk-action-bar" style="display:none; position:sticky; top:90px; z-index:40; background:var(--card-bg); padding:15px; border-radius:12px; border:1px solid var(--accent-gold); box-shadow:0 10px 30px rgba(0,0,0,0.5); margin-bottom:20px;"><div><strong style="color:var(--text-light); font-size:1.1em; font-family:'Playfair Display', serif;">Send Event Invitations</strong></div><div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; width:100%; margin-top:10px;"><select id="globalEventSelect" style="flex:1; min-width:200px;"><option value="">-- Select Your Event --</option></select><button class="btn-primary" id="btnBulkInvite" onclick="promptBulkInvite()" style="flex:1; white-space:nowrap;">Invite Selected (0)</button></div></div><div id="invCardContainer" class="card-grid"></div></div></div>
             <div id="promoteTabContainer" class="container" style="display:none;"><h2>Promote Your Event</h2><div id="eventMsg" class="success-msg"></div><div id="eventError" class="error-msg"></div><div class="profile-grid"><div class="input-group"><label>Event Title</label><input type="text" id="evtTitle" required></div>
 
 <div class="input-group"><label>Event Date</label><input type="date" id="evtDate" lang="en-US" required></div><div class="input-group"><label>Time (with Timezone)</label><input type="text" id="evtTime" required></div><div class="input-group"><label>Location / Link</label><input type="text" id="evtLocation" required></div></div><div class="input-group"><label>Description</label><textarea id="evtDesc" rows="4"></textarea></div><button onclick="submitEvent()" class="btn-primary" id="btnSubmitEvent">Create Event</button><div id="eventLoading" class="loader" style="margin-top:15px;">Saving Event...</div></div>
@@ -3774,19 +3774,19 @@ input:focus, select:focus, textarea:focus {
         <div style="background:rgba(16, 185, 129, 0.1); border:1px solid #10B981; padding:20px; border-radius:12px; text-align:center; margin-bottom:20px;">
             <h3 style="color:#10B981; margin-top:0;">VIP Door Scanner</h3>
             <p style="color:var(--secondary-slate); font-size:0.9em; margin-bottom:15px;">Verify members and trigger Live Radar matchmaking at your venue.</p>
-            <button class="btn-primary" style="background:#10B981; color:#fff; border:none; box-shadow:0 4px 15px rgba(16,185,129,0.3); width:auto;" onclick="document.getElementById('adminTabContainer').style.display='block'; switchTab('scanner');">📷 Open Scanner Terminal</button>
+            <button class="btn-primary" style="background:#10B981; color:#fff; border:none; box-shadow:0 4px 15px rgba(16,185,129,0.3); width:auto;" onclick="switchTab('radar');">📡 Open Live Event Radar</button>
         </div>
 
         <div class="profile-grid">
             <div style="background:var(--primary-navy); padding:25px; border-radius:12px; text-align:center; border:1px solid var(--border-color);">
                 <strong>Total Paid</strong>
                 <!-- 🔥 FIX: Default to -- instead of $0 -->
-                <div id="refTotalPaid" style="font-size:2.5em; font-weight:300; color:var(--text-light); margin-top:5px; font-family:'Playfair Display', serif;">--</div>
+                <div id="refTotalPaid" style="font-size:2.5em; font-weight:300; color:var(--text-light); margin-top:5px; font-family:'Playfair Display', serif;">$0</div>
             </div>
             <div style="background:rgba(239, 68, 68, 0.1); padding:25px; border-radius:12px; text-align:center; border:1px solid #EF4444;">
                 <strong>Pending Payout</strong>
                 <!-- 🔥 FIX: Default to -- instead of $0 -->
-                <div id="refPendingPaid" style="font-size:2.5em; font-weight:300; color:#EF4444; margin-top:5px; font-family:'Playfair Display', serif;">--</div>
+                <div id="refPendingPaid" style="font-size:2.5em; font-weight:300; color:#EF4444; margin-top:5px; font-family:'Playfair Display', serif;">$0</div>
                 <!-- 🔥 FIX: Disable the button by default until data loads -->
                 <button id="btnWithdrawAction" class="btn-primary" onclick="openWithdrawModal()" style="background:#EF4444; color:#fff; margin-top:15px; padding:8px; box-shadow:none; opacity:0.5; cursor:not-allowed;" disabled>Withdraw Funds</button>
             </div>
@@ -4576,6 +4576,10 @@ function initializePortal() {
     // 🔥 Inject cached credits instantly to stop the "..." flash
     let cachedCredits = localStorage.getItem('cachedCredits');
     if (cachedCredits) document.getElementById('creditBalance').innerText = cachedCredits;
+    let cachedRefTotal = localStorage.getItem('cachedRefTotalPaid');
+    let cachedRefPending = localStorage.getItem('cachedRefPendingPaid');
+    if (cachedRefTotal && document.getElementById('refTotalPaid')) document.getElementById('refTotalPaid').innerText = cachedRefTotal;
+    if (cachedRefPending && document.getElementById('refPendingPaid')) document.getElementById('refPendingPaid').innerText = cachedRefPending;
 
     window.parent.postMessage({ action: 'pageReady' }, "*");
 
@@ -4764,7 +4768,18 @@ function switchTab(t, bypassHistory = false) {
 }
 
   function handleOmniRouting(tabName, itemTitle, isDirectory) { let omniDrop = document.getElementById('omniDropdown'); if(omniDrop) omniDrop.style.display='none'; let omniInp = document.getElementById('omniInput'); if(omniInp) omniInp.value=''; switchTab(tabName); setTimeout(() => { if (isDirectory) { clearFilters(); if (itemTitle) { let compInp = document.getElementById('company'); if(compInp) compInp.value = decodeURIComponent(itemTitle); } let recSec = document.getElementById('recommendationsSection'); if(recSec) recSec.style.display = 'none'; performSearch(); } else if (tabName === 'dealBoard') { loadDealBoardData(); setTimeout(() => { let dealRecSec = document.getElementById('dealRecommendationsSection'); if(dealRecSec) dealRecSec.style.display = 'none'; }, 300); } else if (tabName === 'talentBoard') { loadTalentBoard(); } else if (tabName === 'boardBoard') { loadBoardBoard(); } else if (tabName === 'procurementBoard') { loadProcurementBoard(); } }, 300); }
-  function handleOmniSearch(e) { clearTimeout(omniTimer); let val = e.target.value.trim(); let drop = document.getElementById('omniDropdown'); if(val.length < 3) { drop.style.display = 'none'; return; } drop.style.display = 'block'; drop.innerHTML = '<div style="padding:20px; text-align:center; color:var(--secondary-slate); font-weight:500;">Searching network...</div>'; omniTimer = setTimeout(() => { google.script.run.withSuccessHandler(res => { if(!res.success) { drop.innerHTML = `<div style="padding:20px; color:#EF4444; text-align:center; font-weight:600;">Error: ${res.error}</div>`; return; } let html = ''; let d = res.data; let total = d.directory.length + d.deals.length + d.talent.length + d.board.length + d.procurement.length; if(total === 0) { drop.innerHTML = '<div style="padding:20px; text-align:center; color:var(--secondary-slate); font-style:italic;">No results found for your query.</div>'; return; } 
+  function handleOmniSearch(e) { clearTimeout(omniTimer); let val = e.target.value.trim(); let drop = document.getElementById('omniDropdown'); if(val.length < 3) { drop.style.display = 'none'; return; } drop.style.display = 'block'; drop.innerHTML = '<div style="padding:20px; text-align:center; color:var(--secondary-slate); font-weight:500;">Searching network...</div>'; omniTimer = setTimeout(() => { google.script.run.withSuccessHandler(res => { if(!res.success) { drop.innerHTML = `<div style="padding:20px; color:#EF4444; text-align:center; font-weight:600;">Error: ${res.error}</div>`; return; } let html = ''; let d = res.data; if ((!d.directory || d.directory.length === 0) && Array.isArray(currentGlobalData) && currentGlobalData.length > 0) {
+        const qLow = val.toLowerCase();
+        d.directory = currentGlobalData.filter(m => {
+            const hay = [m.firstName, m.lastName, m.company, m.title, m.industry, m.expertise, m.country].filter(Boolean).join(' ').toLowerCase();
+            return hay.includes(qLow);
+        }).slice(0, 8).map(m => ({
+            title: `${m.firstName || ''} ${m.lastName || ''} — ${m.company || ''}`.trim(),
+            desc: `${m.title || 'Executive'} • ${m.country || ''}`,
+            raw: escape(JSON.stringify(m))
+        }));
+    }
+    let total = d.directory.length + d.deals.length + d.talent.length + d.board.length + d.procurement.length; if(total === 0) { drop.innerHTML = '<div style="padding:20px; text-align:center; color:var(--secondary-slate); font-style:italic;">No results found for your query.</div>'; return; } 
 
 if(d.directory.length>0) { html += `<div class="omni-category-header">👥 Member Directory</div>`; d.directory.forEach(i => { html += `<div class="omni-result-item" onclick="showProfileModal('${i.raw}'); document.getElementById('omniDropdown').style.display='none'; document.getElementById('omniInput').value='';"><div class="omni-result-title">${i.title}</div><div class="omni-result-desc">${i.desc}</div></div>`; }); }
 
@@ -5422,17 +5437,44 @@ function showLoginView() { document.getElementById('registerView').style.display
 function openModal(m) { window.scrollTo(0, 0); window.scrollTo({ top: 0, behavior: 'smooth' }); document.getElementById(m).style.display = 'flex'; }
 function closeModal(m) { document.getElementById(m).style.display = 'none'; }
 
+function formatFilterLabel(raw) {
+    if (!raw) return '';
+    return String(raw).trim()
+        .replace(/\(ai\)/gi, '(AI)')
+        .replace(/\bceo\b/gi, 'CEO')
+        .replace(/\bcfo\b/gi, 'CFO')
+        .replace(/\bcto\b/gi, 'CTO')
+        .replace(/\bcoo\b/gi, 'COO')
+        .replace(/\bcio\b/gi, 'CIO')
+        .replace(/\bfoundee\b/gi, 'Founder')
+        .replace(/\bpricipal\b/gi, 'Principal')
+        .replace(/\s{2,}/g, ' ');
+}
+
 function populateDropdowns(data) { 
     const ind = document.getElementById('industry'), tit = document.getElementById('title'); 
     const invInd = document.getElementById('invIndustry'), invTit = document.getElementById('invTitle'); 
     const partInd = document.getElementById('partnerIndustry'); // 🔥 NEW
     
-    data.industries.forEach(i => { 
-        ind.appendChild(new Option(i,i)); 
-        invInd.appendChild(new Option(i,i)); 
-        if(partInd) partInd.appendChild(new Option(i,i)); // 🔥 NEW
+    const seenInd = new Set();
+    (data.industries || []).forEach(i => { 
+        const label = formatFilterLabel(i);
+        const key = label.toLowerCase();
+        if (seenInd.has(key)) return;
+        seenInd.add(key);
+        ind.appendChild(new Option(label, i)); 
+        invInd.appendChild(new Option(label, i)); 
+        if(partInd) partInd.appendChild(new Option(label, i)); // 🔥 NEW
     }); 
-    data.titles.forEach(t => { tit.appendChild(new Option(t,t)); invTit.appendChild(new Option(t,t)); }); 
+    const seenTit = new Set();
+    (data.titles || []).forEach(t => { 
+        const label = formatFilterLabel(t);
+        const key = label.toLowerCase();
+        if (seenTit.has(key)) return;
+        seenTit.add(key);
+        tit.appendChild(new Option(label, t)); 
+        invTit.appendChild(new Option(label, t)); 
+    }); 
 }
 
 
@@ -5465,6 +5507,19 @@ function updateBadges() {
   
 function clearFilters() { ['industry','country','company','title'].forEach(i => document.getElementById(i).value=''); if(document.getElementById('searchCompanySize')) document.getElementById('searchCompanySize').value='All'; }
   function performInviteSearch() { document.getElementById('bulkActionBar').style.display = 'none'; document.getElementById('invSearchResultsArea').style.display = 'block'; document.getElementById('invResultsCountHeader').innerText = "Finding executives..."; document.getElementById('invCardContainer').innerHTML = getCardSkeletonHTML(6); google.script.run.withSuccessHandler(res => { document.getElementById('invResultsCountHeader').innerText = res.length > 0 ? `Select Guests (${res.length})` : "No Results Found"; renderCards(res, 'invCardContainer', true); }).searchData(document.getElementById('invIndustry').value, document.getElementById('invCountry').value, document.getElementById('invCompany').value, document.getElementById('invTitle').value, "All", Date.now()); }  
+function cleanCardText(val) {
+    if (!val) return '';
+    return String(val)
+        .replace(/([,;])(?=\S)/g, '$1 ')
+        .replace(/\bFundsCrossborder\b/gi, 'Funds, Crossborder')
+        .replace(/([a-z]{4,})([A-Z][a-z]{4,})/g, (m, a, b) => {
+            if (/^(Fin|Prop|Med|Ed|Agri|Bio|Reg|Insur|Clean|Deep|Health|Mar|Ad|Legal|Wealth|Climate)Tech$/i.test(m)) return m;
+            return a + ', ' + b;
+        })
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+}
+
 function renderCards(data, containerId, showCheckboxes) { 
     const container = document.getElementById(containerId); 
     container.innerHTML = '';
@@ -5520,9 +5575,9 @@ function renderCards(data, containerId, showCheckboxes) {
                 </div>
                 ${aiDisplay}
                 <div class="card-body">
-                    <div class="card-tag"><strong>Industry:</strong> ${escapeHTML(item.industry)}</div>
-                    <div class="card-tag"><strong>Expertise:</strong> ${escapeHTML(item.expertise)}</div>
-                    <div class="card-tag"><strong>Looking For:</strong> ${escapeHTML(item.lookingFor)}</div>
+                    <div class="card-tag"><strong>Industry:</strong> ${escapeHTML(cleanCardText(item.industry))}</div>
+                    <div class="card-tag"><strong>Expertise:</strong> ${escapeHTML(cleanCardText(item.expertise))}</div>
+                    <div class="card-tag"><strong>Looking For:</strong> ${escapeHTML(cleanCardText(item.lookingFor))}</div>
                     <div class="card-tag"><strong>Company Size:</strong> ${escapeHTML(cSize)}</div>
                 </div>
             </div>
@@ -6436,9 +6491,12 @@ function loadReferrals() {
         let safeSet = (id, val) => { let el = document.getElementById(id); if (el) el.innerText = val; };
 
         if(res && res.success) { 
-            safeSet('refTotalPaid', `$${res.totalPaid || 0}`);
-            safeSet('refPendingPaid', `$${res.pendingPayout || 0}`);
-            safeSet('statPayouts', `$${res.pendingPayout || 0}`); // Sync Admin
+            const paidStr = `$${res.totalPaid || 0}`;
+            const pendStr = `$${res.pendingPayout || 0}`;
+            safeSet('refTotalPaid', paidStr);
+            safeSet('refPendingPaid', pendStr);
+            safeSet('statPayouts', pendStr); // Sync Admin
+            try { localStorage.setItem('cachedRefTotalPaid', paidStr); localStorage.setItem('cachedRefPendingPaid', pendStr); } catch(e) {}
 
             const btnWithdraw = document.getElementById('btnWithdrawAction');
             if (btnWithdraw) {
@@ -7351,6 +7409,48 @@ function submitPulseComment(postId) {
         btn.innerText = 'Reply';
         alert("Comment Error: " + err.message);
     }).addPulseComment(postId, text, loggedInUser);
+}
+
+function claimIntroBounty(pulseId, posterEmailEsc, posterNameEsc) {
+    const posterEmail = unescape(posterEmailEsc || '');
+    const posterName = unescape(posterNameEsc || 'Executive');
+    iosSafeConfirm(
+        'Claim Intro Bounty',
+        '🤝',
+        `Claim this bounty to make an introduction for ${posterName}? Once confirmed, you can coordinate directly via Secure Inbox.`,
+        function() {
+            google.script.run.withSuccessHandler(res => {
+                if (res && res.success) {
+                    loadPulseFeed();
+                    if (posterEmail) openChat(posterEmail, posterName);
+                } else {
+                    alert((res && res.error) || 'Could not claim bounty. It may have already been claimed.');
+                }
+            }).withFailureHandler(err => {
+                alert('Error claiming bounty: ' + (err ? err.message : 'Unknown error'));
+            }).claimPulseBounty(pulseId, loggedInUser);
+        }
+    );
+}
+
+function confirmBountyRelease(pulseId) {
+    iosSafeConfirm(
+        'Release Bounty Reward',
+        '✅',
+        'Confirm that the introduction was completed and release the bounty credits to your peer?',
+        function() {
+            google.script.run.withSuccessHandler(res => {
+                if (res && res.success) {
+                    if (res.newCredits !== undefined) document.getElementById('creditBalance').innerText = res.newCredits;
+                    loadPulseFeed();
+                } else {
+                    alert((res && res.error) || 'Could not release bounty.');
+                }
+            }).withFailureHandler(err => {
+                alert('Error releasing bounty: ' + (err ? err.message : 'Unknown error'));
+            }).releasePulseBounty(pulseId, loggedInUser);
+        }
+    );
 }
 
 function openPulseShareModal(postId) {
