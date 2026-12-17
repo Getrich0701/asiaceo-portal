@@ -1540,7 +1540,7 @@ input:focus, select:focus, textarea:focus {
     gap: 10px;
 }
 .sidebar-dropdown-content a {
-    display: flex !important;
+    display: flex;
     align-items: center;
     gap: 9px;
 }
@@ -4532,6 +4532,7 @@ window.addEventListener('message', function(event) {
   
   let loggedInUser = "", correctCaptchaAnswer = 0, correctRegCaptchaAnswer = 0;
   let isUserPartner = false;
+  let isUserAdmin = false;
 
 
 
@@ -4693,7 +4694,8 @@ window.addEventListener('popstate', function(event) {
     if (event.state && event.state.tab) { switchTab(event.state.tab, true); }
 });
 
-function switchTab(t, bypassHistory = false) { 
+function switchTab(t, bypassHistory = false) {
+    if (t === 'admin' && !isUserAdmin) { t = 'pulse'; } 
     if (!bypassHistory && window.history.pushState && new URLSearchParams(window.location.search).get('tab') !== t) {
         window.history.pushState({ tab: t }, "", "?tab=" + t);
     }
@@ -5132,8 +5134,9 @@ function handleLoginResponse(res) {
         document.querySelectorAll('#tabReferrals').forEach(el => {
             el.style.display = (res.isPartner || res.isAdmin) ? 'block' : 'none';
         });
+        isUserAdmin = Boolean(res.isAdmin);
         document.querySelectorAll('#tabAdmin').forEach(el => {
-            el.style.display = res.isAdmin ? 'block' : 'none';
+            el.style.display = isUserAdmin ? 'flex' : 'none';
         });
         
         document.getElementById('loginView').style.display = 'none';
@@ -5202,7 +5205,7 @@ function handleLoginResponse(res) {
 }
 
   function showLoginError(msg) { document.getElementById('loginError').innerText = msg; document.getElementById('loginError').style.display = 'block'; }
-  function signOut() { activeSessionToken = ''; localStorage.removeItem('asiaCeoToken'); localStorage.removeItem('asiaCeoSession'); localStorage.removeItem('cardsUserEmail'); localStorage.removeItem('cardsUserPass'); window.top.location.href = "https://www.asiaceo.net"; }
+  function signOut() { activeSessionToken = ''; isUserAdmin = false; isUserPartner = false; localStorage.removeItem('asiaCeoToken'); localStorage.removeItem('asiaCeoSession'); localStorage.removeItem('cardsUserEmail'); localStorage.removeItem('cardsUserPass'); window.top.location.href = "https://www.asiaceo.net"; }
   
 function submitRegistration() { 
     const err = document.getElementById('registerError'); err.style.display = 'none'; 
@@ -5358,7 +5361,8 @@ function verifyOTP() {
             updateEventDropdowns(); 
             
             document.getElementById('tabReferrals').style.display = res.isPartner ? 'flex' : 'none'; 
-            document.getElementById('tabAdmin').style.display = res.isAdmin ? 'flex' : 'none'; 
+            isUserAdmin = Boolean(res.isAdmin);
+            document.getElementById('tabAdmin').style.display = isUserAdmin ? 'flex' : 'none'; 
    
             document.getElementById('otpView').style.display = 'none'; 
             document.getElementById('authContainer').style.display = 'none'; 
@@ -6376,8 +6380,9 @@ function refreshDashboard() {
             document.querySelectorAll('#tabReferrals').forEach(el => {
                 el.style.display = (res.isPartner || res.isAdmin) ? 'block' : 'none';
             });
+            isUserAdmin = Boolean(res.isAdmin);
             document.querySelectorAll('#tabAdmin').forEach(el => {
-                el.style.display = res.isAdmin ? 'block' : 'none';
+                el.style.display = isUserAdmin ? 'flex' : 'none';
             });
             
             if (res.recommendations && res.recommendations.length > 0) { 
@@ -7131,7 +7136,7 @@ function loadPulseRightRail() {
         }).withFailureHandler(() => {
             pulseRailEventsLoaded = true;
             renderPulseRailEvents(combined);
-        }).getAllAdminEvents();
+        }).getAllAdminEvents(activeSessionToken);
     }).withFailureHandler(() => {
         renderPulseRailEvents([]);
     }).getActiveTickets(loggedInUser);
@@ -8394,7 +8399,7 @@ function triggerDealRadar() {
             btn.disabled = false;
             btn.innerText = "Fire Deal Radar Sequence";
             alert("System Error: " + err.message);
-        }).runProactiveDealRadar();
+        }).runProactiveDealRadar(activeSessionToken);
     });
 }
 
@@ -8535,7 +8540,7 @@ function triggerGalaFromExcel() {
             btn.innerText = "Run Gala Matchmaking Engine";
             btn.disabled = false;
             alert("System Error: " + err.message);
-        }).processGalaExcelList(emails);
+        }).processGalaExcelList(emails, activeSessionToken);
     });
 }
 
