@@ -1237,7 +1237,7 @@ input:focus, select:focus, textarea:focus {
 /* ==========================================================================
    LIVE PULSE 660PX CENTERED FEED + STICKY RIGHT RAIL (DESKTOP)
    ========================================================================== */
-@media screen and (min-width: 1025px) {
+@media screen and (min-width: 861px) {
     .main-content-wrapper, .content-area {
         overflow-x: clip !important; /* Enables position: sticky inside right rail */
     }
@@ -1245,12 +1245,12 @@ input:focus, select:focus, textarea:focus {
 
 .pulse-workspace {
     max-width: 1000px;
+    width: 100%;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: minmax(0, 660px) 310px;
-    gap: 28px;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 24px;
     align-items: start;
-    justify-content: center;
 }
 
 .pulse-main-col {
@@ -1498,11 +1498,11 @@ input:focus, select:focus, textarea:focus {
     padding: 14px 8px;
 }
 
-/* Collapse cleanly to centered 660px single column on tablets & mobile */
-@media screen and (max-width: 1180px) {
+/* Collapse cleanly to full-width single column on tablets & mobile */
+@media screen and (max-width: 860px) {
     .pulse-workspace {
-        grid-template-columns: minmax(0, 660px);
-        max-width: 660px;
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 1000px;
     }
     .pulse-right-rail {
         position: static;
@@ -1588,7 +1588,7 @@ input:focus, select:focus, textarea:focus {
 /* ==========================================================================
    LIVE PULSE RIGHT RAIL — KNOWLEDGE STREAM & C-SUITE MAGAZINE WIDGET
    ========================================================================== */
-@media screen and (min-width: 1181px) {
+@media screen and (min-width: 861px) {
     .pulse-right-rail {
         max-height: calc(100vh - 128px);
         overflow-y: auto;
