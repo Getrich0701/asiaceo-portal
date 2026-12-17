@@ -610,7 +610,7 @@ html, body {
   .pulse-media-wrap video { width: 100%; max-height: 460px; display: block; background: #000; }
   .pulse-embed-wrap { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; background: #000; }
   .pulse-embed-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-  .pulse-stats-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.8em; color: var(--secondary-slate); padding: 8px 0 4px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .pulse-stats-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.8em; color: var(--secondary-slate); padding: 8px 0 4px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
   .pulse-social-bar { display: flex; justify-content: space-between; gap: 6px; padding-top: 6px; flex-wrap: wrap; }
   .pulse-social-btn { flex: 1; min-width: 72px; background: transparent; border: 1px solid transparent; color: var(--secondary-slate); padding: 9px 10px; border-radius: 8px; font-size: 0.85em; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: 0.2s; }
   .pulse-social-btn:hover { background: rgba(255,255,255,0.05); color: var(--text-light); }
@@ -839,37 +839,7 @@ html, body {
    Executive Light Mode (Default) + Private Lounge Dark Mode Toggle
    ========================================================================== */
 
-[data-theme="light"] {
-    --brand-azure: #4090F0;
-    --brand-azure-dark: #2563EB;
-    --brand-azure-soft: rgba(64, 144, 240, 0.10);
-    --brand-charcoal: #182030;
-    --brand-champagne: #E0D0C0;
-
-    --bg-dark: #F6F8FB;
-    --card-bg: #FFFFFF;
-    --primary-navy: #F1F5F9;
-    --sidebar-navy: #182030;
-    --secondary-slate: #475569;
-    --accent-gold: #B8933E;
-    --accent-gold-dark: #9A782C;
-    --border-color: #E2E8F0;
-    --text-light: #0F172A;
-
-    /* Unify fragmented tab accents to Corporate Azure Blue */
-    --elite-purple: #2563EB;
-    --procure-teal: #2563EB;
-    --travel-blue: #2563EB;
-
-    --input-bg: #FFFFFF;
-    --input-readonly-bg: #F1F5F9;
-    --header-bg: rgba(255, 255, 255, 0.94);
-    --card-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-    --card-shadow-hover: 0 12px 28px rgba(15, 23, 42, 0.10);
-    --hero-bg: linear-gradient(135deg, #182030 0%, #24344D 100%);
-}
-
-:root, [data-theme="dark"] {
+:root, html[data-theme="dark"] {
     --brand-azure: #4090F0;
     --brand-azure-dark: #2563EB;
     --brand-azure-soft: rgba(64, 144, 240, 0.14);
@@ -897,6 +867,36 @@ html, body {
     --card-shadow: 0 4px 18px rgba(0, 0, 0, 0.30);
     --card-shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.45);
     --hero-bg: linear-gradient(135deg, #131C31 0%, #0B1120 100%);
+}
+
+html[data-theme="light"] {
+    --brand-azure: #4090F0;
+    --brand-azure-dark: #2563EB;
+    --brand-azure-soft: rgba(64, 144, 240, 0.10);
+    --brand-charcoal: #182030;
+    --brand-champagne: #E0D0C0;
+
+    --bg-dark: #F6F8FB;
+    --card-bg: #FFFFFF;
+    --primary-navy: #F1F5F9;
+    --sidebar-navy: #182030;
+    --secondary-slate: #475569;
+    --accent-gold: #B8933E;
+    --accent-gold-dark: #9A782C;
+    --border-color: #E2E8F0;
+    --text-light: #0F172A;
+
+    /* Unify fragmented tab accents to Corporate Azure Blue */
+    --elite-purple: #2563EB;
+    --procure-teal: #2563EB;
+    --travel-blue: #2563EB;
+
+    --input-bg: #FFFFFF;
+    --input-readonly-bg: #F1F5F9;
+    --header-bg: rgba(255, 255, 255, 0.94);
+    --card-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    --card-shadow-hover: 0 12px 28px rgba(15, 23, 42, 0.10);
+    --hero-bg: linear-gradient(135deg, #182030 0%, #24344D 100%);
 }
 
 /* --- Typography Hierarchy --- */
@@ -2020,6 +2020,21 @@ input:focus, select:focus, textarea:focus {
     box-shadow: var(--card-shadow);
 }
 
+
+/* ==========================================================================
+   MOBILE READABILITY & MODAL POSITIONING FIXES (v13)
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+    html, body { font-size: 14px !important; }
+    .modal-overlay { align-items: flex-start !important; padding: 55px 12px 24px 12px !important; overflow-y: auto !important; }
+    .modal-content { padding: 22px 18px !important; width: 94% !important; max-height: 82vh !important; overflow-y: auto !important; }
+    .dispatch-banner { padding: 14px 16px !important; margin-bottom: 16px !important; gap: 10px !important; }
+    .dispatch-title { font-size: 1.02em !important; padding-right: 26px !important; line-height: 1.3 !important; }
+    .dispatch-text { font-size: 0.84em !important; line-height: 1.45 !important; max-height: 200px !important; overflow-y: auto !important; }
+    .pulse-text { font-size: 0.88em !important; line-height: 1.48 !important; }
+    .pulse-card { padding: 15px !important; }
+    h2 { font-size: 1.35em !important; }
+}
 </style>
 </head>
 
@@ -2858,24 +2873,7 @@ input:focus, select:focus, textarea:focus {
       </aside>
     </div> <!-- closes .pulse-workspace -->
 
-    <!-- Pulse Share Modal -->
-    <div id="pulseShareModal" class="modal-overlay" style="z-index:999999;">
-        <div class="modal-content" style="max-width:400px; text-align:center;">
-            <button class="close-modal" onclick="closeModal('pulseShareModal')">×</button>
-            <h3 style="color:var(--accent-gold); margin-top:0; border:none;">Share Executive Post</h3>
-            <p id="pulseShareSnippet" style="font-size:0.85em; color:var(--secondary-slate); margin-bottom:20px; background:var(--bg-dark); padding:12px; border-radius:8px; border:1px solid var(--border-color);"></p>
-            <div style="display:flex; flex-direction:column; gap:10px;">
-                <button class="btn-primary" style="gap:8px;" onclick="executePulseShare('copy')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy Post & Portal Link</button>
-                <button class="btn-outline" style="border-color:#25D366; color:#25D366; display:inline-flex; align-items:center; justify-content:center; gap:8px;" onclick="executePulseShare('whatsapp')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Share via WhatsApp</button>
-                <button class="btn-outline" style="border-color:#0A66C2; color:#38BDF8; display:inline-flex; align-items:center; justify-content:center; gap:8px;" onclick="executePulseShare('linkedin')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg> Share on LinkedIn</button>
-            </div>
-        </div>
-    </div>
 
-    <!-- Pulse Image Lightbox -->
-    <div id="pulseLightbox" class="modal-overlay" style="z-index:9999999; background:rgba(2,8,19,0.94);" onclick="this.style.display='none'">
-        <img id="pulseLightboxImg" src="" style="max-width:92vw; max-height:88vh; border-radius:12px; border:1px solid var(--accent-gold); box-shadow:0 20px 50px rgba(0,0,0,0.9);">
-    </div>
 </div> <!-- 🔥 THIS CLOSES THE PULSE TAB CONTAINER 🔥 -->
 
 <div id="searchTabContainer" style="display:none;">
@@ -4068,6 +4066,25 @@ input:focus, select:focus, textarea:focus {
 
 </div>
 
+    <!-- Pulse Share Modal -->
+    <div id="pulseShareModal" class="modal-overlay" style="z-index:999999;">
+        <div class="modal-content" style="max-width:400px; text-align:center;">
+            <button class="close-modal" onclick="closeModal('pulseShareModal')">×</button>
+            <h3 style="color:var(--accent-gold); margin-top:0; border:none;">Share Executive Post</h3>
+            <p id="pulseShareSnippet" style="font-size:0.85em; color:var(--secondary-slate); margin-bottom:20px; background:var(--bg-dark); padding:12px; border-radius:8px; border:1px solid var(--border-color);"></p>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <button class="btn-primary" style="gap:8px;" onclick="executePulseShare('copy')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy Post & Portal Link</button>
+                <button class="btn-outline" style="border-color:#25D366; color:#25D366; display:inline-flex; align-items:center; justify-content:center; gap:8px;" onclick="executePulseShare('whatsapp')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Share via WhatsApp</button>
+                <button class="btn-outline" style="border-color:#0A66C2; color:#38BDF8; display:inline-flex; align-items:center; justify-content:center; gap:8px;" onclick="executePulseShare('linkedin')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg> Share on LinkedIn</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pulse Image Lightbox -->
+    <div id="pulseLightbox" class="modal-overlay" style="z-index:9999999; background:rgba(2,8,19,0.94);" onclick="this.style.display='none'">
+        <img id="pulseLightboxImg" src="" style="max-width:92vw; max-height:88vh; border-radius:12px; border:1px solid var(--accent-gold); box-shadow:0 20px 50px rgba(0,0,0,0.9);">
+    </div>
+
 <!-- 1-CLICK NOMINATE A CEO MODAL -->
 <div id="nominateModal" class="modal-overlay" style="z-index:999999;">
     <div class="modal-content" style="max-width:440px; text-align:center;">
@@ -4100,6 +4117,7 @@ input:focus, select:focus, textarea:focus {
             <button type="button" class="btn-outline" style="border-color:#0A66C2; color:#38BDF8; display:inline-flex; align-items:center; justify-content:center; gap:8px;" onclick="window.open('https://www.linkedin.com/feed/?shareActive=true', '_blank')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg> Open LinkedIn Post</button>
         </div>
         <div id="linkedinFlexMsg" style="font-size:0.8em; color:#10B981; margin-top:10px; min-height:18px; font-weight:600;"></div>
+        <textarea id="linkedinCaptionPreview" readonly rows="5" onclick="this.select()" style="display:none; width:100%; margin-top:8px; font-size:0.78em; line-height:1.45; resize:none;"></textarea>
     </div>
 </div>
 
@@ -4207,8 +4225,7 @@ function loadPerks() {
             let logoContent = p.logo ? `<img src="${p.logo}" alt="${p.company}">` : `<span style="font-size:1.8em;">🏢</span>`;
 
             card.innerHTML = `
-            ${showCheckboxes ? actionHtml : ''}
-            <div style="cursor: pointer;" onclick="showProfileModal('${escape(JSON.stringify(item))}')">
+                <div>
 
                     <span class="perk-badge">Exclusive Offer</span>
                     <div class="perk-card-header">
@@ -4247,8 +4264,44 @@ function revealPerkCode(id, code, url) {
     google.script.run.withSuccessHandler(()=>{}).addRainmakerPoints(loggedInUser, 1);
 }
 
+function safeCopyText(text, onSuccess, onFallback) {
+    const legacyCopy = () => {
+        try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            ta.setSelectionRange(0, text.length);
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (ok) {
+                if (onSuccess) onSuccess();
+            } else if (onFallback) {
+                onFallback();
+            }
+        } catch (e) {
+            if (onFallback) onFallback();
+        }
+    };
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(() => {
+            if (onSuccess) onSuccess();
+        }).catch(() => {
+            legacyCopy();
+        });
+    } else {
+        legacyCopy();
+    }
+}
+
 function copyCodeToClipboard(code, el) {
-    navigator.clipboard.writeText(code).then(() => {
+    safeCopyText(code, () => {
         let label = el.querySelector('span');
         if (label) {
             let orig = label.innerText;
@@ -4256,6 +4309,8 @@ function copyCodeToClipboard(code, el) {
             label.style.color = "var(--accent-gold)";
             setTimeout(() => { label.innerText = orig; label.style.color = "#10B981"; }, 2000);
         }
+    }, () => {
+        window.prompt("Copy your privilege code:", code);
     });
 }
 
@@ -4763,44 +4818,65 @@ function performSearch() {
 let currentRadarData = [];
 
 function loadLiveRadar() {
-    document.getElementById('radarFilterBox').style.display = 'block'; // Unhide filters
-    const feedArea = document.getElementById('radarFeedArea');
-    if(!feedArea) return;
-    
-    feedArea.innerHTML = '<div class="loader" style="display:block;">Scanning for VIPs...</div>';
+    const filterBox = document.getElementById('radarFilterBox');
+    const loader = document.getElementById('radarLoading');
+    const resultsArea = document.getElementById('radarResultsArea');
+    const badge = document.getElementById('radarStatusBadge');
+    const indSelect = document.getElementById('radarIndustry');
+
+    if (filterBox) filterBox.style.display = 'block';
+    if (loader) loader.style.display = 'block';
+    if (resultsArea) resultsArea.style.display = 'none';
 
     google.script.run.withSuccessHandler(res => {
-        if (!res || !res.attendees || res.attendees.length === 0) {
-            feedArea.innerHTML = '<div class="empty-state">No executives currently checked in.</div>';
+        if (loader) loader.style.display = 'none';
+        if (resultsArea) resultsArea.style.display = 'block';
+
+        const attendees = (res && Array.isArray(res.attendees)) ? res.attendees : [];
+        currentRadarData = attendees;
+
+        if (badge) {
+            if (attendees.length > 0) {
+                badge.innerText = 'RADAR LIVE (' + attendees.length + ')';
+                badge.style.color = '#10B981';
+                badge.style.borderColor = '#10B981';
+            } else {
+                badge.innerText = 'RADAR STANDBY';
+                badge.style.color = 'var(--secondary-slate)';
+                badge.style.borderColor = 'var(--secondary-slate)';
+            }
+        }
+
+        if (indSelect) {
+            const currentVal = indSelect.value;
+            const industries = [...new Set(attendees.map(a => a.industry).filter(Boolean))].sort();
+            indSelect.innerHTML = '<option value="">All Industries</option>' + industries.map(i => `<option value="${escapeHTML(i)}">${escapeHTML(i)}</option>`).join('');
+            if (industries.includes(currentVal)) indSelect.value = currentVal;
+        }
+
+        if (attendees.length === 0) {
+            document.getElementById('radarCountHeader').innerText = 'Executives Nearby (0)';
+            document.getElementById('radarCardsArea').innerHTML = '<div class="empty-state" style="grid-column: 1/-1;">No executives are currently checked into a live venue. Check back during our next ASIA CEO event.</div>';
             return;
         }
 
-        feedArea.innerHTML = '';
-        res.attendees.forEach(vip => {
-            const card = document.createElement('div');
-            card.className = 'list-card';
-            card.style.borderLeft = '4px solid #10B981'; // Glowing green beacon
-            
-            card.innerHTML = `
-                <div style="display:flex; align-items:center; gap:15px;">
-                    <div style="position:relative;">
-                        <img src="${vip.profilePic || 'https://via.placeholder.com/50'}" style="width:50px; height:50px; border-radius:50%; object-fit:cover;">
-                        <div style="position:absolute; bottom:0; right:0; width:12px; height:12px; background:#10B981; border-radius:50%; border:2px solid var(--card-bg); box-shadow: 0 0 8px #10B981;"></div>
-                    </div>
-                    <div>
-                        <h4 style="margin:0; color:var(--text-light);">${vip.firstName} ${vip.lastName}</h4>
-                        <p style="margin:0; font-size:0.85em; color:var(--secondary-slate);">${vip.title} at ${vip.company}</p>
-                        <p style="margin:5px 0 0 0; font-size:0.8em; color:#10B981; font-weight:bold;">📍 Checked in at ${vip.venue || 'Partner Lounge'}</p>
-                    </div>
-                </div>
-            `;
-            feedArea.appendChild(card);
-        });
+        filterRadar();
+    }).withFailureHandler(err => {
+        if (loader) loader.style.display = 'none';
+        if (resultsArea) resultsArea.style.display = 'block';
+        document.getElementById('radarCountHeader').innerText = 'Venue Scan Unavailable';
+        document.getElementById('radarCardsArea').innerHTML = `<div class="empty-state" style="grid-column: 1/-1;">Unable to scan venue right now: ${err ? err.message : 'Please try again.'}</div>`;
     }).getLiveEventAttendees(loggedInUser);
 }
 
 function filterRadar() {
-    const ind = document.getElementById('radarIndustry').value;
+    const resultsArea = document.getElementById('radarResultsArea');
+    if (resultsArea) resultsArea.style.display = 'block';
+    const ind = document.getElementById('radarIndustry') ? document.getElementById('radarIndustry').value : '';
+    if (!currentRadarData || currentRadarData.length === 0) {
+        loadLiveRadar();
+        return;
+    }
     if (!ind) {
         renderRadarCards(currentRadarData);
     } else {
@@ -7295,7 +7371,7 @@ function executePulseShare(channel) {
 
 Join the executive network: https://www.asiaceo.club`;
     if (channel === 'copy') {
-        navigator.clipboard.writeText(shareMsg).then(() => alert("Post copied to clipboard!"));
+        safeCopyText(shareMsg, () => alert("Post copied to clipboard!"), () => window.prompt("Copy post text:", shareMsg));
     } else if (channel === 'whatsapp') {
         window.open(`https://wa.me/?text=${encodeURIComponent(shareMsg)}`, '_blank');
     } else if (channel === 'linkedin') {
@@ -9020,8 +9096,11 @@ function shareNomination(channel) {
     const inviteText = `I'm part of ASIA CEO COMMUNITY—a vetted network of founders, C-suite leaders, and investors across Asia. I'd like to nominate you for a complimentary seat: ${link}`;
     const msg = document.getElementById('nominateCopyMsg');
     if (channel === 'copy') {
-        navigator.clipboard.writeText(link).then(() => {
+        safeCopyText(link, () => {
             if (msg) msg.innerText = 'Nomination link copied to clipboard!';
+        }, () => {
+            if (inp) { inp.focus(); inp.select(); }
+            if (msg) msg.innerText = 'Tap Ctrl+C / Cmd+C to copy the highlighted link above.';
         });
     } else if (channel === 'whatsapp') {
         window.open('https://wa.me/?text=' + encodeURIComponent(inviteText), '_blank');
@@ -9194,9 +9273,19 @@ function copyLinkedinCaption() {
 Looking forward to meaningful collaborations and cross-border opportunities ahead.
 
 #AsiaCEO #ExecutiveNetwork #Leadership #Founders`;
-    navigator.clipboard.writeText(caption).then(() => {
-        const msg = document.getElementById('linkedinFlexMsg');
+    const msg = document.getElementById('linkedinFlexMsg');
+    const preview = document.getElementById('linkedinCaptionPreview');
+    safeCopyText(caption, () => {
+        if (preview) { preview.value = caption; preview.style.display = 'block'; }
         if (msg) msg.innerText = 'Caption copied! Ready to paste on LinkedIn.';
+    }, () => {
+        if (preview) {
+            preview.value = caption;
+            preview.style.display = 'block';
+            preview.focus();
+            preview.select();
+        }
+        if (msg) msg.innerText = 'Caption ready below — tap and copy to paste on LinkedIn.';
     });
 }
 
