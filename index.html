@@ -2052,6 +2052,144 @@ input:focus, select:focus, textarea:focus {
 }
 .pulse-proposal-btn:hover { border-color: var(--brand-azure); color: var(--brand-azure); }
 
+
+/* ==========================================================================
+   LINKEDIN-STYLE EXECUTIVE PROFILE REDESIGN (WEB + MOBILE)
+   ========================================================================== */
+#profileTabContainer.exec-profile-shell {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: 1100px;
+    margin: 0 auto 40px auto;
+}
+.exec-profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 24px;
+    align-items: start;
+}
+.exec-profile-main { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.exec-profile-rail { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 108px; min-width: 0; }
+
+.exec-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+}
+.exec-card-pad { padding: 24px 26px; }
+.exec-card-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    margin-bottom: 14px;
+}
+.exec-card-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+    font-size: 1.08em; font-weight: 700; color: var(--text-light); margin: 0;
+    display: inline-flex; align-items: center; gap: 8px;
+}
+.exec-edit-icon-btn {
+    background: transparent; border: 1px solid var(--border-color); color: var(--secondary-slate);
+    width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; transition: 0.2s;
+}
+.exec-edit-icon-btn:hover { border-color: var(--brand-azure); color: var(--brand-azure); background: var(--brand-azure-soft); }
+
+/* Hero Cover + Avatar */
+.exec-cover {
+    height: 175px; width: 100%; position: relative;
+    background: linear-gradient(135deg, #182030 0%, #0D2644 55%, #1E3A5F 100%);
+    background-size: cover; background-position: center;
+}
+.exec-cover::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(7,11,20,0.08) 0%, rgba(7,11,20,0.55) 100%);
+    pointer-events: none;
+}
+.exec-cover-edit {
+    position: absolute; top: 14px; right: 14px; z-index: 3;
+    background: rgba(7, 11, 20, 0.72); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.22);
+    padding: 6px 12px; border-radius: 20px; font-size: 0.76em; font-weight: 600;
+    cursor: pointer; backdrop-filter: blur(6px); display: inline-flex; align-items: center; gap: 5px;
+}
+.exec-cover-edit:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+
+.exec-hero-body { padding: 0 26px 24px 26px; position: relative; }
+.exec-hero-top-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-top: -54px; margin-bottom: 14px; position: relative; z-index: 2; }
+.exec-avatar-ring {
+    width: 112px; height: 112px; border-radius: 50%; padding: 3px;
+    background: linear-gradient(135deg, var(--accent-gold), var(--brand-azure));
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45); flex-shrink: 0;
+}
+.exec-avatar-ring img, .exec-avatar-initials {
+    width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--card-bg); object-fit: cover;
+}
+.exec-avatar-initials {
+    background: #0F172A; color: var(--accent-gold); display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', Georgia, serif; font-size: 2.2em; font-weight: 700;
+}
+.exec-name-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.exec-name { font-family: 'Playfair Display', Georgia, serif !important; font-size: 1.65em; font-weight: 700; color: var(--text-light); margin: 0; line-height: 1.2; }
+.exec-tier-pill {
+    font-size: 0.7em; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 20px; background: rgba(212,175,55,0.14);
+    border: 1px solid rgba(212,175,55,0.45); color: var(--accent-gold);
+}
+.exec-headline { font-size: 0.98em; font-weight: 600; color: var(--text-light); margin: 0 0 6px 0; }
+.exec-meta-row { font-size: 0.84em; color: var(--secondary-slate); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
+.exec-action-bar { display: flex; flex-wrap: wrap; gap: 10px; }
+.exec-action-bar .btn-primary, .exec-action-bar .btn-outline, .exec-action-bar .btn-secondary {
+    width: auto; padding: 9px 16px; font-size: 0.84em; border-radius: 20px; gap: 6px;
+}
+
+/* Open to Business Intent Pills */
+.exec-intent-strip { display: flex; gap: 8px; flex-wrap: wrap; }
+.exec-intent-pill {
+    padding: 7px 13px; border-radius: 20px; font-size: 0.78em; font-weight: 600;
+    background: var(--bg-dark); border: 1px solid var(--border-color); color: var(--secondary-slate);
+    cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px;
+}
+.exec-intent-pill:hover { border-color: var(--brand-azure); color: var(--text-light); }
+.exec-intent-pill.active {
+    background: var(--brand-azure-soft); border-color: var(--brand-azure); color: var(--brand-azure);
+}
+[data-theme="light"] .exec-intent-pill.active { color: var(--brand-azure-dark); }
+
+/* Give / Get Executive Mandate */
+.exec-mandate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.exec-mandate-box {
+    background: var(--bg-dark); border: 1px solid var(--border-color); border-radius: 12px; padding: 16px;
+}
+.exec-mandate-box.give { border-top: 3px solid var(--accent-gold); }
+.exec-mandate-box.get { border-top: 3px solid #10B981; }
+.exec-mandate-label { font-size: 0.72em; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; display: block; }
+.exec-mandate-text { font-size: 0.88em; color: var(--text-light); line-height: 1.5; margin: 0; }
+
+/* Expertise Tags */
+.exec-tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.exec-tag-chip {
+    font-size: 0.76em; font-weight: 600; padding: 5px 11px; border-radius: 16px;
+    background: var(--bg-dark); border: 1px solid var(--border-color); color: var(--text-light);
+}
+
+/* Mobile Optimization */
+@media screen and (max-width: 960px) {
+    .exec-profile-grid { grid-template-columns: 1fr; }
+    .exec-profile-rail { position: static; top: auto; }
+}
+@media screen and (max-width: 640px) {
+    .exec-cover { height: 125px; }
+    .exec-hero-body { padding: 0 16px 18px 16px; }
+    .exec-card-pad { padding: 18px 16px; }
+    .exec-avatar-ring { width: 88px; height: 88px; }
+    .exec-hero-top-row { margin-top: -44px; }
+    .exec-mandate-grid { grid-template-columns: 1fr; }
+    .exec-intent-strip { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+    .exec-intent-pill { white-space: nowrap; flex-shrink: 0; }
+}
+
 /* Right-Rail Nominate Card */
 .pulse-nominate-card {
     background: linear-gradient(135deg, #182030 0%, #24344D 100%);
@@ -3682,140 +3820,198 @@ input:focus, select:focus, textarea:focus {
 
 
 
-<div id="profileTabContainer" class="container" style="display:none;"><h2>My Profile</h2><div id="profileLoading" class="loader">Retrieving profile data...</div><div id="profileMainError" class="error-msg" style="display:none;"></div><div id="profileContent" style="display:none;">
+<div id="profileTabContainer" class="exec-profile-shell" style="display:none;">
+    <div id="profileLoading" class="loader">Retrieving executive dossier...</div>
+    <div id="profileMainError" class="error-msg" style="display:none;"></div>
 
-<!-- 🔥 THE ELITE DIGITAL MEMBERSHIP CARD 🔥 -->
-<div class="vip-card-wrapper">
-    <div class="vip-card-inner">
-        
-        <!-- Header -->
-        <div class="vip-header-row">
-            <h3 class="vip-brand-text">Asia CEO<br>Community</h3>
-            <!-- 🔥 BULLETPROOF FIX: Added ID here -->
-            <div id="vipCardBadge" class="vip-status-badge">Global Member</div>
-        </div>
+    <div id="profileContent" style="display:none;">
+      <div class="exec-profile-grid">
+        <!-- LEFT MAIN COLUMN: Executive Dossier -->
+        <div class="exec-profile-main">
 
-        <!-- Executive Details -->
-        <div class="vip-user-section">
-            <div class="vip-avatar-ring">
-                <img id="cardProfilePic" src="" style="display:none;">
-                <div id="cardInitials" class="vip-initials" style="display:none;"></div>
+          <!-- 1. EXECUTIVE HERO CARD -->
+          <div class="exec-card">
+            <div class="exec-cover" id="execHeroCover">
+              <button type="button" class="exec-cover-edit" onclick="openModal('editProfileModal')">
+                <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg> Edit Cover
+              </button>
             </div>
-            <h2 id="cardName" class="vip-name"></h2>
-            <p id="cardTitle" class="vip-title"></p>
-            <p id="cardCompany" class="vip-company"></p>
-        </div>
-
-   <!-- Glassmorphic QR Module -->
-        <div class="vip-qr-module" style="margin-bottom: 15px;">
-            <div class="vip-qr-box">
-                <img id="cardQrCode" src="" style="width: 75px; height: 75px; display: block;">
-            </div>
-            <div class="vip-qr-text">
-                <h4>Scan for VIP Access</h4>
-                <p>Present to partner venue staff for instant verification.</p>
-            </div>
-        </div>
-
-
-        <!-- Footer / Smart Chip -->
-        <div class="vip-footer">
-            <div>
-                <span class="vip-id-label">Official Member ID</span>
-                <span id="cardMemberId" class="vip-id-value"></span>
-            </div>
-            <!-- Security Smart Chip Graphic -->
-            <svg width="34" height="26" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.7;">
-                <rect x="0.5" y="0.5" width="31" height="23" rx="4.5" stroke="#D4AF37" stroke-opacity="0.8"/>
-                <path d="M10 0V24M22 0V24M0 12H32" stroke="#D4AF37" stroke-opacity="0.4"/>
-                <rect x="13" y="6" width="6" height="12" rx="1" stroke="#D4AF37" stroke-opacity="0.4"/>
-            </svg>
-        </div>
-    </div>
-</div>
-<!-- End Digital Membership Card -->
-
-<!-- 🔥 CORRECT BUTTON PLACEMENT (Outside the card, spanning the screen) -->
-<div style="display:flex; flex-direction:column; gap:10px; max-width:400px; margin:0 auto 30px auto;">
-<button id="btnDownloadPass" class="btn-primary" style="width: 100%; display: flex; font-size: 0.96em; padding: 13px; gap:8px;" onclick="generateLockScreenPass(this)">
-   <svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Download VIP Lock Screen Pass
-</button>
-<button id="btnShareLinkedinCard" class="btn-outline" style="width: 100%; display: flex; align-items:center; justify-content:center; font-size: 0.92em; padding: 12px; gap:8px; border-color:var(--accent-gold); color:var(--accent-gold);" onclick="openLinkedinFlexModal()">
-   <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg> Share Membership on LinkedIn
-</button>
-</div>
-
-
-<div class="analytics-grid"><div class="analytics-card"><div class="analytics-number" id="statSearchApp">0</div><div class="analytics-label">Search Appearances</div></div><div class="analytics-card"><div class="analytics-number" id="statProfileReq">0</div><div class="analytics-label">Connection Requests</div></div><div class="analytics-card"><div class="analytics-number" style="color:var(--accent-gold);" id="statDealViews">0</div><div class="analytics-label">Deal Views</div></div><div class="analytics-card" style="border-color:#10B981; background:rgba(16, 185, 129, 0.05);"><div class="analytics-number" style="color:#10B981;" id="statVouches">0</div><div class="analytics-label">Trust Vouches</div></div></div>
-
-
-<div class="profile-strength-card" id="profileStrengthCard">
-    <div class="strength-header">
-        <h4 class="strength-title"><span>🛡️</span> Profile Strength</h4>
-        <div class="strength-percent" id="strengthPercent">0%</div>   
-        <button id="btnReqAmb" onclick="requestAmbassadorUpgrade()" style="background:var(--accent-gold); color:#000; padding:6px 12px; border-radius:20px; font-size:0.75em; font-weight:bold; text-decoration:none; text-transform:uppercase; letter-spacing:1px; border:none; cursor:pointer; transition:all 0.3s; white-space: nowrap; flex-shrink: 0;">Become Ambassador</button>
-    </div>
-
-
-
-    <div class="progress-track"><div class="progress-fill" id="strengthFill"></div></div>
-    <p class="strength-hint" id="strengthHint">Loading...</p>
-</div>
-
-<div class="profile-strength-card" style="margin-top: 20px; background: linear-gradient(135deg, #0F172A, #020617); border-color: #3B82F6;">
-    <h4 style="margin:0 0 10px 0; display:flex; align-items:center; gap:8px;"><span>📱</span> Connect VIP Telegram Bot</h4>
-    <p style="font-size:0.85em; color:var(--secondary-slate); margin-bottom:15px;">Check your request status and deal flow securely from your phone.</p>
-    <button class="btn-primary" id="btnLinkTelegram" style="background:#3B82F6; color:#fff;" onclick="linkTelegram()">Generate Pairing Code</button>
-    <div id="telegramCodeDisplay" style="display:none; margin-top:15px; font-weight:bold; font-size:1.2em; color:var(--accent-gold); text-align:center; letter-spacing:2px; background:rgba(212,175,55,0.1); padding:10px; border-radius:8px; border:1px dashed var(--accent-gold);"></div>
-</div>
-
-<div class="profile-grid">
-              <div class="input-group"><label>First Name</label><input type="text" id="profFirstName" readonly class="readonly-field"></div>
-              <div class="input-group"><label>Last Name</label><input type="text" id="profLastName" readonly class="readonly-field"></div>
-              <div class="input-group"><label>Company Name</label><input type="text" id="profCompany"></div>
-              <div class="input-group"><label>Business Title</label><input type="text" id="profTitle"></div>
-              <div class="input-group"><label>Core Expertise</label><input type="text" id="profExpertise"></div>
-              <div class="input-group"><label>What I Can Offer (Give)</label><input type="text" id="profOffer" placeholder="Your value-add to the network"></div>
-<div class="input-group"><label>Looking For (Get)</label><input type="text" id="profLooking" placeholder="What you need right now"></div>
-              <div class="input-group"><label>Country</label><input type="text" id="profCountry"></div>
-              <div class="input-group"><label>Company Size</label>
-              <select id="profCompanySize">
-    <option value="Self-employed / Sole Proprietorship">Self-employed / Sole Proprietorship</option>
-    <option value="1-10">1–10 employees</option>
-    <option value="11-50">11–50 employees</option>
-    <option value="51-200">51–200 employees</option>
-    <option value="201-500">201–500 employees</option>
-    <option value="501-1000">501–1,000 employees</option>
-    <option value="1001-5000">1,001–5,000 employees</option>
-    <option value="5001-10000">5,001–10,000 employees</option>
-    <option value="10000+">10,000+ employees</option>
-</select>
+            <div class="exec-hero-body">
+              <div class="exec-hero-top-row">
+                <div class="exec-avatar-ring">
+                  <img id="execHeroPic" src="" style="display:none;" alt="Profile" onerror="this.style.display='none'; document.getElementById('execHeroInitials').style.display='flex';">
+                  <div id="execHeroInitials" class="exec-avatar-initials">EX</div>
+                </div>
+                <button type="button" class="exec-edit-icon-btn" onclick="openModal('editProfileModal')" title="Edit Profile">
+                  <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>
+                </button>
               </div>
-              <div class="input-group" style="grid-column:1/-1;"><label>Scheduling Link <span style="color:var(--accent-gold); font-size:0.85em; text-transform:none;">(Calendly, etc.)</span></label><input type="url" id="profCalendly" placeholder="https://calendly.com/your-link"></div>
-              <div class="input-group" style="grid-column:1/-1;"><label>Update Password</label><input type="password" id="profPassword" placeholder="Leave blank to keep current password"></div>
-              
 
-<div class="input-group" style="grid-column:1/-1;">
-                  <label>Update Profile Picture</label>
-                  <div style="display:flex; align-items:center; gap:15px;">
-                      <img id="profPicPreview" style="width:60px; height:60px; border-radius:50%; border:2px solid var(--accent-gold); display:none; object-fit:cover;">
-                      <input type="file" id="profUploadProfilePic" accept="image/jpeg, image/png" onchange="compressImage(event, 'profHiddenBase64Pic')" style="flex:1; background:transparent; border:none; padding:0;">
-                      <input type="hidden" id="profHiddenBase64Pic">
-                  </div>
+              <div class="exec-name-row">
+                <h2 class="exec-name" id="execHeroName" style="border:none; padding:0;">Executive Member</h2>
+                <span class="exec-tier-pill" id="execHeroTierBadge">VIP MEMBER</span>
               </div>
-            </div>     
-</div>
+              <p class="exec-headline" id="execHeroHeadline">Executive Director · Private Firm</p>
+              <div class="exec-meta-row">
+                <span id="execHeroLocation">Asia-Pacific</span>
+                <span id="execHeroSize" style="display:none;"></span>
+                <span style="color:#10B981; font-weight:600;"><span id="execHeroVouches">0</span> Trust Vouches</span>
+                <span style="color:var(--accent-gold); font-weight:600;"><span id="execHeroRainmaker">0</span> Rainmaker Pts</span>
+              </div>
 
-<button onclick="saveProfile()" class="btn-primary" id="btnSaveProfile">Save Changes</button>
-<div id="profileMsg" style="margin-top:15px; text-align:center; font-weight:bold;"></div>
+              <div class="exec-action-bar">
+                <button type="button" class="btn-primary" onclick="openModal('editProfileModal')">
+                  <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg> Edit Profile
+                </button>
+                <button type="button" class="btn-outline" style="border-color:var(--accent-gold); color:var(--accent-gold);" onclick="openLinkedinFlexModal()">
+                  Share on LinkedIn
+                </button>
+                <a id="execHeroCalendlyBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline" style="display:none; text-decoration:none;">
+                  📅 Book Intro
+                </a>
+                <button type="button" class="btn-outline" onclick="switchTab('pulse'); setTimeout(() => { let inp = document.getElementById('pulseInputText'); if(inp) inp.focus(); }, 250);">
+                  + Share Update
+                </button>
+              </div>
+            </div>
+          </div>
 
+          <!-- 2. OPEN TO BUSINESS INTENT STRIP -->
+          <div class="exec-card exec-card-pad">
+            <div class="exec-card-head">
+              <h3 class="exec-card-title">Open to Business</h3>
+              <span id="openToSaveStatus" style="font-size:0.75em; color:#10B981; font-weight:600;">Tap to toggle</span>
+            </div>
+            <div class="exec-intent-strip" id="execOpenToStrip">
+              <button type="button" class="exec-intent-pill" data-intent="Raising Capital" onclick="toggleOpenToIntent('Raising Capital', this)">Raising Capital</button>
+              <button type="button" class="exec-intent-pill" data-intent="Investing / M&A" onclick="toggleOpenToIntent('Investing / M&A', this)">Investing / M&amp;A</button>
+              <button type="button" class="exec-intent-pill" data-intent="Board & Advisory" onclick="toggleOpenToIntent('Board & Advisory', this)">Board &amp; Advisory</button>
+              <button type="button" class="exec-intent-pill" data-intent="Strategic Partnerships" onclick="toggleOpenToIntent('Strategic Partnerships', this)">Strategic Partnerships</button>
+              <button type="button" class="exec-intent-pill" data-intent="Speaking & Media" onclick="toggleOpenToIntent('Speaking & Media', this)">Speaking &amp; Media</button>
+              <button type="button" class="exec-intent-pill" data-intent="Global Expansion" onclick="toggleOpenToIntent('Global Expansion', this)">Global Expansion</button>
+            </div>
+          </div>
 
-<!-- 🔥 APPLE 5.1.1 COMPLIANCE: Account Deletion -->
-<div style="margin-top:40px; padding-top:20px; border-top:1px solid var(--border-color); text-align:center;">
-    <p style="color:var(--secondary-slate); font-size:0.85em; margin-bottom:10px;">Account Management</p>
-    <button id="btnDeleteAccount" class="btn-danger" style="width:auto; padding:10px 20px; font-size:0.85em;" onclick="requestAccountDeletion()">Delete My Account</button>
-</div>
+          <!-- 3. EXECUTIVE MANDATE (GIVE / GET) -->
+          <div class="exec-card exec-card-pad">
+            <div class="exec-card-head">
+              <h3 class="exec-card-title">Executive Mandate (Give &amp; Get)</h3>
+              <button type="button" class="exec-edit-icon-btn" onclick="openModal('editProfileModal')" title="Edit Mandate">
+                <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>
+              </button>
+            </div>
+            <div class="exec-mandate-grid">
+              <div class="exec-mandate-box give">
+                <span class="exec-mandate-label" style="color:var(--accent-gold);">What I Can Offer (Give)</span>
+                <p class="exec-mandate-text" id="execDisplayOffer">Add what you can offer to unlock AI Nexus dual-sided matches.</p>
+              </div>
+              <div class="exec-mandate-box get">
+                <span class="exec-mandate-label" style="color:#10B981;">What I'm Seeking (Get)</span>
+                <p class="exec-mandate-text" id="execDisplayLooking">Add what you are seeking right now so peers can introduce you.</p>
+              </div>
+            </div>
+          </div>
 
+          <!-- 4. ABOUT & CORE EXPERTISE -->
+          <div class="exec-card exec-card-pad">
+            <div class="exec-card-head">
+              <h3 class="exec-card-title">About &amp; Expertise</h3>
+              <button type="button" class="exec-edit-icon-btn" onclick="openModal('editProfileModal')" title="Edit About">
+                <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>
+              </button>
+            </div>
+            <p id="execDisplayBio" style="font-size:0.9em; color:var(--secondary-slate); line-height:1.65; margin:0; white-space:pre-line;">Add an executive summary to introduce your leadership background, board experience, and current focus.</p>
+            <div class="exec-tag-cloud" id="execExpertiseTags"></div>
+          </div>
+
+          <!-- 5. PRIVATE EXECUTIVE ANALYTICS & WHO VIEWED YOU -->
+          <div class="exec-card exec-card-pad">
+            <div class="exec-card-head">
+              <h3 class="exec-card-title">Analytics</h3>
+              <span style="font-size:0.75em; color:var(--secondary-slate);">Private to you</span>
+            </div>
+            <div class="analytics-grid" style="margin-bottom:10px;">
+              <div class="analytics-card"><div class="analytics-number" id="statSearchApp">0</div><div class="analytics-label">Search Appearances</div></div>
+              <div class="analytics-card"><div class="analytics-number" id="statProfileReq">0</div><div class="analytics-label">Connection Requests</div></div>
+              <div class="analytics-card"><div class="analytics-number" style="color:var(--accent-gold);" id="statDealViews">0</div><div class="analytics-label">Deal Views</div></div>
+              <div class="analytics-card" style="border-color:#10B981; background:rgba(16, 185, 129, 0.05);"><div class="analytics-number" style="color:#10B981;" id="statVouches">0</div><div class="analytics-label">Trust Vouches</div></div>
+            </div>
+            <div id="recentViewersArea"></div>
+          </div>
+
+        </div> <!-- closes .exec-profile-main -->
+
+        <!-- RIGHT STICKY RAIL: VIP Card + Strength + Telegram -->
+        <aside class="exec-profile-rail">
+          <!-- VIP DIGITAL MEMBERSHIP CARD -->
+          <div class="vip-card-wrapper" style="margin:0; max-width:100%;">
+            <div class="vip-card-inner">
+              <div class="vip-header-row">
+                <h3 class="vip-brand-text">Asia CEO<br>Community</h3>
+                <div id="vipCardBadge" class="vip-status-badge">Global Member</div>
+              </div>
+              <div class="vip-user-section">
+                <div class="vip-avatar-ring">
+                  <img id="cardProfilePic" src="" style="display:none;">
+                  <div id="cardInitials" class="vip-initials" style="display:none;"></div>
+                </div>
+                <h2 id="cardName" class="vip-name"></h2>
+                <p id="cardTitle" class="vip-title"></p>
+                <p id="cardCompany" class="vip-company"></p>
+              </div>
+              <div class="vip-qr-module" style="margin-bottom: 15px;">
+                <div class="vip-qr-box">
+                  <img id="cardQrCode" src="" style="width: 75px; height: 75px; display: block;">
+                </div>
+                <div class="vip-qr-text">
+                  <h4>Scan for VIP Access</h4>
+                  <p>Present to partner venue staff for instant verification.</p>
+                </div>
+              </div>
+              <div class="vip-footer">
+                <div>
+                  <span class="vip-id-label">Official Member ID</span>
+                  <span id="cardMemberId" class="vip-id-value"></span>
+                </div>
+                <svg width="34" height="26" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.7;">
+                  <rect x="0.5" y="0.5" width="31" height="23" rx="4.5" stroke="#D4AF37" stroke-opacity="0.8"/>
+                  <path d="M10 0V24M22 0V24M0 12H32" stroke="#D4AF37" stroke-opacity="0.4"/>
+                  <rect x="13" y="6" width="6" height="12" rx="1" stroke="#D4AF37" stroke-opacity="0.4"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:9px;">
+            <button id="btnDownloadPass" class="btn-primary" style="width:100%; display:flex; font-size:0.88em; padding:11px; gap:8px;" onclick="generateLockScreenPass(this)">
+              <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Download Lock Screen Pass
+            </button>
+            <button id="btnShareLinkedinCard" class="btn-outline" style="width:100%; display:flex; align-items:center; justify-content:center; font-size:0.86em; padding:10px; gap:8px; border-color:var(--accent-gold); color:var(--accent-gold);" onclick="openLinkedinFlexModal()">
+              <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg> LinkedIn Announcement Kit
+            </button>
+          </div>
+
+          <!-- PROFILE STRENGTH -->
+          <div class="profile-strength-card" id="profileStrengthCard" style="margin-bottom:0;">
+            <div class="strength-header" style="flex-wrap:wrap; gap:8px;">
+              <h4 class="strength-title"><span>🛡️</span> Profile Strength</h4>
+              <div class="strength-percent" id="strengthPercent">0%</div>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="strengthFill"></div></div>
+            <p class="strength-hint" id="strengthHint" style="margin-bottom:12px;">Loading...</p>
+            <button id="btnReqAmb" onclick="requestAmbassadorUpgrade()" style="width:100%; background:var(--accent-gold); color:#000; padding:9px 12px; border-radius:20px; font-size:0.78em; font-weight:bold; text-transform:uppercase; letter-spacing:1px; border:none; cursor:pointer; transition:all 0.3s;">Become Ambassador</button>
+          </div>
+
+          <!-- TELEGRAM BOT -->
+          <div class="profile-strength-card" style="margin-bottom:0; background: linear-gradient(135deg, #0F172A, #020617); border-color: #3B82F6;">
+            <h4 style="margin:0 0 8px 0; display:flex; align-items:center; gap:8px; color:#FFFFFF;"><span>📱</span> VIP Telegram Bot</h4>
+            <p style="font-size:0.82em; color:#CBD5E1; margin-bottom:12px;">Get instant deal alerts and connection updates on your phone.</p>
+            <button class="btn-primary" id="btnLinkTelegram" style="background:#3B82F6; color:#fff; padding:10px;" onclick="linkTelegram()">Generate Pairing Code</button>
+            <div id="telegramCodeDisplay" style="display:none; margin-top:12px; font-weight:bold; font-size:1.1em; color:var(--accent-gold); text-align:center; letter-spacing:2px; background:rgba(212,175,55,0.1); padding:10px; border-radius:8px; border:1px dashed var(--accent-gold);"></div>
+          </div>
+        </aside>
+      </div> <!-- closes .exec-profile-grid -->
+    </div> <!-- closes #profileContent -->
 </div> <!-- Closes profileTabContainer -->
       
 <div id="referralsTabContainer" style="display:none;">
@@ -4170,6 +4366,68 @@ input:focus, select:focus, textarea:focus {
         </div>
         <div id="linkedinFlexMsg" style="font-size:0.8em; color:#10B981; margin-top:10px; min-height:18px; font-weight:600;"></div>
         <textarea id="linkedinCaptionPreview" readonly rows="5" onclick="this.select()" style="display:none; width:100%; margin-top:8px; font-size:0.78em; line-height:1.45; resize:none;"></textarea>
+    </div>
+</div>
+
+<!-- EDIT EXECUTIVE PROFILE MODAL -->
+<div id="editProfileModal" class="modal-overlay" style="align-items:flex-start; padding-top:4vh; z-index:999999; overflow-y:auto;">
+    <div class="modal-content" style="max-width:660px; width:94%; max-height:90vh; overflow-y:auto; padding:28px;">
+        <button class="close-modal" onclick="closeModal('editProfileModal')">×</button>
+        <h3 style="margin:0 0 6px 0; color:var(--text-light); border:none;">Edit Executive Profile</h3>
+        <p style="margin:0 0 20px 0; font-size:0.85em; color:var(--secondary-slate);">Keep your dossier up to date to maximize AI Synergy Matches and warm intros.</p>
+
+        <div class="profile-grid">
+          <div class="input-group"><label>First Name</label><input type="text" id="profFirstName" readonly class="readonly-field"></div>
+          <div class="input-group"><label>Last Name</label><input type="text" id="profLastName" readonly class="readonly-field"></div>
+          <div class="input-group"><label>Company Name</label><input type="text" id="profCompany"></div>
+          <div class="input-group"><label>Business Title</label><input type="text" id="profTitle"></div>
+          <div class="input-group"><label>Core Expertise (comma separated)</label><input type="text" id="profExpertise" placeholder="e.g. Fintech, M&A, Cross-Border Expansion"></div>
+          <div class="input-group"><label>Country</label><input type="text" id="profCountry"></div>
+          <div class="input-group"><label>What I Can Offer (Give)</label><input type="text" id="profOffer" placeholder="Your value-add to the network"></div>
+          <div class="input-group"><label>Looking For (Get)</label><input type="text" id="profLooking" placeholder="What you need right now"></div>
+          <div class="input-group" style="grid-column:1/-1;"><label>About / Executive Bio</label><textarea id="profBio" rows="3" placeholder="Share your leadership track record, board seats, or investment thesis..."></textarea></div>
+          <div class="input-group"><label>Company Size</label>
+            <select id="profCompanySize">
+              <option value="Self-employed / Sole Proprietorship">Self-employed / Sole Proprietorship</option>
+              <option value="1-10">1–10 employees</option>
+              <option value="11-50">11–50 employees</option>
+              <option value="51-200">51–200 employees</option>
+              <option value="201-500">201–500 employees</option>
+              <option value="501-1000">501–1,000 employees</option>
+              <option value="1001-5000">1,001–5,000 employees</option>
+              <option value="5001-10000">5,001–10,000 employees</option>
+              <option value="10000+">10,000+ employees</option>
+            </select>
+          </div>
+          <div class="input-group"><label>Scheduling Link (Calendly)</label><input type="url" id="profCalendly" placeholder="https://calendly.com/your-link"></div>
+          <div class="input-group" style="grid-column:1/-1;"><label>Update Password</label><input type="password" id="profPassword" placeholder="Leave blank to keep current password"></div>
+
+          <div class="input-group">
+            <label>Profile Picture</label>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <img id="profPicPreview" style="width:52px; height:52px; border-radius:50%; border:2px solid var(--accent-gold); display:none; object-fit:cover;">
+              <input type="file" id="profUploadProfilePic" accept="image/jpeg, image/png" onchange="compressImage(event, 'profHiddenBase64Pic')" style="flex:1; background:transparent; border:none; padding:0; font-size:0.82em;">
+              <input type="hidden" id="profHiddenBase64Pic">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>Cover Banner Photo</label>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <img id="profCoverPreview" style="width:76px; height:42px; border-radius:6px; border:1px solid var(--border-color); display:none; object-fit:cover;">
+              <input type="file" id="profUploadCoverPic" accept="image/jpeg, image/png" onchange="compressCoverImage(event, 'profHiddenBase64Cover')" style="flex:1; background:transparent; border:none; padding:0; font-size:0.82em;">
+              <input type="hidden" id="profHiddenBase64Cover">
+            </div>
+          </div>
+        </div>
+
+        <button onclick="saveProfile()" class="btn-primary" id="btnSaveProfile">Save Changes</button>
+        <div id="profileMsg" style="margin-top:12px; text-align:center; font-weight:bold; font-size:0.88em;"></div>
+
+        <!-- APPLE 5.1.1 COMPLIANCE: Account Deletion -->
+        <div style="margin-top:26px; padding-top:16px; border-top:1px solid var(--border-color); text-align:center;">
+          <button id="btnDeleteAccount" class="btn-danger" style="width:auto; padding:8px 18px; font-size:0.82em;" onclick="closeModal('editProfileModal'); requestAccountDeletion();">Delete My Account</button>
+        </div>
     </div>
 </div>
 
@@ -6108,6 +6366,89 @@ function renderProfile(data) {
         safeSet('profCompanySize', cSize); // 🔥 Apply Sanitized Data
         safeSet('profCalendly', data.calendlyLink); 
         safeSet('profHiddenBase64Pic', data.profilePic);
+        safeSet('profBio', data.bio);
+        safeSet('profHiddenBase64Cover', data.coverPic);
+
+        // Hydrate Executive Hero Card
+        let heroNameEl = document.getElementById('execHeroName');
+        if (heroNameEl) heroNameEl.innerText = displayFirst + ' ' + displayLast;
+        let heroHeadEl = document.getElementById('execHeroHeadline');
+        if (heroHeadEl) heroHeadEl.innerText = displayTitle + ' · ' + displayComp;
+        let heroLocEl = document.getElementById('execHeroLocation');
+        if (heroLocEl) heroLocEl.innerText = data.country || 'Asia-Pacific';
+        let heroSizeEl = document.getElementById('execHeroSize');
+        if (heroSizeEl) {
+            if (cSize && cSize !== 'Select Company Size') { heroSizeEl.innerText = '• ' + cSize; heroSizeEl.style.display = 'inline'; }
+            else { heroSizeEl.style.display = 'none'; }
+        }
+        safeSetText('execHeroVouches', data.vouchCount || 0);
+        safeSetText('execHeroRainmaker', data.rainmakerScore || 0);
+
+        let heroTierEl = document.getElementById('execHeroTierBadge');
+        if (heroTierEl) heroTierEl.innerText = (data.memberType || data.status || 'VIP MEMBER').toUpperCase();
+
+        let heroCalBtn = document.getElementById('execHeroCalendlyBtn');
+        if (heroCalBtn) {
+            if (data.calendlyLink && data.calendlyLink.trim() !== '') {
+                heroCalBtn.href = data.calendlyLink.match(/^https?:\/\//i) ? data.calendlyLink : 'https://' + data.calendlyLink;
+                heroCalBtn.style.display = 'inline-flex';
+            } else {
+                heroCalBtn.style.display = 'none';
+            }
+        }
+
+        // Cover Banner
+        let coverEl = document.getElementById('execHeroCover');
+        let coverPrev = document.getElementById('profCoverPreview');
+        if (data.coverPic && data.coverPic.trim() !== '') {
+            if (coverEl) coverEl.style.backgroundImage = `url('${data.coverPic}')`;
+            if (coverPrev) { coverPrev.src = data.coverPic; coverPrev.style.display = 'block'; }
+        } else {
+            if (coverEl) coverEl.style.backgroundImage = '';
+            if (coverPrev) { coverPrev.style.display = 'none'; coverPrev.src = ''; }
+        }
+
+        // Hero Avatar
+        let heroPic = document.getElementById('execHeroPic');
+        let heroInit = document.getElementById('execHeroInitials');
+        let hInitStr = (displayFirst ? displayFirst.charAt(0).toUpperCase() : 'E') + (displayLast ? displayLast.charAt(0).toUpperCase() : 'M');
+        if (heroInit) heroInit.innerText = hInitStr;
+        if (data.profilePic && data.profilePic.trim() !== '') {
+            if (heroPic) { heroPic.src = data.profilePic; heroPic.style.display = 'block'; }
+            if (heroInit) heroInit.style.display = 'none';
+        } else {
+            if (heroPic) heroPic.style.display = 'none';
+            if (heroInit) heroInit.style.display = 'flex';
+        }
+
+        // Executive Mandate & About
+        let dispOffer = document.getElementById('execDisplayOffer');
+        if (dispOffer) dispOffer.innerText = (data.currentOffer && data.currentOffer.trim()) ? data.currentOffer : 'Add what you can offer to unlock AI Nexus dual-sided matches.';
+        let dispLook = document.getElementById('execDisplayLooking');
+        if (dispLook) dispLook.innerText = (data.lookingFor && data.lookingFor.trim()) ? data.lookingFor : 'Add what you are seeking right now so peers can introduce you.';
+        let dispBio = document.getElementById('execDisplayBio');
+        if (dispBio) dispBio.innerText = (data.bio && data.bio.trim()) ? data.bio : 'Add an executive summary to introduce your leadership background, board experience, and current focus.';
+
+        let tagBox = document.getElementById('execExpertiseTags');
+        if (tagBox) {
+            tagBox.innerHTML = '';
+            if (data.expertise && data.expertise.trim()) {
+                data.expertise.split(/[,;]+/).map(s => s.trim()).filter(Boolean).slice(0, 8).forEach(tag => {
+                    let sp = document.createElement('span');
+                    sp.className = 'exec-tag-chip';
+                    sp.innerText = tag;
+                    tagBox.appendChild(sp);
+                });
+            }
+        }
+
+        // Open to Business Intent Pills
+        window.activeOpenToTags = (data.openTo || '').split(',').map(s => s.trim()).filter(Boolean);
+        document.querySelectorAll('#execOpenToStrip .exec-intent-pill').forEach(btn => {
+            let intent = btn.getAttribute('data-intent');
+            if (window.activeOpenToTags.includes(intent)) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
 
         // 1. Populate Text Fields on the VIP Card using the CLEANED/MASKED display data
         safeSetText('cardName', displayFirst + ' ' + displayLast);
@@ -6334,14 +6675,60 @@ function requestAccountDeletion() {
     );
 }
 
+function compressCoverImage(event, hiddenInputId) {
+    let file = event.target.files[0];
+    if (!file) return;
+    let reader = new FileReader();
+    reader.onload = function(e) {
+        let img = new Image();
+        img.onload = function() {
+            let canvas = document.createElement('canvas');
+            let targetW = 900, targetH = 260;
+            canvas.width = targetW; canvas.height = targetH;
+            let ctx = canvas.getContext('2d');
+            let scale = Math.max(targetW / img.width, targetH / img.height);
+            let drawW = img.width * scale, drawH = img.height * scale;
+            ctx.drawImage(img, (targetW - drawW) / 2, (targetH - drawH) / 2, drawW, drawH);
+            let compressed = canvas.toDataURL('image/jpeg', 0.80);
+            let hid = document.getElementById(hiddenInputId);
+            if (hid) hid.value = compressed;
+            let prev = document.getElementById('profCoverPreview');
+            if (prev) { prev.src = compressed; prev.style.display = 'block'; }
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+function toggleOpenToIntent(tag, btn) {
+    if (!loggedInUser) return;
+    if (!Array.isArray(window.activeOpenToTags)) window.activeOpenToTags = [];
+    let idx = window.activeOpenToTags.indexOf(tag);
+    if (idx > -1) { window.activeOpenToTags.splice(idx, 1); btn.classList.remove('active'); }
+    else { window.activeOpenToTags.push(tag); btn.classList.add('active'); }
+    let statusEl = document.getElementById('openToSaveStatus');
+    if (statusEl) statusEl.innerText = 'Saving...';
+    google.script.run.withSuccessHandler(res => {
+        if (statusEl) {
+            statusEl.innerText = (res && res.success) ? '✓ Saved' : 'Tap to toggle';
+            setTimeout(() => { if (statusEl) statusEl.innerText = 'Tap to toggle'; }, 2000);
+        }
+    }).quickUpdateOpenTo(loggedInUser, window.activeOpenToTags.join(', '));
+}
+
 function saveProfile() { 
     const btn = document.getElementById('btnSaveProfile');
     btn.innerText = "Saving..."; btn.disabled = true; 
+    const bioVal = document.getElementById('profBio') ? document.getElementById('profBio').value.trim() : "";
+    const openToVal = Array.isArray(window.activeOpenToTags) ? window.activeOpenToTags.join(', ') : "";
+    const coverVal = document.getElementById('profHiddenBase64Cover') ? document.getElementById('profHiddenBase64Cover').value : "";
     google.script.run.withSuccessHandler(res => { 
         btn.disabled = false; btn.innerText = "Save Changes"; 
         const m = document.getElementById('profileMsg'); 
         if(res === "Success") { 
-            m.style.color = "#10B981"; m.innerText = "Profile updated successfully!"; loadMyProfile(); 
+            m.style.color = "#10B981"; m.innerText = "Profile updated successfully!"; 
+            loadMyProfile();
+            setTimeout(() => { closeModal('editProfileModal'); m.innerText = ''; }, 900);
         } else { 
             m.style.color = "#EF4444"; m.innerText = res; 
         } 
@@ -6351,13 +6738,16 @@ function saveProfile() {
         document.getElementById('profCompany').value.trim(), 
         document.getElementById('profTitle').value.trim(), 
         document.getElementById('profExpertise').value.trim(), 
-        document.getElementById('profOffer').value.trim(),  // 🔥 NEW: Sends "Give" to backend
+        document.getElementById('profOffer').value.trim(),
         document.getElementById('profLooking').value.trim(), 
         document.getElementById('profCountry').value.trim(), 
         document.getElementById('profPassword').value, 
         document.getElementById('profCompanySize').value, 
         document.getElementById('profCalendly').value.trim(), 
-        document.getElementById('profHiddenBase64Pic').value
+        document.getElementById('profHiddenBase64Pic').value,
+        bioVal,
+        openToVal,
+        coverVal
     ); 
 }
 
