@@ -6500,7 +6500,7 @@ function openChat(email, name) {
     }).getConversation(loggedInUser, email);
 }
 
-let chatPollInterval = null;
+var chatPollInterval = null;
 function stopChatPolling() {
     if (chatPollInterval) { clearInterval(chatPollInterval); chatPollInterval = null; }
 }
@@ -8480,7 +8480,7 @@ async function submitPulse() {
     let pollOptions = [];
     if (pollBox && pollBox.style.display === 'flex') {
         for (let i = 0; i < 4; i++) {
-            let v = (document.getElementById('pulsePollOpt' + i)?.value || '').trim();
+            let elOpt = document.getElementById('pulsePollOpt' + i); let v = (elOpt && elOpt.value ? elOpt.value : '').trim();
             if (v) pollOptions.push(v);
         }
         if (pollOptions.length > 0 && pollOptions.length < 2) {
