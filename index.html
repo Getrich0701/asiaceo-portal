@@ -2190,6 +2190,66 @@ input:focus, select:focus, textarea:focus {
     .exec-intent-pill { white-space: nowrap; flex-shrink: 0; }
 }
 
+
+/* Clickable Member Names & Avatars (LinkedIn / Facebook Style) */
+.pulse-author-link {
+    cursor: pointer;
+    transition: color 0.18s ease;
+}
+.pulse-author-link:hover {
+    color: var(--brand-azure) !important;
+    text-decoration: underline;
+}
+.pulse-avatar-click {
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.pulse-avatar-click:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 2px var(--brand-azure);
+}
+
+
+/* ==========================================================================
+   PHASE 1: LIVE PULSE POLLS & MY NETWORK UI
+   ========================================================================== */
+.pulse-poll-builder {
+    display: none; flex-direction: column; gap: 8px; width: 100%;
+    background: var(--bg-dark); border: 1px dashed var(--brand-azure);
+    border-radius: 10px; padding: 12px;
+}
+.pulse-poll-builder input { padding: 9px 12px; font-size: 0.85em; margin: 0; }
+.pulse-poll-box {
+    margin-top: 10px; display: flex; flex-direction: column; gap: 8px;
+    background: var(--bg-dark); border: 1px solid var(--border-color);
+    border-radius: 12px; padding: 12px 14px;
+}
+.pulse-poll-opt {
+    position: relative; width: 100%; text-align: left;
+    background: var(--card-bg); border: 1px solid var(--border-color);
+    border-radius: 8px; padding: 10px 14px; cursor: pointer;
+    overflow: hidden; transition: border-color 0.2s;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    color: var(--text-light); font-size: 0.86em; font-weight: 600;
+}
+.pulse-poll-opt:hover { border-color: var(--brand-azure); }
+.pulse-poll-opt.voted { border-color: var(--brand-azure); }
+.pulse-poll-bar {
+    position: absolute; top: 0; left: 0; bottom: 0;
+    background: var(--brand-azure-soft); z-index: 0; transition: width 0.35s ease;
+    pointer-events: none;
+}
+.pulse-poll-opt span { position: relative; z-index: 1; }
+.pulse-poll-meta { font-size: 0.75em; color: var(--secondary-slate); margin-top: 2px; }
+
+.network-invite-card {
+    background: var(--card-bg); border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent-gold); border-radius: 12px;
+    padding: 16px 20px; display: flex; justify-content: space-between;
+    align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 12px;
+}
+.network-conn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+
 /* Right-Rail Nominate Card */
 .pulse-nominate-card {
     background: linear-gradient(135deg, #182030 0%, #24344D 100%);
@@ -2637,6 +2697,7 @@ input:focus, select:focus, textarea:focus {
     <button id="tabPulse" class="sidebar-btn active" onclick="switchTab('pulse')"><span class="sidebar-btn-label"><svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg> Live Pulse</span><span class="pulse-live-dot"></span></button>
     <button id="tabRadar" class="sidebar-btn" onclick="switchTab('radar')"><span class="sidebar-btn-label"><svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg> Live Radar</span></button>
     <button id="tabSearch" class="sidebar-btn" onclick="switchTab('search')"><span class="sidebar-btn-label"><svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Directory</span></button>
+    <button id="tabNetwork" class="sidebar-btn" onclick="switchTab('network')"><span class="sidebar-btn-label"><svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg> My Network</span><span id="networkPendingBadge" style="display:none; background:#EF4444; color:#fff; font-size:0.7em; font-weight:700; padding:2px 7px; border-radius:10px;">0</span></button>
     
     <!-- THE EXCHANGE DROPDOWN -->
     <div class="sidebar-dropdown">
@@ -2816,6 +2877,20 @@ input:focus, select:focus, textarea:focus {
         </div>
     </div>
     
+    <div id="networkTabContainer" style="display:none;">
+        <div class="container" style="background:var(--hero-bg); color:#FFFFFF;">
+            <h2 style="color:#FFFFFF; border-bottom-color:var(--brand-azure); margin:0 0 8px 0;">My Executive Network</h2>
+            <p style="color:#CBD5E1; font-size:0.92em; margin:0;">Accept incoming peer invitations in 1 click and message your connected CEOs directly.</p>
+        </div>
+        <div id="networkLoading" class="loader">Loading your network...</div>
+        <div id="networkContent" style="display:none;">
+            <h3 class="section-title" style="color:var(--accent-gold);">Pending Invitations (<span id="netPendingCount">0</span>)</h3>
+            <div id="netPendingList" style="margin-bottom:32px;"></div>
+            <h3 class="section-title">My Connections (<span id="netConnCount">0</span>)</h3>
+            <div id="netConnList" class="network-conn-grid"></div>
+        </div>
+    </div>
+
     <div id="messagesTabContainer" style="display:none;">
 
 
@@ -2929,6 +3004,18 @@ input:focus, select:focus, textarea:focus {
                 <button type="button" class="btn-outline" style="width:auto; padding:9px 14px; font-size:0.82em;" onclick="applyPulseVideoLink()">Attach</button>
             </div>
 
+            <!-- Executive Poll Builder -->
+            <div id="pulsePollBuilder" class="pulse-poll-builder">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong style="font-size:0.8em; color:var(--brand-azure); text-transform:uppercase; letter-spacing:0.8px;">Executive Poll Options (2–4)</strong>
+                    <button type="button" onclick="togglePulsePollBuilder(false)" style="background:none; border:none; color:#EF4444; font-size:0.8em; font-weight:700; cursor:pointer;">Remove Poll ×</button>
+                </div>
+                <input type="text" id="pulsePollOpt0" placeholder="Option 1 (e.g. ASEAN / Southeast Asia)" maxlength="80">
+                <input type="text" id="pulsePollOpt1" placeholder="Option 2 (e.g. Middle East / GCC)" maxlength="80">
+                <input type="text" id="pulsePollOpt2" placeholder="Option 3 (Optional)" maxlength="80">
+                <input type="text" id="pulsePollOpt3" placeholder="Option 4 (Optional)" maxlength="80">
+            </div>
+
             <!-- Live Media Preview -->
             <div id="pulseMediaPreview" class="pulse-preview-box">
                 <button type="button" class="pulse-preview-remove" onclick="clearPulseMedia()" title="Remove media">×</button>
@@ -2941,6 +3028,7 @@ input:focus, select:focus, textarea:focus {
                 <div class="pulse-media-tools">
                     <button type="button" class="pulse-media-btn" onclick="document.getElementById('pulsePhotoInput').click()"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg> Photo</button>
                     <button type="button" class="pulse-media-btn" onclick="document.getElementById('pulseVideoInput').click()"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg> Short Video</button>
+                    <button type="button" class="pulse-media-btn" onclick="togglePulsePollBuilder()"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg> Poll</button>
                     <button type="button" class="pulse-media-btn" onclick="togglePulseVideoLinkBar()"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></svg> Video Link</button>
                     <select id="pulseCategorySelect" style="width:auto; padding:8px 12px; font-size:0.82em; border-radius:20px; background:rgba(255,255,255,0.04); color:var(--text-light); border:1px solid var(--border-color); cursor:pointer;">
                         <option value="Update">Insight</option>
@@ -5021,12 +5109,13 @@ function switchTab(t, bypassHistory = false) {
     let omniDrop = document.getElementById('omniDropdown'); if(omniDrop) { omniDrop.style.display = 'none'; }
     closeAllMobileDropdowns();
     
-    ['search','history','bookmarks','profile','billing', 'postDeal', 'dealBoard', 'talentBoard', 'postJob', 'postCandidate', 'boardBoard', 'postBoardRole', 'postBoardCandidate', 'procurementBoard', 'postProcurement', 'promote', 'manageEvents', 'invite', 'guestList', 'referrals', 'messages', 'admin', 'travelBoard', 'postTravel', 'pulse', 'radar', 'marketEntryBoard', 'postMarketEntry', 'leaderboard', 'tickets', 'perks', 'partners', 'postPartner', 'presidents'].forEach(x => { 
+    if (t !== 'messages' && typeof stopChatPolling === 'function') stopChatPolling();
+    ['search','network','history','bookmarks','profile','billing', 'postDeal', 'dealBoard', 'talentBoard', 'postJob', 'postCandidate', 'boardBoard', 'postBoardRole', 'postBoardCandidate', 'procurementBoard', 'postProcurement', 'promote', 'manageEvents', 'invite', 'guestList', 'referrals', 'messages', 'admin', 'travelBoard', 'postTravel', 'pulse', 'radar', 'marketEntryBoard', 'postMarketEntry', 'leaderboard', 'tickets', 'perks', 'partners', 'postPartner', 'presidents'].forEach(x => { 
         let el = document.getElementById(x+'TabContainer'); if(el) el.style.display='none'; 
     });
     
     // 🔥 BULLETPROOF TAB DEACTIVATION
-    ['tabSearch', 'tabGroupDeals', 'tabGroupTalent', 'tabGroupBoard', 'tabGroupProcure', 'tabGroupEvents', 'tabGroupBookmarks', 'tabReferrals', 'tabAdmin', 'tabGroupTravel', 'tabPulse', 'tabRadar', 'tabGroupExpansion', 'tabLeaderboard', 'tabTickets', 'tabPerks', 'tabPartners', 'tabPostPartner', 'tabPresidents'].forEach(id => { 
+    ['tabSearch', 'tabNetwork', 'tabGroupDeals', 'tabGroupTalent', 'tabGroupBoard', 'tabGroupProcure', 'tabGroupEvents', 'tabGroupBookmarks', 'tabReferrals', 'tabAdmin', 'tabGroupTravel', 'tabPulse', 'tabRadar', 'tabGroupExpansion', 'tabLeaderboard', 'tabTickets', 'tabPerks', 'tabPartners', 'tabPostPartner', 'tabPresidents'].forEach(id => { 
         document.querySelectorAll('#' + id).forEach(el => el.classList.remove('active')); 
     });
     
@@ -5040,6 +5129,7 @@ function switchTab(t, bypassHistory = false) {
 
     if(t==='profile') { loadMyProfile(); } 
     else if(t==='pulse') { setActive('tabPulse'); setTimeout(() => { loadPulseFeed(); loadDispatchBanner(); loadPulseRightRail(); initQuickStartBar(); }, 50); } 
+    else if(t==='network') { setActive('tabNetwork'); loadMyNetwork(); }
     else if(t==='radar') { setActive('tabRadar'); loadLiveRadar(); } 
     else if(t==='history') { if(document.getElementById('historyBadge')) document.getElementById('historyBadge').style.display = 'none'; localStorage.setItem(loggedInUser + '_historyCount', latestHistoryCount); loadFullHistory(); } 
     else if(t==='messages') { if (activeChatEmail !== "") openChat(activeChatEmail, activeChatName); else loadInbox(); } 
@@ -5902,6 +5992,127 @@ function renderCards(data, containerId, showCheckboxes) {
     }); 
 }
 
+function openMemberProfileByEmail(encodedEmail) {
+    let targetEmail = '';
+    try { targetEmail = unescape(encodedEmail || '').trim(); } catch(e) { targetEmail = (encodedEmail || '').trim(); }
+    if (!targetEmail) return;
+
+    // If the user clicks their own name, jump straight to their Executive Profile tab
+    if (loggedInUser && targetEmail.toLowerCase() === loggedInUser.toLowerCase()) {
+        switchTab('profile');
+        return;
+    }
+
+    const modalBody = document.getElementById('profileModalContent');
+    if (modalBody) {
+        modalBody.innerHTML = '<div class="loader" style="display:block; padding:40px 20px;">Loading executive profile...</div>';
+    }
+    openModal('profileModal');
+
+    google.script.run.withSuccessHandler(res => {
+        if (!res || !res.success || !res.profile) {
+            if (modalBody) {
+                modalBody.innerHTML = `<div class="empty-state" style="padding:30px;">${escapeHTML((res && res.error) ? res.error : 'Member profile could not be loaded.')}</div>`;
+            }
+            return;
+        }
+        renderRichPublicProfileModal(res.profile);
+    }).withFailureHandler(err => {
+        if (modalBody) {
+            modalBody.innerHTML = `<div class="error-msg" style="display:block;">Error loading profile: ${escapeHTML(err.message || 'Unknown error')}</div>`;
+        }
+    }).getPublicMemberProfile(targetEmail);
+}
+
+function renderRichPublicProfileModal(item) {
+    silentLogView('Profile', item._id || item.originalIndex || 0, item.email || (item.rawData ? item.rawData[7] : ""));
+
+    let safeFirst = "Executive", safeLast = "";
+    try { safeFirst = decodeURIComponent(escape(item.firstName || '')); } catch(e) { safeFirst = item.firstName || ''; }
+    try { safeLast = decodeURIComponent(escape(item.lastName || '')); } catch(e) { safeLast = item.lastName || ''; }
+    const fullName = (safeFirst + ' ' + safeLast).trim();
+
+    let cSize = item.companySize || "";
+    if(cSize === "10-Jan" || cSize === "1-Oct" || cSize === "Jan-10") cSize = "1-10";
+    if(cSize === "Nov-50" || cSize === "11-May") cSize = "11-50";
+
+    const initials = (safeFirst ? safeFirst.charAt(0).toUpperCase() : 'E') + (safeLast ? safeLast.charAt(0).toUpperCase() : 'X');
+    const avatarHtml = item.profilePic
+        ? `<img src="${escapeHTML(item.profilePic)}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;" onerror="this.style.display='none'; this.parentElement.innerText='${escapeHTML(initials)}';">`
+        : escapeHTML(initials);
+
+    const coverStyle = (item.coverPic && item.coverPic.trim() !== '')
+        ? `background-image:url('${escapeHTML(item.coverPic)}');`
+        : '';
+
+    const tierLabel = escapeHTML((item.memberType || (item.verified ? 'VIP MEMBER' : 'MEMBER')).toUpperCase());
+    const openToTags = (item.openTo || '').split(',').map(s => s.trim()).filter(Boolean);
+    const openToHtml = openToTags.length > 0
+        ? `<div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-bottom:16px;">${openToTags.map(t => `<span class="exec-intent-pill active" style="cursor:default; padding:4px 10px; font-size:0.72em;">${escapeHTML(t)}</span>`).join('')}</div>`
+        : '';
+
+    const expTags = (item.expertise || '').split(/[,;]+/).map(s => s.trim()).filter(Boolean).slice(0, 8);
+    const expHtml = expTags.length > 0
+        ? `<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">${expTags.map(t => `<span class="exec-tag-chip">${escapeHTML(t)}</span>`).join('')}</div>`
+        : '';
+
+    const calHref = item.calendlyLink ? (item.calendlyLink.match(/^https?:\/\//i) ? item.calendlyLink : 'https://' + item.calendlyLink) : '';
+    const calBtnHtml = calHref
+        ? `<a href="${escapeHTML(calHref)}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="width:100%; text-decoration:none; text-align:center; padding:11px;">📅 Book Intro (Calendly)</a>`
+        : '';
+
+    const safeDataStr = escape(JSON.stringify(item));
+    const safeRawArr = escape(JSON.stringify(item.rawData || [item.industry||'', item.country||'', item.company||'', item.title||'', item._id||'', safeFirst, safeLast, item.email||'', item.memberId||'']));
+
+    document.getElementById('profileModalContent').innerHTML = `
+        <div style="margin:-30px -30px 18px -30px;">
+            <div class="exec-cover" style="height:110px; border-radius:14px 14px 0 0; ${coverStyle}"></div>
+        </div>
+        <div style="text-align:center; margin-top:-54px; position:relative; z-index:2; margin-bottom:16px;">
+            <div class="exec-avatar-ring" style="width:88px; height:88px; margin:0 auto 10px auto;">
+                <div class="exec-avatar-initials" style="font-size:1.7em; overflow:hidden; padding:0;">${avatarHtml}</div>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;">
+                <h3 style="margin:0; color:var(--text-light); font-size:1.35em;">${escapeHTML(fullName)}</h3>
+                <span class="exec-tier-pill">${tierLabel}</span>
+            </div>
+            <p style="margin:4px 0 2px 0; font-size:0.95em; font-weight:600; color:var(--text-light);">${escapeHTML(item.title || 'Executive')} · ${escapeHTML(item.company || 'Private Firm')}</p>
+            <p style="margin:0; font-size:0.82em; color:var(--secondary-slate);">${escapeHTML(item.country || 'Asia-Pacific')}${cSize ? ' • ' + escapeHTML(cSize) : ''} • <span style="color:#10B981; font-weight:600;">${item.vouchCount || 0} Vouches</span></p>
+        </div>
+
+        ${openToHtml}
+
+        ${item.bio ? `<div style="background:var(--bg-dark); border:1px solid var(--border-color); border-radius:12px; padding:14px 16px; margin-bottom:14px;">
+            <p style="margin:0 0 6px 0; font-size:0.72em; font-weight:700; color:var(--secondary-slate); text-transform:uppercase; letter-spacing:1px;">About</p>
+            <p style="margin:0; font-size:0.88em; color:var(--text-light); line-height:1.55; white-space:pre-line;">${escapeHTML(item.bio)}</p>
+            ${expHtml}
+        </div>` : (expHtml ? `<div style="margin-bottom:14px;">${expHtml}</div>` : '')}
+
+        <div class="exec-mandate-grid" style="margin-bottom:18px;">
+            <div class="exec-mandate-box give">
+                <span class="exec-mandate-label" style="color:var(--accent-gold);">Offers (Give)</span>
+                <p class="exec-mandate-text" style="font-size:0.84em;">${escapeHTML(item.currentOffer || 'Not specified')}</p>
+            </div>
+            <div class="exec-mandate-box get">
+                <span class="exec-mandate-label" style="color:#10B981;">Seeking (Get)</span>
+                <p class="exec-mandate-text" style="font-size:0.84em;">${escapeHTML(item.lookingFor || 'Not specified')}</p>
+            </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; gap:10px;">
+                <button class="btn-primary" style="flex:1; padding:12px; font-size:0.9em;" onclick="closeModal('profileModal'); requestConnection(0, this, '${safeRawArr}')">Request Connection (1 Credit)</button>
+                <button class="btn-outline" style="width:auto; padding:12px 16px; font-size:0.9em;" onclick="closeModal('profileModal'); openChat('${escape(item.email || '')}', '${escape(fullName)}')">Message</button>
+            </div>
+            ${calBtnHtml}
+            <button class="btn-primary" style="width:100%; padding:12px; font-size:0.9em; background: linear-gradient(135deg, var(--elite-purple), #4C1D95); color:#fff; box-shadow:none; border:none;" onclick="closeModal('profileModal'); requestWarmIntroAction(this, '${safeDataStr}')">✨ Request VIP Intro (3 Credits)</button>
+            <div style="margin-top:6px; padding-top:12px; border-top:1px solid var(--border-color); text-align:center;">
+                <a onclick="closeModal('profileModal'); submitVouch(this, '${safeDataStr}')" style="display:inline-block; color:#10B981; font-size:0.84em; font-weight:bold; cursor:pointer; text-decoration:underline;">🤝 Publicly Vouch / Endorse (1 Credit)</a>
+            </div>
+        </div>
+    `;
+}
+
 function showProfileModal(itemStr) {
     let item = JSON.parse(unescape(itemStr));
     silentLogView('Profile', item._id || item.originalIndex, item.email || (item.rawData ? item.rawData[7] : ""));
@@ -6280,6 +6491,7 @@ function openChat(email, name) {
                 bookBtn.style.display = 'none';
             }
             silentHistoryCheck();
+            startChatPolling();
         } else {
             document.getElementById('chatMessages').innerHTML = `<div class="error-msg" style="display:block;">${res.error}</div>`;
         }
@@ -6288,7 +6500,35 @@ function openChat(email, name) {
     }).getConversation(loggedInUser, email);
 }
 
+let chatPollInterval = null;
+function stopChatPolling() {
+    if (chatPollInterval) { clearInterval(chatPollInterval); chatPollInterval = null; }
+}
+function startChatPolling() {
+    stopChatPolling();
+    chatPollInterval = setInterval(() => {
+        const room = document.getElementById('chatRoomView');
+        if (!activeChatEmail || !room || room.style.display === 'none') { stopChatPolling(); return; }
+        google.script.run.withSuccessHandler(res => {
+            if (!res || !res.success || !Array.isArray(res.messages)) return;
+            const cm = document.getElementById('chatMessages');
+            if (!cm) return;
+            const currentCount = cm.querySelectorAll('.chat-bubble').length;
+            if (res.messages.length !== currentCount) {
+                let html = '';
+                res.messages.forEach(m => {
+                    let isMe = (m.senderEmail.toLowerCase() === loggedInUser.toLowerCase());
+                    html += `<div class="chat-bubble ${isMe ? 'chat-sent' : 'chat-received'}">${escapeHTML(m.messageText)}</div>`;
+                });
+                cm.innerHTML = html;
+                cm.scrollTop = cm.scrollHeight;
+            }
+        }).getConversation(loggedInUser, activeChatEmail);
+    }, 10000);
+}
+
 function closeChat() {
+    stopChatPolling();
     activeChatEmail = "";
     activeChatName = "";
     document.getElementById('chatRoomView').style.display = 'none';
@@ -7886,10 +8126,10 @@ function renderPulseFeedList() {
 
         card.innerHTML = `
             <div class="pulse-card-top">
-                <div class="pulse-avatar" style="padding:0; overflow:hidden;">${avatarHtml}</div>
+                <div class="pulse-avatar pulse-avatar-click" style="padding:0; overflow:hidden;" onclick="openMemberProfileByEmail('${escape(u.email || '')}')" title="View Executive Profile">${avatarHtml}</div>
                 <div style="flex:1; min-width:0;">
                     <div class="pulse-header" style="margin-bottom:2px;">
-                        <p class="pulse-name">${escapeHTML(displayHeaderName)} ${categoryBadge}</p>
+                        <p class="pulse-name"><span class="pulse-author-link" onclick="openMemberProfileByEmail('${escape(u.email || '')}')" title="View Executive Profile">${escapeHTML(displayHeaderName)}</span> ${categoryBadge}</p>
                         <div class="pulse-time">${displayTime}</div>
                     </div>
                     <p class="pulse-title">${escapeHTML(u.title || 'Executive')}${u.company ? ' at ' + escapeHTML(u.company) : ''}</p>
@@ -7897,6 +8137,7 @@ function renderPulseFeedList() {
             </div>
             ${bountyHtml}
             ${u.text ? `<p class="pulse-text" style="white-space:pre-wrap;">${escapeHTML(u.text)}</p>` : ''}
+            ${buildPulsePollHtml(u)}
             ${mediaHtml}
             <div class="pulse-stats-row">
                 <span id="pulseLikeStat_${u.id}" style="display:inline-flex; align-items:center; gap:5px;">${likeCount > 0 ? PULSE_ICON_LIKE_SM + ' ' + likeCount + (likeCount === 1 ? ' Like' : ' Likes') : 'Be the first to like this'}</span>
@@ -7922,6 +8163,129 @@ function renderPulseFeedList() {
     });
 }
 
+
+function togglePulsePollBuilder(forceState) {
+    const box = document.getElementById('pulsePollBuilder');
+    if (!box) return;
+    const show = (typeof forceState === 'boolean') ? forceState : (box.style.display !== 'flex');
+    box.style.display = show ? 'flex' : 'none';
+    if (!show) {
+        for (let i = 0; i < 4; i++) {
+            let inp = document.getElementById('pulsePollOpt' + i);
+            if (inp) inp.value = '';
+        }
+    }
+}
+
+function buildPulsePollHtml(u) {
+    if (!u || !Array.isArray(u.pollOptions) || u.pollOptions.length < 2) return '';
+    const myEmail = (loggedInUser || '').toLowerCase();
+    const totalVotes = u.pollOptions.reduce((sum, o) => sum + (Array.isArray(o.votes) ? o.votes.length : 0), 0);
+    let optsHtml = u.pollOptions.map(o => {
+        const votes = Array.isArray(o.votes) ? o.votes : [];
+        const pct = totalVotes > 0 ? Math.round((votes.length / totalVotes) * 100) : 0;
+        const voted = votes.map(e => String(e).toLowerCase()).includes(myEmail);
+        return `<button type="button" class="pulse-poll-opt ${voted ? 'voted' : ''}" onclick="handlePulsePollVote('${u.id}', '${o.id}')">
+            <div class="pulse-poll-bar" style="width:${pct}%;"></div>
+            <span>${voted ? '✓ ' : ''}${escapeHTML(o.text)}</span>
+            <span style="color:var(--brand-azure); font-variant-numeric:tabular-nums;">${pct}%</span>
+        </button>`;
+    }).join('');
+    return `<div class="pulse-poll-box" id="pulsePollBox_${u.id}">${optsHtml}<div class="pulse-poll-meta">${totalVotes} ${totalVotes === 1 ? 'vote' : 'votes'} · Tap an option to vote</div></div>`;
+}
+
+function handlePulsePollVote(postId, optionId) {
+    if (!loggedInUser) return;
+    google.script.run.withSuccessHandler(res => {
+        if (res && res.success) {
+            const post = allPulsePostsCache.find(p => p.id === postId);
+            if (post) post.pollOptions = res.pollOptions;
+            const box = document.getElementById('pulsePollBox_' + postId);
+            if (box && post) box.outerHTML = buildPulsePollHtml(post);
+        }
+    }).votePulsePoll(postId, optionId, loggedInUser);
+}
+
+function loadMyNetwork() {
+    const loader = document.getElementById('networkLoading');
+    const content = document.getElementById('networkContent');
+    if (loader) loader.style.display = 'block';
+    if (content) content.style.display = 'none';
+
+    google.script.run.withSuccessHandler(res => {
+        if (loader) loader.style.display = 'none';
+        if (content) content.style.display = 'block';
+        if (!res || !res.success) return;
+
+        const pending = res.pendingReceived || [];
+        const conns = res.connections || [];
+
+        const pCountEl = document.getElementById('netPendingCount');
+        const cCountEl = document.getElementById('netConnCount');
+        const badge = document.getElementById('networkPendingBadge');
+        if (pCountEl) pCountEl.innerText = pending.length;
+        if (cCountEl) cCountEl.innerText = conns.length;
+        if (badge) {
+            badge.innerText = pending.length;
+            badge.style.display = pending.length > 0 ? 'inline-block' : 'none';
+        }
+
+        const pList = document.getElementById('netPendingList');
+        if (pList) {
+            if (pending.length === 0) {
+                pList.innerHTML = '<div class="empty-state" style="padding:24px;">No pending connection invitations right now.</div>';
+            } else {
+                pList.innerHTML = pending.map(p => `
+                    <div class="network-invite-card" id="netInv_${p.id}">
+                        <div style="min-width:0; flex:1;">
+                            <div style="font-weight:700; font-size:1.02em; color:var(--text-light);"><span class="pulse-author-link" onclick="openMemberProfileByEmail('${escape(p.email)}')">${escapeHTML(p.name)}</span></div>
+                            <div style="font-size:0.84em; color:var(--secondary-slate);">${escapeHTML(p.title)} · ${escapeHTML(p.company)} • ${escapeHTML(p.date)}</div>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <button type="button" class="btn-primary" style="width:auto; padding:8px 16px; font-size:0.84em;" onclick="handleNetworkDecision('${p.id}', 'accept', this)">Accept</button>
+                            <button type="button" class="btn-outline" style="width:auto; padding:8px 14px; font-size:0.84em;" onclick="handleNetworkDecision('${p.id}', 'decline', this)">Ignore</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        const cList = document.getElementById('netConnList');
+        if (cList) {
+            if (conns.length === 0) {
+                cList.innerHTML = '<div class="empty-state" style="grid-column:1/-1; padding:30px;">No accepted connections yet. Explore the Directory to connect with fellow CEOs.</div>';
+            } else {
+                cList.innerHTML = conns.map(c => `
+                    <div class="list-card" style="margin:0; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+                        <div>
+                            <div style="font-weight:700; font-size:1.02em; color:var(--text-light);"><span class="pulse-author-link" onclick="openMemberProfileByEmail('${escape(c.email)}')">${escapeHTML(c.name)}</span></div>
+                            <div style="font-size:0.84em; color:var(--secondary-slate); margin-top:3px;">${escapeHTML(c.title)} · ${escapeHTML(c.company)}</div>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <button type="button" class="btn-primary" style="flex:1; padding:8px 12px; font-size:0.84em;" onclick="openChat('${escape(c.email)}', '${escape(c.name)}')">Message</button>
+                            <button type="button" class="btn-outline" style="width:auto; padding:8px 12px; font-size:0.84em;" onclick="openMemberProfileByEmail('${escape(c.email)}')">Profile</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+    }).getMyNetworkData(loggedInUser);
+}
+
+function handleNetworkDecision(requestId, decision, btn) {
+    if (btn) { btn.disabled = true; btn.innerText = decision === 'accept' ? 'Accepting...' : '...'; }
+    google.script.run.withSuccessHandler(res => {
+        if (res && res.success) {
+            let row = document.getElementById('netInv_' + requestId);
+            if (row) row.remove();
+            loadMyNetwork();
+        } else {
+            alert((res && res.error) || 'Could not update invitation.');
+            if (btn) { btn.disabled = false; btn.innerText = decision === 'accept' ? 'Accept' : 'Ignore'; }
+        }
+    }).respondConnectionRequest(requestId, decision, loggedInUser);
+}
+
 function buildPulseCommentHtml(c) {
     const av = c.profilePic
         ? `<img src="${c.profilePic}" style="width:100%; height:100%; object-fit:cover;">`
@@ -7933,10 +8297,10 @@ function buildPulseCommentHtml(c) {
     }
     return `
         <div class="pulse-comment-item">
-            <div class="pulse-comment-avatar">${av}</div>
+            <div class="pulse-comment-avatar pulse-avatar-click" onclick="openMemberProfileByEmail('${escape(c.email || '')}')" title="View Executive Profile">${av}</div>
             <div class="pulse-comment-bubble">
                 <div class="pulse-comment-meta">
-                    <span class="pulse-comment-author">${escapeHTML(c.name || 'Executive')} <span style="font-weight:400; color:var(--secondary-slate);">• ${escapeHTML(c.company || c.title || '')}</span></span>
+                    <span class="pulse-comment-author"><span class="pulse-author-link" onclick="openMemberProfileByEmail('${escape(c.email || '')}')" title="View Executive Profile">${escapeHTML(c.name || 'Executive')}</span> <span style="font-weight:400; color:var(--secondary-slate);">• ${escapeHTML(c.company || c.title || '')}</span></span>
                     <span class="pulse-comment-time">${tStr}</span>
                 </div>
                 <p class="pulse-comment-text">${escapeHTML(c.text || '')}</p>
@@ -8112,8 +8476,20 @@ async function submitPulse() {
     const bountyVal = document.getElementById('pulseBountySelect').value;
     const categoryVal = document.getElementById('pulseCategorySelect').value;
     
-    if (!text && pendingPulseMedia.type === 'none') {
-        alert("Please write an update or attach a photo/video.");
+    const pollBox = document.getElementById('pulsePollBuilder');
+    let pollOptions = [];
+    if (pollBox && pollBox.style.display === 'flex') {
+        for (let i = 0; i < 4; i++) {
+            let v = (document.getElementById('pulsePollOpt' + i)?.value || '').trim();
+            if (v) pollOptions.push(v);
+        }
+        if (pollOptions.length > 0 && pollOptions.length < 2) {
+            alert("Please enter at least 2 poll options.");
+            return;
+        }
+    }
+    if (!text && pendingPulseMedia.type === 'none' && pollOptions.length < 2) {
+        alert("Please write an update, create a poll, or attach a photo/video.");
         return;
     }
     if (text.length > 2000) { alert("Please keep your update under 2,000 characters."); return; } 
@@ -8148,6 +8524,7 @@ async function submitPulse() {
             text: text,
             bounty: parseInt(bountyVal) || 0,
             category: categoryVal,
+            pollOptions: pollOptions,
             mediaUrl: finalMediaUrl,
             mediaType: finalMediaUrl ? finalMediaType : 'none'
         };
@@ -8160,6 +8537,7 @@ async function submitPulse() {
                 document.getElementById('pulseBountySelect').value = "0";
                 document.getElementById('pulseCategorySelect').value = "Update";
                 clearPulseMedia();
+                if (typeof togglePulsePollBuilder === 'function') togglePulsePollBuilder(false);
                 if (res.newCredits !== undefined) document.getElementById('creditBalance').innerText = res.newCredits;
                 loadPulseFeed(); 
             } else { 
