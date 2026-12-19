@@ -2250,6 +2250,72 @@ input:focus, select:focus, textarea:focus {
 }
 .network-conn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
 
+
+/* ==========================================================================
+   OPTION A & B: DAILY 3 MATCHES RITUAL + CHAPTER CIRCLES + LOAD MORE
+   ========================================================================== */
+.daily-matches-card {
+    background: var(--card-bg); border: 1px solid var(--border-color);
+    border-top: 3px solid var(--accent-gold); border-radius: 14px;
+    padding: 18px 20px; margin-bottom: 20px; box-shadow: var(--card-shadow);
+}
+.daily-matches-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    margin-bottom: 14px;
+}
+.daily-matches-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+}
+.daily-match-item {
+    background: var(--bg-dark); border: 1px solid var(--border-color);
+    border-radius: 12px; padding: 14px 12px; display: flex; flex-direction: column;
+    justify-content: space-between; gap: 10px; transition: border-color 0.2s ease;
+}
+.daily-match-item:hover { border-color: var(--brand-azure); }
+.daily-match-top { display: flex; align-items: center; gap: 10px; }
+.daily-match-av {
+    width: 40px; height: 40px; border-radius: 50%; background: var(--sidebar-navy);
+    color: #fff; border: 1.5px solid var(--accent-gold); display: flex;
+    align-items: center; justify-content: center; font-size: 0.8em; font-weight: 700;
+    flex-shrink: 0; overflow: hidden; cursor: pointer;
+}
+.daily-match-av img { width: 100%; height: 100%; object-fit: cover; }
+.daily-match-name {
+    font-size: 0.86em; font-weight: 700; color: var(--text-light);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.daily-match-sub {
+    font-size: 0.74em; color: var(--secondary-slate);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.daily-match-reason {
+    font-size: 0.74em; color: var(--brand-azure); line-height: 1.35;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+[data-theme="light"] .daily-match-reason { color: var(--brand-azure-dark); }
+.daily-match-actions { display: flex; gap: 6px; margin-top: auto; }
+
+.pulse-circle-bar {
+    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.pulse-circle-bar::-webkit-scrollbar { display: none; }
+.pulse-circle-pill {
+    white-space: nowrap; flex-shrink: 0; padding: 6px 13px; border-radius: 20px;
+    font-size: 0.78em; font-weight: 600; cursor: pointer;
+    background: var(--bg-dark); border: 1px solid var(--border-color);
+    color: var(--secondary-slate); transition: 0.2s;
+}
+.pulse-circle-pill:hover { border-color: var(--brand-azure); color: var(--text-light); }
+.pulse-circle-pill.active {
+    background: var(--brand-azure-soft); border-color: var(--brand-azure); color: var(--brand-azure);
+}
+[data-theme="light"] .pulse-circle-pill.active { color: var(--brand-azure-dark); }
+
+@media screen and (max-width: 720px) {
+    .daily-matches-grid { grid-template-columns: 1fr; }
+}
+
 /* Right-Rail Nominate Card */
 .pulse-nominate-card {
     background: linear-gradient(135deg, #182030 0%, #24344D 100%);
@@ -2989,6 +3055,20 @@ input:focus, select:focus, textarea:focus {
         </div>
     </div>
     
+    <!-- DAILY 3 EXECUTIVE MATCHES RITUAL -->
+    <div id="dailyMatchesCard" class="daily-matches-card" style="display:none;">
+        <div class="daily-matches-head">
+            <div>
+                <h4 style="margin:0; font-family:'Plus Jakarta Sans',sans-serif !important; font-size:0.96em; font-weight:700; color:var(--text-light); display:flex; align-items:center; gap:7px;">
+                    <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--accent-gold);"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg> Daily 3 Executive Matches
+                </h4>
+                <p style="margin:3px 0 0 0; font-size:0.78em; color:var(--secondary-slate);">Curated peers aligned with your Give / Get profile. Connect or skip in 1 tap.</p>
+            </div>
+            <button type="button" onclick="document.getElementById('dailyMatchesCard').style.display='none'" style="background:none; border:none; color:var(--secondary-slate); font-size:0.8em; font-weight:600; cursor:pointer;">Hide ×</button>
+        </div>
+        <div id="dailyMatchesGrid" class="daily-matches-grid"></div>
+    </div>
+
   <div class="pulse-container">
         <!-- SOCIAL PULSE COMPOSER (LinkedIn / Facebook Style) -->
         <div class="pulse-input-area" style="flex-direction:column; gap:12px;">
@@ -3037,6 +3117,15 @@ input:focus, select:focus, textarea:focus {
                         <option value="Event Recap">Event Recap</option>
                         <option value="Hiring / Seeking">Hiring / Seeking</option>
                     </select>
+                    <select id="pulseCircleSelect" style="width:auto; padding:8px 12px; font-size:0.82em; border-radius:20px; background:rgba(64,144,240,0.08); color:var(--brand-azure); border:1px solid rgba(64,144,240,0.35); font-weight:600; cursor:pointer;">
+                        <option value="Global Feed">Global Feed</option>
+                        <option value="Hong Kong Chapter">Hong Kong Chapter</option>
+                        <option value="Singapore Chapter">Singapore Chapter</option>
+                        <option value="Dubai & GCC">Dubai &amp; GCC</option>
+                        <option value="M&A & Family Offices">M&amp;A &amp; Family Offices</option>
+                        <option value="AI & Tech Founders">AI &amp; Tech Founders</option>
+                        <option value="Web3 & Fintech">Web3 &amp; Fintech</option>
+                    </select>
                 </div>
 
                 <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
@@ -3051,6 +3140,17 @@ input:focus, select:focus, textarea:focus {
             </div>
         </div>
 
+        <!-- Private Chapters & Industry Circles Filter -->
+        <div class="pulse-circle-bar" id="pulseCircleFilterBar">
+            <button type="button" class="pulse-circle-pill active" onclick="setPulseCircle('All', this)">All Circles</button>
+            <button type="button" class="pulse-circle-pill" onclick="setPulseCircle('Hong Kong Chapter', this)">Hong Kong</button>
+            <button type="button" class="pulse-circle-pill" onclick="setPulseCircle('Singapore Chapter', this)">Singapore</button>
+            <button type="button" class="pulse-circle-pill" onclick="setPulseCircle('Dubai & GCC', this)">Dubai &amp; GCC</button>
+            <button type="button" class="pulse-circle-pill" onclick="setPulseCircle('M&A & Family Offices', this)">M&amp;A &amp; Family Offices</button>
+            <button type="button" class="pulse-circle-pill" onclick="setPulseCircle('AI & Tech Founders', this)">AI &amp; Tech</button>
+            <button type="button" class="pulse-circle-pill" onclick="setPulseCircle('Web3 & Fintech', this)">Web3 &amp; Fintech</button>
+        </div>
+
         <!-- Feed Filter Tabs -->
         <div class="pulse-filter-bar">
             <button type="button" class="pulse-filter-btn active" id="pFilterAll" onclick="setPulseFilter('all', this)"><svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg> All Updates</button>
@@ -3060,6 +3160,7 @@ input:focus, select:focus, textarea:focus {
 
         <div id="pulseLoading" class="loader" style="margin-top:0;">Syncing feed...</div>
         <div id="pulseFeedArea" class="pulse-feed"></div>
+        <div id="pulseLoadMoreWrap" style="display:none; text-align:center; margin-top:20px;"><button type="button" id="btnLoadMorePulse" class="btn-outline" style="width:auto; padding:10px 28px; border-radius:20px; font-size:0.86em;" onclick="loadMorePulsePosts()">Load More Updates</button></div>
     </div>
       </div> <!-- closes .pulse-main-col -->
 
@@ -5128,7 +5229,7 @@ function switchTab(t, bypassHistory = false) {
     let setActive = (id) => document.querySelectorAll('#' + id).forEach(el => el.classList.add('active'));
 
     if(t==='profile') { loadMyProfile(); } 
-    else if(t==='pulse') { setActive('tabPulse'); setTimeout(() => { loadPulseFeed(); loadDispatchBanner(); loadPulseRightRail(); initQuickStartBar(); }, 50); } 
+    else if(t==='pulse') { setActive('tabPulse'); setTimeout(() => { loadPulseFeed(); loadDispatchBanner(); loadPulseRightRail(); initQuickStartBar(); loadDailyMatches(); }, 50); } 
     else if(t==='network') { setActive('tabNetwork'); loadMyNetwork(); }
     else if(t==='radar') { setActive('tabRadar'); loadLiveRadar(); } 
     else if(t==='history') { if(document.getElementById('historyBadge')) document.getElementById('historyBadge').style.display = 'none'; localStorage.setItem(loggedInUser + '_historyCount', latestHistoryCount); loadFullHistory(); } 
@@ -6163,7 +6264,7 @@ function showProfileModal(itemStr) {
     openModal('profileModal');
 }
 
-function requestConnection(idx, btn, rawDataStr) { btn.innerText = "Processing..."; btn.disabled = true; google.script.run.withSuccessHandler(res => { if(res && res.status === "Success") { btn.innerText = "Request Sent"; btn.style.background = "#10B981"; document.getElementById('creditBalance').innerText = res.newCredits; } else { alert(res.error || res.message || JSON.stringify(res)); btn.innerText = "Request Connection"; btn.disabled = false; } }).withFailureHandler(err => { alert("Backend Error: " + err.message); btn.innerText = "Request Connection"; btn.disabled = false; }).recordRequest(JSON.parse(unescape(rawDataStr)), loggedInUser); }
+function requestConnection(idx, btn, rawDataStr) { btn.innerText = "Processing..."; btn.disabled = true; google.script.run.withSuccessHandler(res => { if(res && res.status === "Success") { btn.innerText = "Request Sent"; btn.style.background = "#10B981"; document.getElementById('creditBalance').innerText = res.newCredits; } else { alert(res.error || res.message || JSON.stringify(res)); btn.innerText = "Request Connection"; btn.disabled = false; } }).withFailureHandler(err => { alert("Backend Error: " + err.message); btn.innerText = "Request Connection"; btn.disabled = false; }).recordRequest(JSON.parse(unescape(rawDataStr)), loggedInUser, activeSessionToken); }
 
 
 function submitDealForm() { 
@@ -6556,7 +6657,7 @@ function sendChatMessage() {
         }
     }).withFailureHandler(err => {
         alert("Backend Error: " + err.message);
-    }).sendMessage(loggedInUser, activeChatEmail, activeChatName, text);
+    }).sendMessage(loggedInUser, activeChatEmail, activeChatName, text, activeSessionToken);
 }
 
 
@@ -6910,7 +7011,7 @@ function requestAccountDeletion() {
                     deleteBtn.disabled = false;
                     deleteBtn.innerText = "Delete My Account";
                 }
-            }).deleteUserAccount(loggedInUser);
+            }).deleteUserAccount(loggedInUser, activeSessionToken);
         }
     );
 }
@@ -6956,12 +7057,30 @@ function toggleOpenToIntent(tag, btn) {
     }).quickUpdateOpenTo(loggedInUser, window.activeOpenToTags.join(', '));
 }
 
-function saveProfile() { 
+async function saveProfile() { 
     const btn = document.getElementById('btnSaveProfile');
     btn.innerText = "Saving..."; btn.disabled = true; 
     const bioVal = document.getElementById('profBio') ? document.getElementById('profBio').value.trim() : "";
     const openToVal = Array.isArray(window.activeOpenToTags) ? window.activeOpenToTags.join(', ') : "";
-    const coverVal = document.getElementById('profHiddenBase64Cover') ? document.getElementById('profHiddenBase64Cover').value : "";
+    let picVal = document.getElementById('profHiddenBase64Pic') ? document.getElementById('profHiddenBase64Pic').value : "";
+    let coverVal = document.getElementById('profHiddenBase64Cover') ? document.getElementById('profHiddenBase64Cover').value : "";
+
+    // Option B: Try uploading new avatar/cover to Wix Media CDN first (falls back to compressed Base64 safely)
+    try {
+        const picInp = document.getElementById('profUploadProfilePic');
+        const picFile = (picInp && picInp.files) ? picInp.files[0] : null;
+        if (picFile && typeof uploadPulseMediaFile === 'function') {
+            btn.innerText = "Uploading Photo...";
+            try { picVal = await uploadPulseMediaFile(picFile); } catch(e) { console.warn("Avatar CDN fallback:", e.message); }
+        }
+        const coverInp = document.getElementById('profUploadCoverPic');
+        const coverFile = (coverInp && coverInp.files) ? coverInp.files[0] : null;
+        if (coverFile && typeof uploadPulseMediaFile === 'function') {
+            btn.innerText = "Uploading Cover...";
+            try { coverVal = await uploadPulseMediaFile(coverFile); } catch(e) { console.warn("Cover CDN fallback:", e.message); }
+        }
+        btn.innerText = "Saving...";
+    } catch(e) {}
     google.script.run.withSuccessHandler(res => { 
         btn.disabled = false; btn.innerText = "Save Changes"; 
         const m = document.getElementById('profileMsg'); 
@@ -6984,10 +7103,11 @@ function saveProfile() {
         document.getElementById('profPassword').value, 
         document.getElementById('profCompanySize').value, 
         document.getElementById('profCalendly').value.trim(), 
-        document.getElementById('profHiddenBase64Pic').value,
+        picVal,
         bioVal,
         openToVal,
-        coverVal
+        coverVal,
+        activeSessionToken
     ); 
 }
 
@@ -7994,24 +8114,64 @@ function loadPulseRightRail() {
     }).getActiveTickets(loggedInUser);
 }
 
-function loadPulseFeed() { 
-    document.getElementById('pulseLoading').style.display = 'block'; 
-    const feedArea = document.getElementById('pulseFeedArea'); 
-    feedArea.innerHTML = '';
-    
-    google.script.run.withSuccessHandler(res => { 
-        document.getElementById('pulseLoading').style.display = 'none'; 
-        if (!res || !res.updates || res.updates.length === 0) { 
-            allPulsePostsCache = [];
-            feedArea.innerHTML = '<div class="empty-state">No intel posted yet. Be the first to share an insight, photo, or short video!</div>'; 
-            return; 
-        } 
-        allPulsePostsCache = res.updates;
+var pulseSkipCount = 0;
+var pulseHasMore = false;
+var currentPulseCircle = 'All';
+
+function setPulseCircle(circleName, btnEl) {
+    currentPulseCircle = circleName || 'All';
+    document.querySelectorAll('.pulse-circle-pill').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    renderPulseFeedList();
+}
+
+function loadPulseFeed(append) {
+    const isAppend = Boolean(append);
+    const loadMoreBtn = document.getElementById('btnLoadMorePulse');
+    const loadMoreWrap = document.getElementById('pulseLoadMoreWrap');
+    const feedArea = document.getElementById('pulseFeedArea');
+
+    if (!isAppend) {
+        pulseSkipCount = 0;
+        document.getElementById('pulseLoading').style.display = 'block';
+        feedArea.innerHTML = '';
+        if (loadMoreWrap) loadMoreWrap.style.display = 'none';
+    } else if (loadMoreBtn) {
+        loadMoreBtn.disabled = true;
+        loadMoreBtn.innerText = 'Loading...';
+    }
+
+    google.script.run.withSuccessHandler(res => {
+        document.getElementById('pulseLoading').style.display = 'none';
+        if (loadMoreBtn) { loadMoreBtn.disabled = false; loadMoreBtn.innerText = 'Load More Updates'; }
+
+        const batch = (res && Array.isArray(res.updates)) ? res.updates : [];
+        pulseHasMore = Boolean(res && res.hasMore);
+
+        if (!isAppend) {
+            allPulsePostsCache = batch;
+        } else {
+            const existingIds = new Set(allPulsePostsCache.map(p => p.id));
+            batch.forEach(p => { if (!existingIds.has(p.id)) allPulsePostsCache.push(p); });
+        }
+        pulseSkipCount = allPulsePostsCache.length;
+
+        if (allPulsePostsCache.length === 0) {
+            feedArea.innerHTML = '<div class="empty-state">No intel posted yet. Be the first to share an insight, photo, or short video!</div>';
+            if (loadMoreWrap) loadMoreWrap.style.display = 'none';
+            return;
+        }
         renderPulseFeedList();
+        if (loadMoreWrap) loadMoreWrap.style.display = pulseHasMore ? 'block' : 'none';
     }).withFailureHandler(err => {
         document.getElementById('pulseLoading').style.display = 'none';
-        feedArea.innerHTML = `<div class="error-msg" style="display:block;">Failed to load feed: ${escapeHTML(err.message)}</div>`;
-    }).getPulseUpdates(Date.now());
+        if (loadMoreBtn) { loadMoreBtn.disabled = false; loadMoreBtn.innerText = 'Load More Updates'; }
+        if (!isAppend) feedArea.innerHTML = `<div class="error-msg" style="display:block;">Failed to load feed: ${err.message}</div>`;
+    }).getPulseUpdates(Date.now(), pulseSkipCount, 20);
+}
+
+function loadMorePulsePosts() {
+    loadPulseFeed(true);
 }
 
 
@@ -8030,6 +8190,9 @@ function renderPulseFeedList() {
     feedArea.innerHTML = '';
 
     let filtered = allPulsePostsCache;
+    if (currentPulseCircle && currentPulseCircle !== 'All') {
+        filtered = filtered.filter(u => (u.circle || 'Global Feed') === currentPulseCircle);
+    }
     if (currentPulseFilter === 'media') {
         filtered = allPulsePostsCache.filter(u => u.mediaUrl && u.mediaType && u.mediaType !== 'none');
     } else if (currentPulseFilter === 'bounty') {
@@ -8120,9 +8283,12 @@ function renderPulseFeedList() {
             directMsgBtn = `<button class="pulse-social-btn" onclick="openChat('${escape(u.email)}', '${escape(displayHeaderName)}')">${PULSE_ICON_MAIL} Message</button>`;
         }
 
-        const categoryBadge = u.category && u.category !== 'Update'
-            ? `<span class="pulse-category-pill">${escapeHTML(u.category)}</span>`
+        const circleBadge = (u.circle && u.circle !== 'Global Feed')
+            ? `<span class="pulse-category-pill" style="background:var(--brand-azure-soft); color:var(--brand-azure); border-color:rgba(64,144,240,0.35);">${escapeHTML(u.circle)}</span>`
             : '';
+        const categoryBadge = (u.category && u.category !== 'Update'
+            ? `<span class="pulse-category-pill">${escapeHTML(u.category)}</span>`
+            : '') + circleBadge;
 
         card.innerHTML = `
             <div class="pulse-card-top">
@@ -8284,6 +8450,85 @@ function handleNetworkDecision(requestId, decision, btn) {
             if (btn) { btn.disabled = false; btn.innerText = decision === 'accept' ? 'Accept' : 'Ignore'; }
         }
     }).respondConnectionRequest(requestId, decision, loggedInUser);
+}
+
+
+var dailyMatchesCache = [];
+
+function getDailySkippedKey() {
+    const today = new Date().toISOString().slice(0, 10);
+    return 'dailySkip_' + (loggedInUser || 'guest') + '_' + today;
+}
+
+function getDailySkippedList() {
+    try { return JSON.parse(localStorage.getItem(getDailySkippedKey()) || '[]'); } catch(e) { return []; }
+}
+
+function skipDailyMatch(memberKey) {
+    const list = getDailySkippedList();
+    if (!list.includes(memberKey)) list.push(memberKey);
+    try { localStorage.setItem(getDailySkippedKey(), JSON.stringify(list)); } catch(e) {}
+    renderDailyMatchesCard();
+}
+
+function loadDailyMatches() {
+    if (!loggedInUser) return;
+    google.script.run.withSuccessHandler(res => {
+        if (res && res.success && Array.isArray(res.matches) && res.matches.length > 0) {
+            dailyMatchesCache = res.matches;
+            renderDailyMatchesCard();
+        }
+    }).getDailyMatches(loggedInUser);
+}
+
+function renderDailyMatchesCard() {
+    const card = document.getElementById('dailyMatchesCard');
+    const grid = document.getElementById('dailyMatchesGrid');
+    if (!card || !grid) return;
+
+    const skipped = getDailySkippedList();
+    const visible = dailyMatchesCache.filter(m => {
+        const key = (m.email || (m.rawData && m.rawData[7]) || (m.firstName + '_' + m.company)).toLowerCase();
+        return !skipped.includes(key);
+    }).slice(0, 3);
+
+    if (visible.length === 0) {
+        card.style.display = 'none';
+        return;
+    }
+
+    card.style.display = 'block';
+    grid.innerHTML = visible.map(m => {
+        let fn = m.firstName || 'Executive', ln = m.lastName || '';
+        try { fn = decodeURIComponent(escape(fn)); } catch(e) {}
+        try { ln = decodeURIComponent(escape(ln)); } catch(e) {}
+        const fullName = (fn + ' ' + ln).trim();
+        const initials = (fn.charAt(0) + (ln.charAt(0) || 'X')).toUpperCase();
+        const email = m.email || (m.rawData ? m.rawData[7] : '');
+        const key = (email || (fn + '_' + m.company)).toLowerCase();
+        const avHtml = m.profilePic
+            ? `<img src="${escapeHTML(m.profilePic)}" onerror="this.style.display='none'; this.parentElement.innerText='${escapeHTML(initials)}';">`
+            : escapeHTML(initials);
+        const rawArrStr = escape(JSON.stringify(m.rawData || [m.industry||'', m.country||'', m.company||'', m.title||'', m._id||'', fn, ln, email, m.memberId||'']));
+        const safeEmail = escape(email);
+
+        return `
+            <div class="daily-match-item">
+                <div class="daily-match-top">
+                    <div class="daily-match-av" onclick="openMemberProfileByEmail('${safeEmail}')" title="View Profile">${avHtml}</div>
+                    <div style="min-width:0; flex:1;">
+                        <div class="daily-match-name"><span class="pulse-author-link" onclick="openMemberProfileByEmail('${safeEmail}')">${escapeHTML(fullName)}</span></div>
+                        <div class="daily-match-sub">${escapeHTML(m.title || 'Executive')} · ${escapeHTML(m.company || '')}</div>
+                    </div>
+                </div>
+                <div class="daily-match-reason">${m.synergyPercent ? m.synergyPercent + '% Match · ' : ''}${escapeHTML(m.aiReason || 'High executive synergy')}</div>
+                <div class="daily-match-actions">
+                    <button type="button" class="btn-primary" style="flex:1; padding:7px 8px; font-size:0.76em;" onclick="requestConnection(0, this, '${rawArrStr}')">Connect</button>
+                    <button type="button" class="btn-outline" style="width:auto; padding:7px 10px; font-size:0.76em;" onclick="skipDailyMatch('${escape(key)}')">Skip</button>
+                </div>
+            </div>
+        `;
+    }).join('');
 }
 
 function buildPulseCommentHtml(c) {
@@ -8520,10 +8765,13 @@ async function submitPulse() {
         }
 
         btn.innerText = "Publishing...";
+        const circleEl = document.getElementById('pulseCircleSelect');
+        const circleVal = circleEl ? circleEl.value : 'Global Feed';
         const data = {
             text: text,
             bounty: parseInt(bountyVal) || 0,
             category: categoryVal,
+            circle: circleVal,
             pollOptions: pollOptions,
             mediaUrl: finalMediaUrl,
             mediaType: finalMediaUrl ? finalMediaType : 'none'
@@ -8546,7 +8794,7 @@ async function submitPulse() {
         }).withFailureHandler(err => { 
             btn.innerText = "Post"; btn.disabled = false; 
             alert("Backend Error: " + err.message); 
-        }).postPulseUpdate(data, loggedInUser);
+        }).postPulseUpdate(data, loggedInUser, activeSessionToken);
     } catch (e) {
         btn.innerText = "Post"; btn.disabled = false;
         alert("Post Error: " + e.message);
