@@ -6220,7 +6220,7 @@ function renderCards(data, containerId, showCheckboxes) {
         if(cSize === "Nov-50" || cSize === "11-May") cSize = "11-50";
 
         const safeInitCard = escapeHTML(initials);
-        const avatarHtml = item.profilePic 
+        const avatarHtml = isValidImageUrl(item.profilePic)
             ? `<img src="${escapeHTML(item.profilePic)}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;" onerror="this.onerror=null; this.parentElement.innerText='${safeInitCard}';">` 
             : safeInitCard;
 
@@ -6253,12 +6253,12 @@ function renderCards(data, containerId, showCheckboxes) {
                         ${vouchDisplay}
                         <h4 style="margin:0 0 4px 0; font-size:1.15em; display:flex; align-items:center; gap:6px;"><span class="company-link" onclick="event.stopPropagation(); openCompanyPage('${escape(item.company || '')}')">${escapeHTML(item.company)}</span> ${badge}</h4>
                         <p style="margin:0; font-size:0.9em; font-weight:600;">${escapeHTML(safeFirst)} ${escapeHTML(safeLast)}</p>
-                        <p style="margin:0; font-size:0.85em;">${escapeHTML(item.title)} • ${escapeHTML(item.country)}</p>
+                        <p style="margin:0; font-size:0.85em;">${escapeHTML(item.title)}${item.country && item.country.trim() ? ' • ' + escapeHTML(item.country) : ''}</p>
                     </div>
                 </div>
                 ${aiDisplay}
                 <div class="card-body">
-                    <div class="card-tag"><strong>Industry:</strong> ${escapeHTML(cleanCardText(item.industry))}</div>
+                    ${cleanCardText(item.industry) ? `<div class="card-tag"><strong>Industry:</strong> ${escapeHTML(cleanCardText(item.industry))}</div>` : ''}
                     <div class="card-tag"><strong>Expertise:</strong> ${escapeHTML(cleanCardText(item.expertise))}</div>
                     <div class="card-tag"><strong>Looking For:</strong> ${escapeHTML(cleanCardText(item.lookingFor))}</div>
                     <div class="card-tag"><strong>Company Size:</strong> ${escapeHTML(cSize)}</div>
@@ -8935,6 +8935,7 @@ function renderCompanyPageData(co) {
         ${dealsHtml ? '<h4 style="margin:18px 0 10px 0; color:var(--accent-gold); font-size:0.95em;">Active Deals</h4>' + dealsHtml : ''}
         ${jobsHtml ? '<h4 style="margin:18px 0 10px 0; color:var(--brand-azure); font-size:0.95em;">Open Executive Roles</h4>' + jobsHtml : ''}
         ${perksHtml ? '<h4 style="margin:18px 0 10px 0; color:#10B981; font-size:0.95em;">Member Perks</h4>' + perksHtml : ''}
+        ${(!dealsHtml && !jobsHtml && !perksHtml) ? '<div style="margin-top:16px; padding:12px 14px; border-radius:10px; background:var(--bg-dark); border:1px dashed var(--border-color); font-size:0.8em; color:var(--secondary-slate);">No active deals, open executive roles, or member perks listed by this company yet.</div>' : ''}
     `;
 }
 
