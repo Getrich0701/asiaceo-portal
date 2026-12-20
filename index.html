@@ -6194,6 +6194,21 @@ function cleanCardText(val) {
     return String(val)
         .replace(/([,;])(?=\S)/g, '$1 ')
         .replace(/\bFundsCrossborder\b/gi, 'Funds, Crossborder')
+        .replace(/\b(Buisness|Busimess)\b/gi, 'Business')
+        .replace(/\bInvesment\b/gi, 'Investment')
+        .replace(/\b(Servcies|seevices)\b/gi, 'Services')
+        .replace(/\bAccesible\b/gi, 'Accessible')
+        .replace(/\bOpportunies\b/gi, 'Opportunities')
+        .replace(/\bprogramms\b/gi, 'programs')
+        .replace(/\bManufacturin\b/gi, 'Manufacturing')
+        .replace(/\bPattnering\b/gi, 'Partnering')
+        .replace(/\bdomiliced\b/gi, 'domiciled')
+        .replace(/\bDriector\b/gi, 'Director')
+        .replace(/\bNanomedicin\b/gi, 'Nanomedicine')
+        .replace(/\bNorth Amerca\b/gi, 'North America')
+        .replace(/\bAgricbusiness\b/gi, 'Agribusiness')
+        .replace(/\bESG ans\b/gi, 'ESG and')
+        .replace(/\bUSDS9M\b/g, 'USD 9M')
         .replace(/([a-z]{4,})([A-Z][a-z]{4,})/g, (m, a, b) => {
             if (/^(Fin|Prop|Med|Ed|Agri|Bio|Reg|Insur|Clean|Deep|Health|Mar|Ad|Legal|Wealth|Climate)Tech$/i.test(m)) return m;
             return a + ', ' + b;
@@ -6253,7 +6268,7 @@ function renderCards(data, containerId, showCheckboxes) {
                         ${vouchDisplay}
                         <h4 style="margin:0 0 4px 0; font-size:1.15em; display:flex; align-items:center; gap:6px;"><span class="company-link" onclick="event.stopPropagation(); openCompanyPage('${escape(item.company || '')}')">${escapeHTML(item.company)}</span> ${badge}</h4>
                         <p style="margin:0; font-size:0.9em; font-weight:600;">${escapeHTML(safeFirst)} ${escapeHTML(safeLast)}</p>
-                        <p style="margin:0; font-size:0.85em;">${escapeHTML(item.title)}${item.country && item.country.trim() ? ' • ' + escapeHTML(item.country) : ''}</p>
+                        <p style="margin:0; font-size:0.85em;">${escapeHTML(cleanCardText(item.title))}${item.country && item.country.trim() ? ' • ' + escapeHTML(item.country) : ''}</p>
                     </div>
                 </div>
                 ${aiDisplay}
@@ -6371,11 +6386,11 @@ function renderRichPublicProfileModal(item) {
         <div class="exec-mandate-grid" style="margin-bottom:18px;">
             <div class="exec-mandate-box give">
                 <span class="exec-mandate-label" style="color:var(--accent-gold);">Offers (Give)</span>
-                <p class="exec-mandate-text" style="font-size:0.84em;">${escapeHTML(item.currentOffer || 'Not specified')}</p>
+                <p class="exec-mandate-text" style="font-size:0.84em;">${escapeHTML(cleanCardText(item.currentOffer) || 'Not specified')}</p>
             </div>
             <div class="exec-mandate-box get">
                 <span class="exec-mandate-label" style="color:#10B981;">Seeking (Get)</span>
-                <p class="exec-mandate-text" style="font-size:0.84em;">${escapeHTML(item.lookingFor || 'Not specified')}</p>
+                <p class="exec-mandate-text" style="font-size:0.84em;">${escapeHTML(cleanCardText(item.lookingFor) || 'Not specified')}</p>
             </div>
         </div>
 
