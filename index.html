@@ -5236,7 +5236,8 @@ function initializePortal() {
         document.getElementById('aiConciergeBtnMobile').style.display = 'flex';
         
         switchTab('pulse', true);
-        refreshDashboard(); 
+        refreshDashboard();
+        syncConnectedEmailsCache(); 
     }
 
     setTimeout(function() {
@@ -6269,10 +6270,12 @@ function renderCards(data, containerId, showCheckboxes) {
     }); 
 }
 
-function openMemberProfileByEmail(encodedEmail) {
+function openMemberProfileByEmail(encodedEmail, encodedExpectedName) {
     let targetEmail = '';
+    let expectedName = '';
     try { targetEmail = unescape(encodedEmail || '').trim(); } catch(e) { targetEmail = (encodedEmail || '').trim(); }
-    if (!targetEmail) return;
+    try { expectedName = unescape(encodedExpectedName || '').trim(); } catch(e) { expectedName = (encodedExpectedName || '').trim(); }
+    if (!targetEmail && !expectedName) return;
 
     // If the user clicks their own name, jump straight to their Executive Profile tab
     if (loggedInUser && targetEmail.toLowerCase() === loggedInUser.toLowerCase()) {
@@ -6298,7 +6301,7 @@ function openMemberProfileByEmail(encodedEmail) {
         if (modalBody) {
             modalBody.innerHTML = `<div class="error-msg" style="display:block;">Error loading profile: ${escapeHTML(err.message || 'Unknown error')}</div>`;
         }
-    }).getPublicMemberProfile(targetEmail);
+    }).getPublicMemberProfile(targetEmail, expectedName);
 }
 
 function renderRichPublicProfileModal(item) {
@@ -6378,7 +6381,9 @@ function renderRichPublicProfileModal(item) {
 
         <div style="display:flex; flex-direction:column; gap:10px;">
             <div style="display:flex; gap:10px;">
-                <button class="btn-primary" style="flex:1; padding:12px; font-size:0.9em;" onclick="closeModal('profileModal'); requestConnection(0, this, '${safeRawArr}')">Request Connection (1 Credit)</button>
+                ${isAlreadyConnected(item.email || (item.rawData ? item.rawData[7] : ''), fullName)
+                ? `<button class="btn-primary" style="flex:1; padding:12px; font-size:0.9em; background:#10B981 !important; color:#fff !important;" onclick="closeModal('profileModal'); openChat('${escape(item.email || (item.rawData ? item.rawData[7] : ''))}', '${escape(fullName)}')">✓ Connected · Message</button>`
+                : `<button class="btn-primary" style="flex:1; padding:12px; font-size:0.9em;" onclick="closeModal('profileModal'); requestConnection(0, this, '${safeRawArr}')">Request Connection (1 Credit)</button>`}
                 <button class="btn-outline" style="width:auto; padding:12px 16px; font-size:0.9em;" onclick="closeModal('profileModal'); openChat('${escape(item.email || '')}', '${escape(fullName)}')">Message</button>
             </div>
             ${calBtnHtml}
@@ -6432,7 +6437,9 @@ function showProfileModal(itemStr) {
             <p style="margin:0; color:var(--text-light); font-weight:500;">${item.lookingFor || 'Not specified'}</p>
         </div>
         <div style="display:flex; flex-direction:column; gap:12px;">
-            <button class="btn-primary" style="width:100%; padding:14px; font-size:1em;" onclick="closeModal('profileModal'); requestConnection(${item.originalIndex || 0}, this, '${safeDataStr}')">Request Connection (1 Credit)</button>
+            ${isAlreadyConnected(item.email || (item.rawData ? item.rawData[7] : ''), (safeFirst + ' ' + safeLast).trim())
+            ? `<button class="btn-primary" style="width:100%; padding:14px; font-size:1em; background:#10B981 !important; color:#fff !important;" onclick="closeModal('profileModal'); openChat('${escape(item.email || (item.rawData ? item.rawData[7] : ''))}', '${escape((safeFirst + ' ' + safeLast).trim())}')">✓ Connected · Message</button>`
+            : `<button class="btn-primary" style="width:100%; padding:14px; font-size:1em;" onclick="closeModal('profileModal'); requestConnection(${item.originalIndex || 0}, this, '${safeDataStr}')">Request Connection (1 Credit)</button>`}
             <button class="btn-primary" style="width:100%; padding:14px; font-size:1em; background: linear-gradient(135deg, var(--elite-purple), #4C1D95); color:#fff; box-shadow:none; border:none;" onclick="closeModal('profileModal'); requestWarmIntroAction(this, '${safeDataStr}')">✨ Request VIP Intro (3 Credits)</button>
             <div style="margin-top:10px; padding-top:15px; border-top:1px solid rgba(255,255,255,0.05); text-align:center;">
                 <a onclick="closeModal('profileModal'); submitVouch(this, '${safeDataStr}')" style="display:inline-block; color:#10B981; font-size:0.85em; font-weight:bold; cursor:pointer; text-decoration:underline;">🤝 Publicly Vouch / Endorse (1 Credit)</a>
@@ -7563,11 +7570,11 @@ function loadReferrals() {
                         let statusColor = r.status === 'Paid' ? '#10B981' : (r.status === 'Pending' ? '#EF4444' : 'var(--secondary-slate)');
                         html += `<div class="list-card" style="display:flex; justify-content:space-between; align-items:center;">
                             <div>
-                                <div class="list-card-title">${r.name}</div>
+                                <div class="list-card-title">${escapeHTML(r.client || r.name || 'Referred Member')}</div>
                                 <div style="font-size:0.85em; color:var(--secondary-slate);">${r.date}</div>
                             </div>
                             <div style="text-align:right;">
-                                <div style="font-weight:bold; color:var(--text-light);">$${r.amount}</div>
+                                <div style="font-weight:bold; color:var(--text-light);">$${r.earned || r.amount || '0.00'}</div>
                                 <div style="font-size:0.8em; color:${statusColor}; font-weight:600;">${r.status}</div>
                             </div>
                         </div>`; 
@@ -8627,6 +8634,7 @@ function loadMyNetwork() {
 
         const pending = res.pendingReceived || [];
         const conns = res.connections || [];
+        updateConnectedCache(conns);
 
         const pCountEl = document.getElementById('netPendingCount');
         const cCountEl = document.getElementById('netConnCount');
@@ -8646,7 +8654,7 @@ function loadMyNetwork() {
                 pList.innerHTML = pending.map(p => `
                     <div class="network-invite-card" id="netInv_${p.id}">
                         <div style="min-width:0; flex:1;">
-                            <div style="font-weight:700; font-size:1.02em; color:var(--text-light);"><span class="pulse-author-link" onclick="openMemberProfileByEmail('${escape(p.email)}')">${escapeHTML(p.name)}</span></div>
+                            <div style="font-weight:700; font-size:1.02em; color:var(--text-light);"><span class="pulse-author-link" onclick="openMemberProfileByEmail('${escape(p.email)}', '${escape(p.name)}')">${escapeHTML(p.name)}</span></div>
                             <div style="font-size:0.84em; color:var(--secondary-slate);">${escapeHTML(p.title)} · ${escapeHTML(p.company)} • ${escapeHTML(p.date)}</div>
                         </div>
                         <div style="display:flex; gap:8px;">
@@ -8666,12 +8674,12 @@ function loadMyNetwork() {
                 cList.innerHTML = conns.map(c => `
                     <div class="list-card" style="margin:0; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
                         <div>
-                            <div style="font-weight:700; font-size:1.02em; color:var(--text-light);"><span class="pulse-author-link" onclick="openMemberProfileByEmail('${escape(c.email)}')">${escapeHTML(c.name)}</span></div>
+                            <div style="font-weight:700; font-size:1.02em; color:var(--text-light);"><span class="pulse-author-link" onclick="openMemberProfileByEmail('${escape(c.email)}', '${escape(c.name)}')">${escapeHTML(c.name)}</span></div>
                             <div style="font-size:0.84em; color:var(--secondary-slate); margin-top:3px;">${escapeHTML(c.title)} · ${escapeHTML(c.company)}</div>
                         </div>
                         <div style="display:flex; gap:8px;">
                             <button type="button" class="btn-primary" style="flex:1; padding:8px 12px; font-size:0.84em;" onclick="openChat('${escape(c.email)}', '${escape(c.name)}')">Message</button>
-                            <button type="button" class="btn-outline" style="width:auto; padding:8px 12px; font-size:0.84em;" onclick="openMemberProfileByEmail('${escape(c.email)}')">Profile</button>
+                            <button type="button" class="btn-outline" style="width:auto; padding:8px 12px; font-size:0.84em;" onclick="openMemberProfileByEmail('${escape(c.email)}', '${escape(c.name)}')">Profile</button>
                         </div>
                     </div>
                 `).join('');
@@ -8782,11 +8790,26 @@ function isValidImageUrl(u) {
     return s.startsWith('http://') || s.startsWith('https://') || s.startsWith('data:image/');
 }
 var myConnectedEmails = new Set();
+var myConnectedNames = new Set();
+function updateConnectedCache(conns) {
+    if (!Array.isArray(conns)) return;
+    conns.forEach(c => {
+        let em = (c.email || '').toLowerCase().trim();
+        let nm = (c.name || '').toLowerCase().replace(/\s+/g, ' ').trim();
+        if (em) myConnectedEmails.add(em);
+        if (nm && nm !== 'executive member') myConnectedNames.add(nm);
+    });
+}
+function isAlreadyConnected(email, fullName) {
+    let em = (email || '').toLowerCase().trim();
+    let nm = (fullName || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    return Boolean((em && myConnectedEmails.has(em)) || (nm && myConnectedNames.has(nm)));
+}
 function syncConnectedEmailsCache() {
     if (!loggedInUser) return;
     google.script.run.withSuccessHandler(res => {
         if (res && res.success && Array.isArray(res.connections)) {
-            myConnectedEmails = new Set(res.connections.map(c => (c.email || '').toLowerCase().trim()).filter(Boolean));
+            updateConnectedCache(res.connections);
         }
     }).getMyNetworkData(loggedInUser);
 }
@@ -8926,16 +8949,22 @@ function buildFallbackCompanyPage(compName) {
     }));
     google.script.run.withSuccessHandler(res => {
         let d = (res && res.success && res.data) ? res.data : {};
-        let execs = localExecs.slice();
-        let seen = new Set(execs.map(e => (e.email || e.name).toLowerCase()));
+        let execs = [];
+        let seenEmails = new Set();
+        let seenNames = new Set();
+        const pushUniqueExec = (e) => {
+            let em = (e.email || '').toLowerCase().trim();
+            let nm = (e.name || '').toLowerCase().replace(/\s+/g, ' ').trim();
+            if ((em && seenEmails.has(em)) || (nm && nm !== 'executive' && seenNames.has(nm))) return;
+            if (em) seenEmails.add(em);
+            if (nm && nm !== 'executive') seenNames.add(nm);
+            execs.push(e);
+        };
+        localExecs.forEach(pushUniqueExec);
         (d.directory || []).forEach(item => {
             try {
                 let obj = JSON.parse(unescape(item.raw));
-                let key = (obj.email || (obj.firstName + ' ' + obj.lastName)).toLowerCase();
-                if (!seen.has(key)) {
-                    seen.add(key);
-                    execs.push({ name: ((obj.firstName||'') + ' ' + (obj.lastName||'')).trim(), title: obj.title || 'Executive', country: obj.country || '', email: obj.email || '', verified: Boolean(obj.verified) });
-                }
+                pushUniqueExec({ name: ((obj.firstName||'') + ' ' + (obj.lastName||'')).trim(), title: obj.title || 'Executive', country: obj.country || '', email: obj.email || '', verified: Boolean(obj.verified) });
             } catch(e) {}
         });
         renderCompanyPageData({
@@ -8983,10 +9012,24 @@ function openCompanyPage(encCompanyName) {
 var activeMentionInput = null;
 var mentionSearchTimer = null;
 
+function normalizeMentionDisplayName(raw) {
+    let s = String(raw || '').replace(/\s+/g, ' ').trim();
+    if (!s) return '';
+    if (s === s.toUpperCase() || /[A-Z]{2}[a-z]/.test(s)) {
+        s = s.toLowerCase().replace(/\b\w/g, ch => ch.toUpperCase());
+    }
+    return s;
+}
+
+function matchesMentionPrefix(name, q) {
+    let words = String(name || '').toLowerCase().split(/\s+/).filter(Boolean);
+    return words.some(w => w.startsWith(q)) || String(name || '').toLowerCase().startsWith(q);
+}
+
 function getLocalMentionPool() {
     let map = new Map();
     const addPerson = (name, title, company) => {
-        let clean = (name || '').trim();
+        let clean = normalizeMentionDisplayName(name);
         if (!clean || clean.length < 2 || clean.toLowerCase() === 'vip executive') return;
         let key = clean.toLowerCase();
         if (!map.has(key)) map.set(key, { name: clean, sub: [title, company].filter(Boolean).join(' · ') });
@@ -9037,7 +9080,7 @@ document.addEventListener('input', function(e) {
     const box = document.getElementById('mentionSuggestBox');
     if (!match) { if (box) box.style.display = 'none'; return; }
     const q = match[1].toLowerCase().replace(/_/g, ' ');
-    const localHits = getLocalMentionPool().filter(p => p.name.toLowerCase().includes(q));
+    const localHits = getLocalMentionPool().filter(p => matchesMentionPrefix(p.name, q));
     if (localHits.length > 0) {
         showMentionSuggestions(el, localHits);
     } else {
@@ -9045,11 +9088,18 @@ document.addEventListener('input', function(e) {
         mentionSearchTimer = setTimeout(() => {
             google.script.run.withSuccessHandler(res => {
                 let dir = (res && res.success && res.data && res.data.directory) ? res.data.directory : [];
-                let hits = dir.map(d => {
+                let seenM = new Set();
+                let hits = [];
+                dir.forEach(d => {
                     try {
                         let o = JSON.parse(unescape(d.raw));
-                        return { name: ((o.firstName||'') + ' ' + (o.lastName||'')).trim(), sub: [o.title, o.company].filter(Boolean).join(' · ') };
-                    } catch(err) { return { name: d.title, sub: d.desc }; }
+                        let nm = normalizeMentionDisplayName(((o.firstName||'') + ' ' + (o.lastName||'')).trim());
+                        let key = nm.toLowerCase();
+                        if (nm && !seenM.has(key) && matchesMentionPrefix(nm, q)) {
+                            seenM.add(key);
+                            hits.push({ name: nm, sub: [o.title, o.company].filter(Boolean).join(' · ') });
+                        }
+                    } catch(err) {}
                 });
                 showMentionSuggestions(el, hits);
             }).executeOmniSearch(q, loggedInUser);
