@@ -2325,6 +2325,22 @@ input:focus, select:focus, textarea:focus {
     background: var(--brand-azure-soft); padding: 1px 6px; border-radius: 6px;
 }
 .pulse-mention:hover { text-decoration: underline; }
+
+.mention-suggest-box {
+    display: none; position: fixed; z-index: 9999999;
+    background: var(--card-bg); border: 1px solid var(--brand-azure);
+    border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    min-width: 240px; max-width: 320px; max-height: 220px; overflow-y: auto;
+}
+.mention-suggest-item {
+    padding: 9px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+    border-bottom: 1px solid var(--border-color); transition: background 0.15s;
+}
+.mention-suggest-item:last-child { border-bottom: none; }
+.mention-suggest-item:hover { background: var(--brand-azure-soft); }
+.mention-suggest-name { font-weight: 700; font-size: 0.86em; color: var(--text-light); }
+.mention-suggest-sub { font-size: 0.74em; color: var(--secondary-slate); }
+
 .chat-share-card {
     background: var(--card-bg); border: 1px solid var(--accent-gold);
     border-radius: 10px; padding: 12px 14px; margin-top: 4px;
@@ -4680,6 +4696,7 @@ input:focus, select:focus, textarea:focus {
     </div>
 </div>
 
+<div id="mentionSuggestBox" class="mention-suggest-box"></div>
 <div id="iosConfirmModal" class="modal-overlay" style="align-items:flex-start; padding-top:10vh; z-index:999999;">
     <div class="modal-content" style="text-align:center; max-width: 400px;">
         <button class="close-modal" onclick="closeModal('iosConfirmModal')">×</button>
@@ -5420,13 +5437,25 @@ function toggleMobileSidebarDropdown(event, parentEl) { if (window.innerWidth <=
 
 
 var dirSkipCount = 0;
+var dirFullBuffer = [];
 function performSearch(append) {
       const isAppend = Boolean(append);
       const wrap = document.getElementById('dirLoadMoreWrap');
       const btn = document.getElementById('btnDirLoadMore');
       document.getElementById('searchResultsArea').style.display = 'block';
+
+      if (isAppend && dirFullBuffer.length > dirSkipCount) {
+          dirSkipCount = Math.min(dirFullBuffer.length, dirSkipCount + 40);
+          currentGlobalData = dirFullBuffer.slice(0, dirSkipCount);
+          document.getElementById('resultsCountHeader').innerText = `Search Results (${currentGlobalData.length} of ${dirFullBuffer.length})`;
+          renderCards(currentGlobalData, 'cardContainer', false);
+          if (wrap) wrap.style.display = dirSkipCount < dirFullBuffer.length ? 'block' : 'none';
+          return;
+      }
+
       if (!isAppend) {
           dirSkipCount = 0;
+          dirFullBuffer = [];
           currentGlobalData = [];
           document.getElementById('resultsCountHeader').innerText = "Searching the network...";
           document.getElementById('cardContainer').innerHTML = getCardSkeletonHTML(6);
@@ -5438,11 +5467,16 @@ function performSearch(append) {
       google.script.run.withSuccessHandler(res => {
           if (btn) { btn.disabled = false; btn.innerText = 'Load More Executives'; }
           const batch = Array.isArray(res) ? res : [];
-          if (!isAppend) {
-              currentGlobalData = batch;
-          } else {
-              currentGlobalData = currentGlobalData.concat(batch);
+          if (!isAppend && batch.length > 40) {
+              dirFullBuffer = batch;
+              dirSkipCount = 40;
+              currentGlobalData = dirFullBuffer.slice(0, dirSkipCount);
+              document.getElementById('resultsCountHeader').innerText = `Search Results (${currentGlobalData.length} of ${dirFullBuffer.length})`;
+              renderCards(currentGlobalData, 'cardContainer', false);
+              if (wrap) wrap.style.display = 'block';
+              return;
           }
+          currentGlobalData = isAppend ? currentGlobalData.concat(batch) : batch;
           dirSkipCount = currentGlobalData.length;
           document.getElementById('resultsCountHeader').innerText = currentGlobalData.length > 0 ? `Search Results (${currentGlobalData.length})` : "No Results Found";
           renderCards(currentGlobalData, 'cardContainer', false);
@@ -5455,7 +5489,6 @@ function performSearch(append) {
           }
       }).searchData(document.getElementById('industry').value, document.getElementById('country').value, document.getElementById('company').value, document.getElementById('title').value, document.getElementById('searchCompanySize').value, Date.now(), dirSkipCount, 40);
 }
-
 
 // ==========================================
 // LIVE EVENT RADAR ENGINE
@@ -5543,7 +5576,7 @@ function renderRadarCards(attendees) {
 
     attendees.forEach(item => {
         const initials = item.company ? item.company.substring(0, 2).toUpperCase() : 'EX'; 
-        const avatarHtml = item.profilePic ? `<img src="${item.profilePic}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">` : initials;
+        const avatarHtml = isValidImageUrl(item.profilePic) ? `<img src="${item.profilePic}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">` : initials;
         
         const isGuest = item.isGuest || !item.hasPortalAccount;
         const badgeText = isGuest ? "🏷️ VIP GUEST" : "🟢 IN VENUE";
@@ -5668,6 +5701,13 @@ function loadAdminApprovals() {
                 ...(res.partnerApps || []) 
             ];
             
+            const seenPending = new Set();
+            const dedupedPending = allPending.filter(item => {
+                const k = (item.db || '') + '|' + (item.title || '').toLowerCase().trim() + '|' + (item.user || '').toLowerCase().trim();
+                if (seenPending.has(k)) return false;
+                seenPending.add(k); return true;
+            });
+            allPending.length = 0; dedupedPending.forEach(x => allPending.push(x));
             const container = document.getElementById('approvalQueueContainer'); 
             
             if(allPending.length === 0) {
@@ -5772,7 +5812,7 @@ function handleLoginResponse(res) {
         document.getElementById('dashboardView').style.display = 'flex'; const _at = document.getElementById('authThemeToggle'); if(_at) _at.style.display = 'none'; 
         document.getElementById('aiConciergeBtnDesktop').style.display = 'flex'; 
         document.getElementById('aiConciergeBtnMobile').style.display = 'flex';                
-        silentHistoryCheck();
+        silentHistoryCheck(); syncConnectedEmailsCache();
 
         if(res.recommendations && res.recommendations.length > 0) { 
             document.getElementById('recommendationsSection').style.display = 'block';
@@ -5799,7 +5839,7 @@ function handleLoginResponse(res) {
                 nArea.innerHTML = '';
                 nexusRes.matches.forEach(m => {
                     const initials = m.company ? m.company.substring(0, 2).toUpperCase() : 'EX'; 
-                    const avatarHtml = m.profilePic ? `<img src="${m.profilePic}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">` : initials;
+                    const avatarHtml = isValidImageUrl(m.profilePic) ? `<img src="${m.profilePic}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">` : initials;
                     
                     // 🔥 ENCODING FIX FOR NEXUS ENGINE
                     let safeFirst = "Executive";
@@ -6022,7 +6062,7 @@ function verifyOTP() {
                 nArea.innerHTML = '';
                 nexusRes.matches.forEach(m => {
                     const initials = m.company ? m.company.substring(0, 2).toUpperCase() : 'EX'; 
-                    const avatarHtml = m.profilePic ? `<img src="${m.profilePic}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">` : initials;
+                    const avatarHtml = isValidImageUrl(m.profilePic) ? `<img src="${m.profilePic}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">` : initials;
                     
                     // 🔥 ENCODING FIX FOR NEXUS ENGINE
                     let safeFirst = "Executive";
@@ -6274,7 +6314,7 @@ function renderRichPublicProfileModal(item) {
     if(cSize === "Nov-50" || cSize === "11-May") cSize = "11-50";
 
     const initials = (safeFirst ? safeFirst.charAt(0).toUpperCase() : 'E') + (safeLast ? safeLast.charAt(0).toUpperCase() : 'X');
-    const avatarHtml = item.profilePic
+    const avatarHtml = isValidImageUrl(item.profilePic)
         ? `<img src="${escapeHTML(item.profilePic)}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;" onerror="this.style.display='none'; this.parentElement.innerText='${escapeHTML(initials)}';">`
         : escapeHTML(initials);
 
@@ -6367,7 +6407,7 @@ function showProfileModal(itemStr) {
     if(cSize === "Nov-50" || cSize === "11-May") cSize = "11-50";
 
     const initials = item.company ? item.company.substring(0, 2).toUpperCase() : 'EX'; 
-    const avatarHtml = item.profilePic ? `<img src="${item.profilePic}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">` : initials;
+    const avatarHtml = isValidImageUrl(item.profilePic) ? `<img src="${item.profilePic}" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">` : initials;
     const badge = item.verified ? `<span class="verified-badge" style="color:var(--accent-gold); font-size:0.8em; margin-left:5px;">✔ VIP</span>` : ''; 
     let safeDataStr = escape(JSON.stringify(item));
     
@@ -6511,7 +6551,26 @@ function submitBoardCandidateForm() {
 }
 
   /* Core loaders for the boards */
-  function loadDealBoardData() { document.getElementById('dealSearchResultsArea').style.display = 'block'; document.getElementById('dealRecommendationsSection').style.display = 'block'; document.getElementById('dealResultsCountHeader').innerText = "Loading Deals..."; document.getElementById('dealCardsArea').innerHTML = getCardSkeletonHTML(6); document.getElementById('dealRecCards').innerHTML = getCardSkeletonHTML(3); google.script.run.withSuccessHandler(res => { if(res.recommendations && res.recommendations.length > 0) { renderDealCards(res.recommendations, 'dealRecCards'); } else { document.getElementById('dealRecommendationsSection').style.display = 'none'; } document.getElementById('dealResultsCountHeader').innerText = res.allDeals.length > 0 ? `Approved Deals (${res.allDeals.length})` : "No Deals Found"; renderDealCards(res.allDeals, 'dealCardsArea'); }).loadDealBoardData(loggedInUser, Date.now()); }
+  var dealFullBuffer = [];
+function loadDealBoardData() {
+    document.getElementById('dealSearchResultsArea').style.display = 'block';
+    document.getElementById('dealRecommendationsSection').style.display = 'block';
+    document.getElementById('dealResultsCountHeader').innerText = "Loading Deals...";
+    document.getElementById('dealCardsArea').innerHTML = getCardSkeletonHTML(6);
+    document.getElementById('dealRecCards').innerHTML = getCardSkeletonHTML(3);
+    const wrap = document.getElementById('dealLoadMoreWrap');
+    if (wrap) wrap.style.display = 'none';
+    google.script.run.withSuccessHandler(res => {
+        if (res.recommendations && res.recommendations.length > 0) { renderDealCards(res.recommendations, 'dealRecCards'); }
+        else { document.getElementById('dealRecommendationsSection').style.display = 'none'; }
+        dealFullBuffer = Array.isArray(res.allDeals) ? res.allDeals : [];
+        dealSkipCount = Math.min(12, dealFullBuffer.length);
+        currentDealsCache = dealFullBuffer.slice(0, dealSkipCount);
+        document.getElementById('dealResultsCountHeader').innerText = dealFullBuffer.length > 0 ? `Approved Deals (${currentDealsCache.length} of ${dealFullBuffer.length})` : "No Deals Found";
+        renderDealCards(currentDealsCache, 'dealCardsArea');
+        if (wrap) wrap.style.display = dealSkipCount < dealFullBuffer.length ? 'block' : 'none';
+    }).loadDealBoardData(loggedInUser, Date.now());
+}
   function clearDealFilters() { ['searchDealIndustry','searchDealGeo','searchDealSize'].forEach(i => document.getElementById(i).value=''); }
   var dealSkipCount = 0;
 var currentDealsCache = [];
@@ -6519,10 +6578,19 @@ function performDealSearch(append) {
     const isAppend = Boolean(append);
     const wrap = document.getElementById('dealLoadMoreWrap');
     const btn = document.getElementById('btnDealLoadMore');
+    if (isAppend && dealFullBuffer.length > dealSkipCount) {
+        dealSkipCount = Math.min(dealFullBuffer.length, dealSkipCount + 12);
+        currentDealsCache = dealFullBuffer.slice(0, dealSkipCount);
+        document.getElementById('dealResultsCountHeader').innerText = `Approved Deals (${currentDealsCache.length} of ${dealFullBuffer.length})`;
+        renderDealCards(currentDealsCache, 'dealCardsArea');
+        if (wrap) wrap.style.display = dealSkipCount < dealFullBuffer.length ? 'block' : 'none';
+        return;
+    }
     document.getElementById('dealRecommendationsSection').style.display = 'none';
     document.getElementById('dealSearchResultsArea').style.display = 'block';
     if (!isAppend) {
         dealSkipCount = 0;
+        dealFullBuffer = [];
         currentDealsCache = [];
         document.getElementById('dealResultsCountHeader').innerText = "Searching Deals...";
         document.getElementById('dealCardsArea').innerHTML = getCardSkeletonHTML(6);
@@ -6534,12 +6602,21 @@ function performDealSearch(append) {
     google.script.run.withSuccessHandler(res => {
         if (btn) { btn.disabled = false; btn.innerText = 'Load More Deals'; }
         const batch = Array.isArray(res) ? res : [];
+        if (!isAppend && batch.length > 12) {
+            dealFullBuffer = batch;
+            dealSkipCount = 12;
+            currentDealsCache = dealFullBuffer.slice(0, dealSkipCount);
+            document.getElementById('dealResultsCountHeader').innerText = `Approved Deals (${currentDealsCache.length} of ${dealFullBuffer.length})`;
+            renderDealCards(currentDealsCache, 'dealCardsArea');
+            if (wrap) wrap.style.display = 'block';
+            return;
+        }
         currentDealsCache = isAppend ? currentDealsCache.concat(batch) : batch;
         dealSkipCount = currentDealsCache.length;
         document.getElementById('dealResultsCountHeader').innerText = currentDealsCache.length > 0 ? `Approved Deals (${currentDealsCache.length})` : "No Deals Found";
         renderDealCards(currentDealsCache, 'dealCardsArea');
-        if (wrap) wrap.style.display = batch.length === 24 ? 'block' : 'none';
-    }).searchDeals(ind, geo, size, Date.now(), dealSkipCount, 24);
+        if (wrap) wrap.style.display = batch.length === 12 ? 'block' : 'none';
+    }).searchDeals(ind, geo, size, Date.now(), dealSkipCount, 12);
 }
   
 function renderDealCards(deals, containerId) { 
@@ -7948,7 +8025,7 @@ function renderPulseRailMatches(recs) {
         const fullName = (safeFirst + ' ' + safeLast).trim();
         const initials = item.company ? item.company.substring(0, 2).toUpperCase() : (safeFirst.substring(0, 2).toUpperCase() || 'EX');
         const safeInit = escapeHTML(initials);
-        const avatarHtml = item.profilePic ? `<img src="${escapeHTML(item.profilePic)}" alt="" onerror="this.onerror=null; this.parentElement.innerText='${safeInit}';">` : safeInit;
+        const avatarHtml = isValidImageUrl(item.profilePic) ? `<img src="${escapeHTML(item.profilePic)}" alt="" onerror="this.onerror=null; this.parentElement.innerText='${safeInit}';">` : safeInit;
         const pct = item.synergyPercent ? `${item.synergyPercent}%` : 'Match';
         const reason = item.aiReason || item.industry || 'High executive synergy';
         const safeItemStr = escape(JSON.stringify(item));
@@ -8642,6 +8719,7 @@ function loadDailyMatches() {
         if (res && res.success && Array.isArray(res.matches) && res.matches.length > 0) {
             dailyMatchesCache = res.matches;
             renderDailyMatchesCard();
+            if (typeof renderPulseRailMatches === 'function') renderPulseRailMatches(res.matches);
         }
     }).getDailyMatches(loggedInUser);
 }
@@ -8696,6 +8774,22 @@ function renderDailyMatchesCard() {
     }).join('');
 }
 
+
+
+function isValidImageUrl(u) {
+    if (!u || typeof u !== 'string') return false;
+    let s = u.trim();
+    return s.startsWith('http://') || s.startsWith('https://') || s.startsWith('data:image/');
+}
+var myConnectedEmails = new Set();
+function syncConnectedEmailsCache() {
+    if (!loggedInUser) return;
+    google.script.run.withSuccessHandler(res => {
+        if (res && res.success && Array.isArray(res.connections)) {
+            myConnectedEmails = new Set(res.connections.map(c => (c.email || '').toLowerCase().trim()).filter(Boolean));
+        }
+    }).getMyNetworkData(loggedInUser);
+}
 
 function formatPulseTextWithMentions(rawText) {
     let safe = escapeHTML(rawText || '');
@@ -8786,6 +8880,79 @@ function sendSharedCardToChat(encEmail, encName, btn) {
     }).sendMessage(loggedInUser, partnerEmail, partnerName, msgText, activeSessionToken);
 }
 
+function renderCompanyPageData(co) {
+    let content = document.getElementById('companyPageContent');
+    if (!content) return;
+    let execHtml = (co.executives || []).length === 0
+        ? '<div style="font-size:0.84em; color:var(--secondary-slate);">No listed executives yet.</div>'
+        : co.executives.map(e => `
+            <div class="company-section-box" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                <div style="min-width:0; flex:1;">
+                    <div style="font-weight:700; font-size:0.9em; color:var(--text-light);"><span class="pulse-author-link" onclick="closeModal('companyPageModal'); openMemberProfileByEmail('${escape(e.email || '')}')">${escapeHTML(e.name)}</span></div>
+                    <div style="font-size:0.78em; color:var(--secondary-slate);">${escapeHTML(e.title)} ${e.country ? '· ' + escapeHTML(e.country) : ''}</div>
+                </div>
+                ${e.email ? `<button type="button" class="btn-outline" style="width:auto; padding:6px 12px; font-size:0.76em;" onclick="closeModal('companyPageModal'); openMemberProfileByEmail('${escape(e.email)}')">Profile</button>` : ''}
+            </div>
+        `).join('');
+
+    let dealsHtml = (co.deals || []).map(d => `<div class="company-section-box"><strong style="color:var(--accent-gold);">${escapeHTML(d.title)}</strong><div style="font-size:0.78em; color:var(--secondary-slate); margin-top:3px;">${escapeHTML(d.type)} · ${escapeHTML(d.size || 'Confidential')}</div></div>`).join('');
+    let jobsHtml = (co.jobs || []).map(j => `<div class="company-section-box"><strong>${escapeHTML(j.title)}</strong><div style="font-size:0.78em; color:var(--secondary-slate); margin-top:3px;">${escapeHTML(j.location)} ${j.salary ? '· ' + escapeHTML(j.salary) : ''}</div></div>`).join('');
+    let perksHtml = (co.perks || []).map(p => `<div class="company-section-box"><strong style="color:#10B981;">${escapeHTML(p.title)}</strong><div style="font-size:0.78em; color:var(--secondary-slate); margin-top:3px;">${escapeHTML(p.desc)}</div></div>`).join('');
+
+    content.innerHTML = `
+        <div style="margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid var(--border-color);">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <h2 style="margin:0; border:none; padding:0; font-size:1.45em;">${escapeHTML(co.name)}</h2>
+                ${co.verified ? '<span class="exec-tier-pill">VERIFIED CORPORATE</span>' : ''}
+            </div>
+            <div style="font-size:0.86em; color:var(--secondary-slate); margin-top:6px;">${escapeHTML(co.industry || 'Corporate Member')} · ${escapeHTML(co.country || 'Asia-Pacific')}</div>
+        </div>
+        <h4 style="margin:0 0 10px 0; color:var(--text-light); font-size:0.95em;">Leadership &amp; Executives (${(co.executives||[]).length})</h4>
+        ${execHtml}
+        ${dealsHtml ? '<h4 style="margin:18px 0 10px 0; color:var(--accent-gold); font-size:0.95em;">Active Deals</h4>' + dealsHtml : ''}
+        ${jobsHtml ? '<h4 style="margin:18px 0 10px 0; color:var(--brand-azure); font-size:0.95em;">Open Executive Roles</h4>' + jobsHtml : ''}
+        ${perksHtml ? '<h4 style="margin:18px 0 10px 0; color:#10B981; font-size:0.95em;">Member Perks</h4>' + perksHtml : ''}
+    `;
+}
+
+function buildFallbackCompanyPage(compName) {
+    let lower = compName.toLowerCase();
+    let localExecs = (currentGlobalData || []).filter(m => (m.company || '').toLowerCase().includes(lower)).map(m => ({
+        name: ((m.firstName || '') + ' ' + (m.lastName || '')).trim() || 'Executive',
+        title: m.title || 'Executive',
+        country: m.country || '',
+        email: m.email || (m.rawData ? m.rawData[7] : ''),
+        verified: Boolean(m.verified)
+    }));
+    google.script.run.withSuccessHandler(res => {
+        let d = (res && res.success && res.data) ? res.data : {};
+        let execs = localExecs.slice();
+        let seen = new Set(execs.map(e => (e.email || e.name).toLowerCase()));
+        (d.directory || []).forEach(item => {
+            try {
+                let obj = JSON.parse(unescape(item.raw));
+                let key = (obj.email || (obj.firstName + ' ' + obj.lastName)).toLowerCase();
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    execs.push({ name: ((obj.firstName||'') + ' ' + (obj.lastName||'')).trim(), title: obj.title || 'Executive', country: obj.country || '', email: obj.email || '', verified: Boolean(obj.verified) });
+                }
+            } catch(e) {}
+        });
+        renderCompanyPageData({
+            name: compName,
+            industry: (localExecs[0] && localExecs[0].industry) || 'Corporate Member',
+            country: (localExecs[0] && localExecs[0].country) || 'Asia-Pacific',
+            verified: execs.some(e => e.verified),
+            executives: execs,
+            deals: (d.deals || []).map(x => ({ title: x.title, type: x.desc || 'Deal', size: '' })),
+            jobs: (d.talent || []).map(x => ({ title: x.title, location: x.desc || '', salary: '' })),
+            perks: []
+        });
+    }).withFailureHandler(() => {
+        renderCompanyPageData({ name: compName, industry: 'Corporate Member', country: 'Asia-Pacific', verified: localExecs.some(e => e.verified), executives: localExecs, deals: [], jobs: [], perks: [] });
+    }).executeOmniSearch(compName, loggedInUser);
+}
+
 function openCompanyPage(encCompanyName) {
     let compName = unescape(encCompanyName || '').trim();
     if (!compName) return;
@@ -8793,45 +8960,107 @@ function openCompanyPage(encCompanyName) {
     if (content) content.innerHTML = '<div class="loader" style="display:block; padding:30px;">Loading ' + escapeHTML(compName) + '...</div>';
     openModal('companyPageModal');
 
+    let settled = false;
+    let fallbackTimer = setTimeout(() => {
+        if (!settled) { settled = true; buildFallbackCompanyPage(compName); }
+    }, 4000);
+
     google.script.run.withSuccessHandler(res => {
-        if (!content) return;
-        if (!res || !res.success || !res.company) {
-            content.innerHTML = '<div class="empty-state" style="padding:24px;">Company details not available.</div>';
-            return;
-        }
-        let co = res.company;
-        let execHtml = (co.executives || []).length === 0
-            ? '<div style="font-size:0.84em; color:var(--secondary-slate);">No listed executives yet.</div>'
-            : co.executives.map(e => `
-                <div class="company-section-box" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-                    <div style="min-width:0; flex:1;">
-                        <div style="font-weight:700; font-size:0.9em; color:var(--text-light);"><span class="pulse-author-link" onclick="closeModal('companyPageModal'); openMemberProfileByEmail('${escape(e.email)}')">${escapeHTML(e.name)}</span></div>
-                        <div style="font-size:0.78em; color:var(--secondary-slate);">${escapeHTML(e.title)} ${e.country ? '· ' + escapeHTML(e.country) : ''}</div>
-                    </div>
-                    <button type="button" class="btn-outline" style="width:auto; padding:6px 12px; font-size:0.76em;" onclick="closeModal('companyPageModal'); openMemberProfileByEmail('${escape(e.email)}')">Profile</button>
-                </div>
-            `).join('');
-
-        let dealsHtml = (co.deals || []).map(d => `<div class="company-section-box"><strong style="color:var(--accent-gold);">${escapeHTML(d.title)}</strong><div style="font-size:0.78em; color:var(--secondary-slate); margin-top:3px;">${escapeHTML(d.type)} · ${escapeHTML(d.size || 'Confidential')}</div></div>`).join('');
-        let jobsHtml = (co.jobs || []).map(j => `<div class="company-section-box"><strong>${escapeHTML(j.title)}</strong><div style="font-size:0.78em; color:var(--secondary-slate); margin-top:3px;">${escapeHTML(j.location)} ${j.salary ? '· ' + escapeHTML(j.salary) : ''}</div></div>`).join('');
-        let perksHtml = (co.perks || []).map(p => `<div class="company-section-box"><strong style="color:#10B981;">${escapeHTML(p.title)}</strong><div style="font-size:0.78em; color:var(--secondary-slate); margin-top:3px;">${escapeHTML(p.desc)}</div></div>`).join('');
-
-        content.innerHTML = `
-            <div style="margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid var(--border-color);">
-                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                    <h2 style="margin:0; border:none; padding:0; font-size:1.45em;">${escapeHTML(co.name)}</h2>
-                    ${co.verified ? '<span class="exec-tier-pill">VERIFIED CORPORATE</span>' : ''}
-                </div>
-                <div style="font-size:0.86em; color:var(--secondary-slate); margin-top:6px;">${escapeHTML(co.industry)} · ${escapeHTML(co.country)}</div>
-            </div>
-            <h4 style="margin:0 0 10px 0; color:var(--text-light); font-size:0.95em;">Leadership & Executives (${(co.executives||[]).length})</h4>
-            ${execHtml}
-            ${dealsHtml ? '<h4 style="margin:18px 0 10px 0; color:var(--accent-gold); font-size:0.95em;">Active Deals</h4>' + dealsHtml : ''}
-            ${jobsHtml ? '<h4 style="margin:18px 0 10px 0; color:var(--brand-azure); font-size:0.95em;">Open Executive Roles</h4>' + jobsHtml : ''}
-            ${perksHtml ? '<h4 style="margin:18px 0 10px 0; color:#10B981; font-size:0.95em;">Member Perks</h4>' + perksHtml : ''}
-        `;
+        if (settled) return;
+        settled = true; clearTimeout(fallbackTimer);
+        if (!res || !res.success || !res.company) { buildFallbackCompanyPage(compName); return; }
+        renderCompanyPageData(res.company);
+    }).withFailureHandler(() => {
+        if (settled) return;
+        settled = true; clearTimeout(fallbackTimer);
+        buildFallbackCompanyPage(compName);
     }).getCompanyPage(compName);
 }
+
+// ==========================================
+// LIVE @MENTIONS AUTOCOMPLETE ENGINE
+// ==========================================
+var activeMentionInput = null;
+var mentionSearchTimer = null;
+
+function getLocalMentionPool() {
+    let map = new Map();
+    const addPerson = (name, title, company) => {
+        let clean = (name || '').trim();
+        if (!clean || clean.length < 2 || clean.toLowerCase() === 'vip executive') return;
+        let key = clean.toLowerCase();
+        if (!map.has(key)) map.set(key, { name: clean, sub: [title, company].filter(Boolean).join(' · ') });
+    };
+    (typeof pulsePostsCache !== 'undefined' ? pulsePostsCache : []).forEach(p => addPerson(p.name, p.title, p.company));
+    (typeof currentGlobalData !== 'undefined' ? currentGlobalData : []).forEach(m => addPerson(((m.firstName||'') + ' ' + (m.lastName||'')).trim(), m.title, m.company));
+    (typeof dailyMatchesCache !== 'undefined' ? dailyMatchesCache : []).forEach(m => addPerson(((m.firstName||'') + ' ' + (m.lastName||'')).trim(), m.title, m.company));
+    return Array.from(map.values());
+}
+
+function showMentionSuggestions(inputEl, matches) {
+    const box = document.getElementById('mentionSuggestBox');
+    if (!box) return;
+    if (!matches || matches.length === 0) { box.style.display = 'none'; return; }
+    const rect = inputEl.getBoundingClientRect();
+    box.style.left = Math.min(window.innerWidth - 270, Math.max(12, rect.left)) + 'px';
+    box.style.top = Math.min(window.innerHeight - 230, rect.bottom + 4) + 'px';
+    box.innerHTML = matches.slice(0, 6).map(m => `
+        <div class="mention-suggest-item" onmousedown="event.preventDefault(); insertMentionHandle('${escape(m.name)}')">
+            <span class="mention-suggest-name">@${escapeHTML(m.name.replace(/\s+/g, '_'))}</span>
+            <span class="mention-suggest-sub">${escapeHTML(m.sub || 'Executive Member')}</span>
+        </div>
+    `).join('');
+    box.style.display = 'block';
+}
+
+function insertMentionHandle(encName) {
+    if (!activeMentionInput) return;
+    let name = unescape(encName || '').trim().replace(/\s+/g, '_');
+    let val = activeMentionInput.value;
+    let pos = activeMentionInput.selectionStart || val.length;
+    let before = val.slice(0, pos);
+    let after = val.slice(pos);
+    let newBefore = before.replace(/@([A-Za-z0-9_]*)$/, '@' + name + ' ');
+    activeMentionInput.value = newBefore + after;
+    activeMentionInput.focus();
+    const box = document.getElementById('mentionSuggestBox');
+    if (box) box.style.display = 'none';
+}
+
+document.addEventListener('input', function(e) {
+    const el = e.target;
+    if (!el || (el.id !== 'pulseInputText' && !el.classList.contains('pulse-comment-input') && !(el.id && el.id.startsWith('pulseCommentInput_')))) return;
+    activeMentionInput = el;
+    const pos = el.selectionStart || el.value.length;
+    const before = el.value.slice(0, pos);
+    const match = before.match(/(?:^|\s)@([A-Za-z0-9_]{2,25})$/);
+    const box = document.getElementById('mentionSuggestBox');
+    if (!match) { if (box) box.style.display = 'none'; return; }
+    const q = match[1].toLowerCase().replace(/_/g, ' ');
+    const localHits = getLocalMentionPool().filter(p => p.name.toLowerCase().includes(q));
+    if (localHits.length > 0) {
+        showMentionSuggestions(el, localHits);
+    } else {
+        clearTimeout(mentionSearchTimer);
+        mentionSearchTimer = setTimeout(() => {
+            google.script.run.withSuccessHandler(res => {
+                let dir = (res && res.success && res.data && res.data.directory) ? res.data.directory : [];
+                let hits = dir.map(d => {
+                    try {
+                        let o = JSON.parse(unescape(d.raw));
+                        return { name: ((o.firstName||'') + ' ' + (o.lastName||'')).trim(), sub: [o.title, o.company].filter(Boolean).join(' · ') };
+                    } catch(err) { return { name: d.title, sub: d.desc }; }
+                });
+                showMentionSuggestions(el, hits);
+            }).executeOmniSearch(q, loggedInUser);
+        }, 250);
+    }
+});
+
+document.addEventListener('click', function(e) {
+    const box = document.getElementById('mentionSuggestBox');
+    if (box && !box.contains(e.target) && e.target !== activeMentionInput) box.style.display = 'none';
+});
 
 function buildPulseCommentHtml(c) {
     const av = c.profilePic
@@ -9306,7 +9535,7 @@ function loadAdminWarmIntros() {
                 const card = document.createElement('div'); 
                 card.className = 'list-card'; 
                 card.style.borderColor = 'var(--elite-purple)'; 
-                card.innerHTML = `<div class="list-card-header"><div class="list-card-title">VIP Intro Request</div><div class="list-card-status" style="background:rgba(124, 58, 237, 0.1); color:var(--elite-purple); border:1px solid var(--elite-purple);">PENDING CONCIERGE</div></div><div class="list-card-body"><div style="display:flex; gap:20px; flex-wrap:wrap; margin-bottom:15px; background:rgba(255,255,255,0.03); padding:15px; border-radius:8px;"><div style="flex:1; min-width:200px;"><p style="margin:0 0 5px 0; font-size:0.8em; color:var(--secondary-slate); text-transform:uppercase;">From (Requester):</p><p style="margin:0; font-weight:bold; color:var(--text-light);">${req.requesterName}</p><p style="margin:0; font-size:0.9em; color:var(--accent-gold);">${req.requesterCompany}</p><p style="margin:0; font-size:0.85em; color:var(--secondary-slate);">${req.requesterEmail}</p></div><div style="flex:1; min-width:200px; border-left:1px solid var(--border-color); padding-left:20px;"><p style="margin:0 0 5px 0; font-size:0.8em; color:var(--secondary-slate); text-transform:uppercase;">To (Target):</p><p style="margin:0; font-weight:bold; color:var(--text-light);">${req.targetName}</p><p style="margin:0; font-size:0.9em; color:var(--accent-gold);">${req.targetTitle} @ ${req.targetCompany}</p><p style="margin:0; font-size:0.85em; color:var(--secondary-slate);">${req.targetEmail}</p></div></div><button class="btn-primary" style="width:100%; background:var(--elite-purple); color:#fff; box-shadow:0 4px 15px rgba(124, 58, 237, 0.2);" onclick="processWarmIntro('${req._id}', this)">Mark as Brokered</button></div>`; 
+                card.innerHTML = `<div class="list-card-header"><div class="list-card-title">VIP Intro Request</div><div class="list-card-status" style="background:rgba(124, 58, 237, 0.1); color:var(--elite-purple); border:1px solid var(--elite-purple);">PENDING CONCIERGE</div></div><div class="list-card-body"><div style="display:flex; gap:20px; flex-wrap:wrap; margin-bottom:15px; background:rgba(255,255,255,0.03); padding:15px; border-radius:8px;"><div style="flex:1; min-width:200px;"><p style="margin:0 0 5px 0; font-size:0.8em; color:var(--secondary-slate); text-transform:uppercase;">From (Requester):</p><p style="margin:0; font-weight:bold; color:var(--text-light);">${req.requesterName}</p><p style="margin:0; font-size:0.9em; color:var(--accent-gold);">${req.requesterCompany}</p><p style="margin:0; font-size:0.85em; color:var(--secondary-slate);">${req.requesterEmail}</p></div><div style="flex:1; min-width:200px; border-left:1px solid var(--border-color); padding-left:20px;"><p style="margin:0 0 5px 0; font-size:0.8em; color:var(--secondary-slate); text-transform:uppercase;">To (Target):</p><p style="margin:0; font-weight:bold; color:var(--text-light);">${req.targetName}</p><p style="margin:0; font-size:0.9em; color:var(--accent-gold);">${req.targetTitle} @ ${req.targetCompany}</p><p style="margin:0; font-size:0.85em; color:var(--secondary-slate);">${req.targetEmail || req.email || 'Not listed'}</p></div></div><button class="btn-primary" style="width:100%; background:var(--elite-purple); color:#fff; box-shadow:0 4px 15px rgba(124, 58, 237, 0.2);" onclick="processWarmIntro('${req._id}', this)">Mark as Brokered</button></div>`; 
                 container.appendChild(card); 
             }); 
         } else { 
