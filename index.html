@@ -557,7 +557,7 @@ html, body {
   .skeleton-avatar, .skeleton-line { background:linear-gradient(90deg, var(--card-bg) 25%, var(--primary-navy) 50%, var(--card-bg) 75%); background-size:400% 100%; animation: skeletonLoading 1.5s infinite ease-in-out; border-radius: 4px; }
   @keyframes skeletonLoading { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
 
-  .modal-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(2, 8, 19, 0.85); z-index:9999; justify-content:center; align-items:center; backdrop-filter:blur(4px); }
+  .modal-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(2, 8, 19, 0.85); z-index:9999; justify-content:center; align-items:flex-start; padding:5vh 12px 24px 12px; overflow-y:auto; backdrop-filter:blur(4px); }
   .modal-content { background:var(--card-bg); border: 1px solid var(--accent-gold); padding:40px; border-radius:16px; width:90%; max-width:500px; position:relative; box-shadow: 0 15px 50px rgba(0,0,0,0.5); box-sizing:border-box;}
   .close-modal { position:absolute; top:15px; right:20px; z-index:50; font-size:1.5em; font-weight:bold; cursor:pointer; color:var(--secondary-slate); border:none; background:none; transition: 0.2s;}
   .close-modal:hover { color:var(--accent-gold); }
@@ -3139,6 +3139,7 @@ input:focus, select:focus, textarea:focus {
             <div id="pulseVideoLinkBar" style="display:none; width:100%; gap:8px; align-items:center;">
                 <input type="url" id="pulseVideoUrlInput" placeholder="Paste YouTube, Vimeo, or direct MP4 video link..." style="flex:1; padding:10px 14px; font-size:0.88em;">
                 <button type="button" class="btn-outline" style="width:auto; padding:9px 14px; font-size:0.82em;" onclick="applyPulseVideoLink()">Attach</button>
+                <button type="button" class="btn-outline" style="width:auto; padding:9px 12px; font-size:0.9em; color:var(--secondary-slate);" title="Close Video Link" onclick="document.getElementById('pulseVideoUrlInput').value=''; document.getElementById('pulseVideoLinkBar').style.display='none';">×</button>
             </div>
 
             <!-- Executive Poll Builder -->
@@ -3303,7 +3304,7 @@ input:focus, select:focus, textarea:focus {
             <div style="display:flex; align-items:center; gap:8px; font-size:0.88em; font-weight:700; color:#FFFFFF; margin-bottom:6px;">
                 <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#E0D0C0;"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg> Nominate a Fellow CEO
             </div>
-            <p style="font-size:0.78em; color:#CBD5E1; line-height:1.45; margin:0 0 12px 0;">Invite a vetted founder or C-suite peer. Earn <strong style="color:#E0D0C0;">+2 Credits &amp; +50 Rainmaker Pts</strong> upon approval.</p>
+            <p style="font-size:0.78em; color:#CBD5E1; line-height:1.45; margin:0 0 12px 0;">Invite a vetted founder or C-suite peer. Earn <strong style="color:#E0D0C0;">+2 Credits &amp; +50 Rainmaker Points</strong> upon approval.</p>
             <button type="button" class="btn-primary" style="padding:9px 14px; font-size:0.8em; width:100%;" onclick="openNominateModal()">Share Personal Invite</button>
         </div>
       </aside>
@@ -4580,9 +4581,9 @@ input:focus, select:focus, textarea:focus {
     </div>
 
 <!-- 1-CLICK NOMINATE A CEO MODAL -->
-<div id="nominateModal" class="modal-overlay" style="z-index:999999;">
-    <div class="modal-content" style="max-width:440px; text-align:center;">
-        <button class="close-modal" onclick="closeModal('nominateModal')">×</button>
+<div id="nominateModal" class="modal-overlay" style="align-items:flex-start; padding-top:4vh; overflow-y:auto; z-index:999999;" onclick="if(event.target === this) closeModal('nominateModal')">
+    <div class="modal-content" style="max-width:440px; text-align:center; padding:28px 24px; max-height:88vh; overflow-y:auto;">
+        <button type="button" onclick="closeModal('nominateModal')" title="Close" style="position:absolute; top:12px; right:12px; z-index:50; width:34px; height:34px; border-radius:50%; background:rgba(7, 11, 20, 0.85); color:#FFFFFF; border:1px solid rgba(255, 255, 255, 0.45); display:flex; align-items:center; justify-content:center; font-size:1.35em; font-weight:700; line-height:1; cursor:pointer;">×</button>
         <div style="width:48px; height:48px; border-radius:50%; background:var(--brand-azure-soft); color:var(--brand-azure); display:flex; align-items:center; justify-content:center; margin:0 auto 12px auto;">
             <svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
         </div>
@@ -4595,6 +4596,7 @@ input:focus, select:focus, textarea:focus {
             <button type="button" class="btn-outline" style="border-color:#0A66C2; color:#38BDF8; display:inline-flex; align-items:center; justify-content:center; gap:8px;" onclick="shareNomination('linkedin')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg> Invite via LinkedIn</button>
         </div>
         <div id="nominateCopyMsg" style="font-size:0.8em; color:#10B981; margin-top:10px; min-height:18px; font-weight:600;"></div>
+        <button type="button" class="btn-outline" style="margin-top:8px; padding:10px 16px; font-size:0.86em; color:var(--secondary-slate);" onclick="closeModal('nominateModal')">Close</button>
     </div>
 </div>
 
@@ -5059,7 +5061,8 @@ const google = { script: { run: createRunner(null, null) } };
   let vdrTrackingId = null; // 🔥 NEW: Variable to hold tracking ID
   
 let activeSessionToken = "";
-try { activeSessionToken = localStorage.getItem('asiaCeoToken') || ""; } catch(e) {}
+let loggedInRefCode = "";
+try { activeSessionToken = localStorage.getItem('asiaCeoToken') || ""; loggedInRefCode = localStorage.getItem('asiaCeoRefCode') || ""; } catch(e) {}
 
 function isAllowedOrigin(origin) {
     if (!origin) return false;
@@ -5071,7 +5074,7 @@ window.addEventListener('message', function(event) {
     // 1. Handle regular web tracking
     if(event.data && event.data.action === 'loadUrlParams') { 
         if (event.data.ref) { 
-            try { trackedReferrerEmail = atob(event.data.ref); } catch(e) {} 
+            const _r = String(event.data.ref).trim(); try { const _dec = atob(_r); trackedReferrerEmail = _dec.includes('@') ? _dec : _r; } catch(e) { trackedReferrerEmail = _r; } 
             if (typeof showNominationBannerIfReferred === 'function') showNominationBannerIfReferred();
         } 
         if (event.data.vdrTrack) { vdrTrackingId = event.data.vdrTrack; } 
@@ -5177,7 +5180,7 @@ function initializePortal() {
         const _urlP = new URLSearchParams(window.location.search);
         const _refP = _urlP.get('ref');
         if (_refP) {
-            try { trackedReferrerEmail = atob(_refP); } catch(e) {}
+            const _r = String(_refP).trim(); try { const _dec = atob(_r); trackedReferrerEmail = _dec.includes('@') ? _dec : _r; } catch(e) { trackedReferrerEmail = _r; }
             if (typeof showNominationBannerIfReferred === 'function') showNominationBannerIfReferred();
         }
         if ((_urlP.get('action') === 'claim' || _urlP.get('claim') === '1') && !localStorage.getItem('asiaCeoToken')) {
@@ -5869,6 +5872,7 @@ function handleLoginResponse(res) {
         // 🔥 HIGH PRIORITY FIX: Always save session identity, even if Remember Me is off, so navigating away from verifyID doesn't kill the session.
         try {
             activeSessionToken = res.sessionToken || "";
+            if (res.refCode) { loggedInRefCode = res.refCode; localStorage.setItem('asiaCeoRefCode', loggedInRefCode); }
             localStorage.setItem('asiaCeoSession', loggedInUser);
             if (activeSessionToken) localStorage.setItem('asiaCeoToken', activeSessionToken);
             localStorage.removeItem('cardsUserPass');
@@ -5977,7 +5981,7 @@ function handleLoginResponse(res) {
 }
 
   function showLoginError(msg) { document.getElementById('loginError').innerText = msg; document.getElementById('loginError').style.display = 'block'; }
-  function signOut() { activeSessionToken = ''; isUserAdmin = false; isUserPartner = false; localStorage.removeItem('asiaCeoToken'); localStorage.removeItem('asiaCeoSession'); localStorage.removeItem('cardsUserEmail'); localStorage.removeItem('cardsUserPass'); window.top.location.href = "https://www.asiaceo.net"; }
+  function signOut() { activeSessionToken = ''; isUserAdmin = false; isUserPartner = false; loggedInRefCode = ''; localStorage.removeItem('asiaCeoRefCode'); localStorage.removeItem('asiaCeoToken'); localStorage.removeItem('asiaCeoSession'); localStorage.removeItem('cardsUserEmail'); localStorage.removeItem('cardsUserPass'); window.top.location.href = "https://www.asiaceo.net"; }
   
 function submitRegistration() { 
     const err = document.getElementById('registerError'); err.style.display = 'none'; 
@@ -6105,6 +6109,7 @@ function verifyOTP() {
             try {
                 activeSessionToken = res.sessionToken || "";
                 if (activeSessionToken) localStorage.setItem('asiaCeoToken', activeSessionToken);
+                if (res.refCode) { loggedInRefCode = res.refCode; localStorage.setItem('asiaCeoRefCode', loggedInRefCode); }
                 localStorage.setItem('asiaCeoSession', loggedInUser);
                 localStorage.setItem('cardsUserEmail', loggedInUser); 
                 localStorage.removeItem('cardsUserPass');
@@ -6312,6 +6317,8 @@ function cleanCardText(val) {
         .replace(/\bAgricbusiness\b/gi, 'Agribusiness')
         .replace(/\bESG ans\b/gi, 'ESG and')
         .replace(/\bUSDS9M\b/g, 'USD 9M')
+        .replace(/\bRestauranteur\b/gi, 'Restaurateur')
+        .replace(/\bGAs\b/g, 'Gas')
         .replace(/([a-z]{4,})([A-Z][a-z]{4,})/g, (m, a, b) => {
             if (/^(Fin|Prop|Med|Ed|Agri|Bio|Reg|Insur|Clean|Deep|Health|Mar|Ad|Legal|Wealth|Climate)Tech$/i.test(m)) return m;
             return a + ', ' + b;
@@ -6369,7 +6376,7 @@ function renderCards(data, containerId, showCheckboxes) {
                     <div class="avatar" style="padding:0; overflow:hidden;">${avatarHtml}</div>
                     <div class="card-title">
                         ${vouchDisplay}
-                        <h4 style="margin:0 0 4px 0; font-size:1.15em; display:flex; align-items:center; gap:6px;"><span class="company-link" onclick="event.stopPropagation(); openCompanyPage('${escape(item.company || '')}')">${escapeHTML(item.company)}</span> ${badge}</h4>
+                        <h4 style="margin:0 0 4px 0; font-size:1.15em; display:flex; align-items:center; gap:6px;"><span class="company-link" onclick="event.stopPropagation(); openCompanyPage('${escape(item.company || '')}')">${escapeHTML(cleanCardText(item.company))}</span> ${badge}</h4>
                         <p style="margin:0; font-size:0.9em; font-weight:600;">${escapeHTML(safeFirst)} ${escapeHTML(safeLast)}</p>
                         <p style="margin:0; font-size:0.85em;">${escapeHTML(cleanCardText(item.title))}${item.country && item.country.trim() ? ' • ' + escapeHTML(item.country) : ''}</p>
                     </div>
@@ -6537,22 +6544,22 @@ function showProfileModal(itemStr) {
     document.getElementById('profileModalContent').innerHTML = `
         <div style="text-align:center; margin-bottom:20px;">
             <div class="avatar" style="width:80px; height:80px; margin:0 auto 15px auto; font-size:2em; border: 2px solid var(--accent-gold); overflow:hidden; padding:0;">${avatarHtml}</div>
-            <h3 style="margin:0 0 5px 0; color:var(--text-light); display:flex; align-items:center; justify-content:center; gap:6px;">${item.company} ${badge}</h3>
-            <p style="margin:0; font-size:1.1em; font-weight:600;">${safeFirst} ${safeLast}</p>
-            <p style="margin:0; color:var(--secondary-slate);">${item.title} • ${item.country}</p>
+            <h3 style="margin:0 0 5px 0; color:var(--text-light); display:flex; align-items:center; justify-content:center; gap:6px;">${escapeHTML(cleanCardText(item.company))} ${badge}</h3>
+            <p style="margin:0; font-size:1.1em; font-weight:600;">${escapeHTML(safeFirst)} ${escapeHTML(safeLast)}</p>
+            <p style="margin:0; color:var(--secondary-slate);">${escapeHTML(cleanCardText(item.title))}${item.country && item.country.trim() ? ' • ' + escapeHTML(item.country) : ''}</p>
         </div>
         <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border-color); border-radius:12px; padding:20px; margin-bottom:20px;">
-            <p style="margin:0 0 5px 0; font-size:0.85em; color:var(--secondary-slate); text-transform:uppercase; letter-spacing: 1px;">Industry</p>
-            <p style="margin:0 0 15px 0; color:var(--text-light); font-weight:500;">${item.industry} — ${item.expertise || 'Executive'}</p>
+            <p style="margin:0 0 5px 0; font-size:0.85em; color:var(--secondary-slate); text-transform:uppercase; letter-spacing: 1px;">Industry &amp; Expertise</p>
+            <p style="margin:0 0 15px 0; color:var(--text-light); font-weight:500;">${escapeHTML([cleanCardText(item.industry), cleanCardText(item.expertise)].filter(Boolean).join(' — ') || 'Executive')}</p>
             
             <p style="margin:0 0 5px 0; font-size:0.85em; color:var(--accent-gold); text-transform:uppercase; letter-spacing: 1px;">Company Size</p>
-            <p style="margin:0 0 15px 0; color:var(--text-light); font-weight:500;">${cSize || 'Not specified'}</p>
+            <p style="margin:0 0 15px 0; color:var(--text-light); font-weight:500;">${escapeHTML(cSize || 'Not specified')}</p>
             
             <p style="margin:0 0 5px 0; font-size:0.85em; color:var(--accent-gold); text-transform:uppercase; letter-spacing: 1px;">What They Offer (Give)</p>
-            <p style="margin:0 0 15px 0; color:var(--text-light); font-weight:500;">${item.currentOffer || 'Not specified'}</p>
+            <p style="margin:0 0 15px 0; color:var(--text-light); font-weight:500;">${escapeHTML(cleanCardText(item.currentOffer) || 'Not specified')}</p>
             
             <p style="margin:0 0 5px 0; font-size:0.85em; color:#10B981; text-transform:uppercase; letter-spacing: 1px;">Looking For (Get)</p>
-            <p style="margin:0; color:var(--text-light); font-weight:500;">${item.lookingFor || 'Not specified'}</p>
+            <p style="margin:0; color:var(--text-light); font-weight:500;">${escapeHTML(cleanCardText(item.lookingFor) || 'Not specified')}</p>
         </div>
         <div style="display:flex; flex-direction:column; gap:12px;">
             ${isAlreadyConnected(item.email || (item.rawData ? item.rawData[7] : ''), (safeFirst + ' ' + safeLast).trim())
@@ -6756,7 +6763,7 @@ function renderDealCards(deals, containerId) {
     deals.forEach(deal => { 
         const card = document.createElement('div'); 
         card.className = 'profile-card'; 
-        card.innerHTML = `<div style="cursor: pointer;" onclick="silentLogView('Deal', '${deal.dealId || deal._id}', '${escape(deal.posterEmail)}')"><div class="deal-badge">${escapeHTML(deal.type)}</div><h4 style="margin: 0 0 10px 0; font-size: 1.1em; line-height: 1.3;">${escapeHTML(deal.title)}</h4><div class="card-tag"><strong>Industry:</strong> ${escapeHTML(deal.industry)}</div><div class="card-tag"><strong>Geography:</strong> ${escapeHTML(deal.geo)}</div><div class="card-tag"><strong>Size/Value:</strong> ${escapeHTML(deal.size || "Undisclosed")}</div><hr style="border: 0; border-top: 1px solid var(--border-color); margin: 15px 0;"><div class="deal-desc" style="white-space: pre-line;">${escapeHTML(deal.aiSummary || deal.desc)}</div></div><div style="display:flex; gap:10px; width:100%; margin-top:15px; align-items: stretch;"><button class="btn-primary" style="flex:1; background:var(--accent-gold); color:#000; box-shadow:0 4px 15px rgba(212, 175, 55, 0.2);" onclick="openNDAModal('${escape(JSON.stringify(deal))}')">🔓 Unlock VDR (Sign NDA)</button><button class="icon-btn" style="border:1px solid var(--accent-gold); color:var(--accent-gold);" onclick="toggleBookmark('Deal', '${escape(JSON.stringify(deal))}', this)" title="Save to Bookmarks">🔖</button><button class="icon-btn" style="border:1px solid var(--secondary-slate); color:var(--secondary-slate);" onclick="generatePDF('Deal', '${escape(JSON.stringify(deal))}')" title="Export PDF Brief">📄</button></div>`; 
+        card.innerHTML = `<div style="cursor: pointer;" onclick="silentLogView('Deal', '${deal.dealId || deal._id}', '${escape(deal.posterEmail)}')"><div class="deal-badge">${escapeHTML(deal.type)}</div><h4 style="margin: 0 0 10px 0; font-size: 1.1em; line-height: 1.3;">${escapeHTML(deal.title)}</h4><div class="card-tag"><strong>Industry:</strong> ${escapeHTML(deal.industry)}</div><div class="card-tag"><strong>Geography:</strong> ${escapeHTML(deal.geo)}</div><div class="card-tag"><strong>Size/Value:</strong> ${escapeHTML(deal.size || "Undisclosed")}</div><hr style="border: 0; border-top: 1px solid var(--border-color); margin: 15px 0;"><div class="deal-desc" style="white-space: pre-line;">${escapeHTML(cleanCardText(deal.aiSummary || deal.desc))}</div></div><div style="display:flex; gap:10px; width:100%; margin-top:15px; align-items: stretch;"><button class="btn-primary" style="flex:1; background:var(--accent-gold); color:#000; box-shadow:0 4px 15px rgba(212, 175, 55, 0.2);" onclick="openNDAModal('${escape(JSON.stringify(deal))}')">🔓 Unlock VDR (Sign NDA)</button><button class="icon-btn" style="border:1px solid var(--accent-gold); color:var(--accent-gold);" onclick="toggleBookmark('Deal', '${escape(JSON.stringify(deal))}', this)" title="Save to Bookmarks">🔖</button><button class="icon-btn" style="border:1px solid var(--secondary-slate); color:var(--secondary-slate);" onclick="generatePDF('Deal', '${escape(JSON.stringify(deal))}')" title="Export PDF Brief">📄</button></div>`; 
         container.appendChild(card); 
     }); 
 }
@@ -11123,16 +11130,34 @@ function goToRegStep(step) {
     }
 }
 
-// 1-Click Nominate a CEO Modal
+// 1-Click Nominate a CEO Modal (Privacy-safe opaque member token)
 function openNominateModal() {
-    let encoded = '';
-    try { encoded = btoa(loggedInUser || ''); } catch(e) {}
-    const link = 'https://www.asiaceo.club/weeklyconnection?ref=' + encodeURIComponent(encoded);
     const inp = document.getElementById('nominateLinkInput');
-    if (inp) inp.value = link;
     const msg = document.getElementById('nominateCopyMsg');
     if (msg) msg.innerText = '';
+    const buildLink = (code) => code
+        ? 'https://www.asiaceo.club/weeklyconnection?ref=id_' + encodeURIComponent(code)
+        : 'https://www.asiaceo.club/weeklyconnection';
+    if (loggedInRefCode) {
+        if (inp) inp.value = buildLink(loggedInRefCode);
+        openModal('nominateModal');
+        return;
+    }
+    if (inp) inp.value = 'Generating your private invite link...';
     openModal('nominateModal');
+    if (loggedInUser) {
+        google.script.run.withSuccessHandler(res => {
+            if (res && res.success && (res.refCode || (res.memberId && res.memberId !== 'PENDING'))) {
+                loggedInRefCode = res.refCode || res.memberId;
+                try { localStorage.setItem('asiaCeoRefCode', loggedInRefCode); } catch(e) {}
+            }
+            if (inp) inp.value = buildLink(loggedInRefCode);
+        }).withFailureHandler(() => {
+            if (inp) inp.value = buildLink('');
+        }).getUserProfile(loggedInUser, Date.now());
+    } else if (inp) {
+        inp.value = buildLink('');
+    }
 }
 
 function shareNomination(channel) {
