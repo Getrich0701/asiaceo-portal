@@ -2978,6 +2978,18 @@ input:focus, select:focus, textarea:focus {
                 </div>
                 <button onclick="submitBroadcast()" id="btnSubmitBroadcast" class="btn-primary" style="width:auto;">Publish to Network</button>
             </div>
+            <!-- MEMBER MANAGEMENT & QUICK APPROVALS -->
+            <div class="container" style="border: 1px solid var(--border-color); background: rgba(255,255,255,0.02); margin-bottom: 25px;">
+                <h3 style="color: var(--text-light); margin-top:0; display:flex; align-items:center; gap:8px;"><span>👥</span> Member Management &amp; Quick Approvals</h3>
+                <p style="color: var(--secondary-slate); font-size: 0.9em; margin-bottom: 15px;">Search any member by name, email, or company to approve pending signups, change membership status, or adjust credits.</p>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:15px;">
+                    <input type="text" id="adminMemberSearchInput" placeholder="Search name, email, or company (or leave blank for latest 100)..." style="flex:1; min-width:220px;" onkeypress="if(event.key==='Enter') runAdminMemberSearch()">
+                    <button type="button" class="btn-primary" style="width:auto; padding:10px 20px;" onclick="runAdminMemberSearch()">Search Members</button>
+                </div>
+                <div id="adminMembersLoading" class="loader">Searching members...</div>
+                <div id="adminMembersResults"></div>
+            </div>
+
             <h3 class="section-title" style="margin-top:20px;">Pending Approvals Queue</h3>
             <div id="approvalLoading" class="loader">Fetching queue...</div>
             <div id="approvalQueueContainer"></div>
@@ -5686,10 +5698,9 @@ function loadAdminApprovals() {
     
     google.script.run.withSuccessHandler(res => { 
         document.getElementById('approvalLoading').style.display = 'none'; 
-        if(res.success) { 
-            // 🔥 CRITICAL FIX: Wrap all arrays in safe brackets to prevent spread crashes
-            // 🔥 NEW: Added res.partnerApps to the end of the array queue!
+        if(res && res.success) { 
             const allPending = [
+                ...(res.newMembers || []),
                 ...(res.deals || []), 
                 ...(res.talentJobs || []), 
                 ...(res.talentCans || []), 
@@ -5716,18 +5727,110 @@ function loadAdminApprovals() {
             } else { 
                 allPending.forEach(item => { 
                     const card = document.createElement('div'); 
-                    card.className = 'list-card'; 
-                    card.innerHTML = `<div class="list-card-header"><div class="list-card-title">${item.title}</div><div class="list-card-status" style="background:var(--primary-navy); color:var(--secondary-slate);">${item.type}</div></div><div class="list-card-body"><p><strong>Submitted by:</strong> ${item.user || 'Unknown'}</p><div class="list-card-action"><button class="btn-primary" style="background:#10B981; width:auto; padding:6px 12px; font-size:0.85em; box-shadow:none; color:white;" onclick="processApproval('${item.db}', '${item._id}', 'Approved', this)">Approve</button><button class="btn-danger" style="width:auto; padding:6px 12px; font-size:0.85em;" onclick="processApproval('${item.db}', '${item._id}', 'Rejected', this)">Reject</button></div></div>`; 
+                    card.className = 'list-card';
+                    const isNewMember = item.db === 'Import8';
+                    const badgeStyle = isNewMember
+                        ? 'background:rgba(212,175,55,0.18); color:var(--accent-gold); border:1px solid var(--accent-gold);'
+                        : 'background:var(--primary-navy); color:var(--secondary-slate);';
+                    const extraLine = item.country ? `<p style="margin:4px 0 10px 0; font-size:0.85em; color:var(--secondary-slate);"><strong>Country:</strong> ${escapeHTML(item.country)}</p>` : '';
+                    card.innerHTML = `<div class="list-card-header"><div class="list-card-title">${escapeHTML(item.title || 'Pending Item')}</div><div class="list-card-status" style="${badgeStyle}">${escapeHTML(item.type)}</div></div><div class="list-card-body"><p><strong>Submitted by:</strong> ${escapeHTML(item.user || 'Unknown')}</p>${extraLine}<div class="list-card-action"><button class="btn-primary" style="background:#10B981; width:auto; padding:6px 12px; font-size:0.85em; box-shadow:none; color:white;" onclick="processApproval('${item.db}', '${item._id}', 'Approved', this)">Approve</button><button class="btn-danger" style="width:auto; padding:6px 12px; font-size:0.85em;" onclick="processApproval('${item.db}', '${item._id}', 'Rejected', this)">Reject</button></div></div>`; 
                     container.appendChild(card); 
                 }); 
             } 
         } else { 
-            alert("Failed to load approval queue."); 
+            document.getElementById('approvalQueueContainer').innerHTML = `<div class="error-msg" style="display:block;">Failed to load approval queue: ${escapeHTML((res && res.error) || 'Please log out and sign in again.')}</div>`;
         } 
+    }).withFailureHandler(err => {
+        document.getElementById('approvalLoading').style.display = 'none';
+        document.getElementById('approvalQueueContainer').innerHTML = `<div class="error-msg" style="display:block;">Error loading queue: ${escapeHTML(err ? err.message : 'Unknown error')}</div>`;
     }).getPendingApprovals(activeSessionToken); 
 }
 
-  function processApproval(dbName, itemId, newStatus, btn) { btn.innerText = "..."; btn.disabled = true; google.script.run.withSuccessHandler(res => { if(res.success) { btn.closest('.list-card').remove(); loadAdminAnalytics(); } else { alert("Error: " + res.error); btn.innerText = newStatus; btn.disabled = false; } }).processAdminApproval(activeSessionToken, dbName, itemId, newStatus); }
+function processApproval(dbName, itemId, newStatus, btn) {
+    const origText = btn.innerText;
+    btn.innerText = "...";
+    btn.disabled = true;
+    google.script.run.withSuccessHandler(res => {
+        if(res && res.success) {
+            btn.closest('.list-card').remove();
+            loadAdminAnalytics();
+        } else {
+            alert("Error: " + ((res && res.error) || "Approval failed. Please sign out and sign in again."));
+            btn.innerText = origText;
+            btn.disabled = false;
+        }
+    }).withFailureHandler(err => {
+        alert("System Error: " + (err ? err.message : "Request failed."));
+        btn.innerText = origText;
+        btn.disabled = false;
+    }).processAdminApproval(activeSessionToken, dbName, itemId, newStatus);
+}
+
+function runAdminMemberSearch() {
+    const term = (document.getElementById('adminMemberSearchInput').value || '').trim();
+    const loader = document.getElementById('adminMembersLoading');
+    const results = document.getElementById('adminMembersResults');
+    loader.style.display = 'block';
+    results.innerHTML = '';
+
+    google.script.run.withSuccessHandler(res => {
+        loader.style.display = 'none';
+        if (!res || !res.success) {
+            results.innerHTML = `<div class="error-msg" style="display:block;">${escapeHTML((res && res.error) || 'Search failed.')}</div>`;
+            return;
+        }
+        const members = res.members || [];
+        if (members.length === 0) {
+            results.innerHTML = '<div class="empty-state">No matching members found.</div>';
+            return;
+        }
+        members.slice(0, 30).forEach(m => {
+            const st = (m.membershipStatus || 'Pending');
+            const isPending = st.toLowerCase().trim() === 'pending';
+            const card = document.createElement('div');
+            card.className = 'list-card';
+            const safeM = escape(JSON.stringify(m));
+            card.innerHTML = `
+                <div class="list-card-header">
+                    <div class="list-card-title">${escapeHTML((m.firstName || '') + ' ' + (m.lastName || ''))} <span style="font-weight:400; font-size:0.85em; color:var(--secondary-slate);">(${escapeHTML(m.companyName || 'Private Firm')})</span></div>
+                    <div class="list-card-status" style="${isPending ? 'background:rgba(212,175,55,0.18); color:var(--accent-gold); border:1px solid var(--accent-gold);' : ''}">${escapeHTML(st)}</div>
+                </div>
+                <div class="list-card-body">
+                    <p style="margin:0 0 10px 0; font-size:0.88em; color:var(--secondary-slate);">${escapeHTML(m.businessTitle || 'Executive')} • ${escapeHTML(m.email || '')} • Credits: <strong>${m.credit || 0}</strong></p>
+                    <div class="list-card-action" style="display:flex; gap:8px; flex-wrap:wrap;">
+                        ${isPending ? `<button class="btn-primary" style="background:#10B981; width:auto; padding:6px 14px; font-size:0.85em; box-shadow:none; color:#fff;" onclick="adminQuickSetMemberStatus('${safeM}', 'Live', this)">Approve (Set Live)</button>` : ''}
+                        ${st.toLowerCase() !== 'suspended' ? `<button class="btn-danger" style="width:auto; padding:6px 14px; font-size:0.85em;" onclick="adminQuickSetMemberStatus('${safeM}', 'Suspended', this)">Suspend</button>` : `<button class="btn-outline" style="width:auto; padding:6px 14px; font-size:0.85em;" onclick="adminQuickSetMemberStatus('${safeM}', 'Live', this)">Reactivate (Live)</button>`}
+                    </div>
+                </div>`;
+            results.appendChild(card);
+        });
+    }).withFailureHandler(err => {
+        loader.style.display = 'none';
+        results.innerHTML = `<div class="error-msg" style="display:block;">Error: ${escapeHTML(err ? err.message : 'Unknown error')}</div>`;
+    }).adminSearchMembers(activeSessionToken, term);
+}
+
+function adminQuickSetMemberStatus(encodedMember, newStatus, btn) {
+    const m = JSON.parse(unescape(encodedMember));
+    const orig = btn.innerText;
+    btn.innerText = '...';
+    btn.disabled = true;
+    m.membershipStatus = newStatus;
+    google.script.run.withSuccessHandler(res => {
+        if (res && res.success) {
+            runAdminMemberSearch();
+            loadAdminAnalytics();
+        } else {
+            alert('Error: ' + ((res && res.error) || 'Update failed.'));
+            btn.innerText = orig;
+            btn.disabled = false;
+        }
+    }).withFailureHandler(err => {
+        alert('System Error: ' + (err ? err.message : 'Update failed.'));
+        btn.innerText = orig;
+        btn.disabled = false;
+    }).adminUpdateMember(activeSessionToken, m);
+}
   
    function attemptLogin() { 
     const e = document.getElementById('userEmail').value.trim();
