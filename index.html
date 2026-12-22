@@ -5790,6 +5790,8 @@ function runAdminMemberSearch() {
         members.slice(0, 30).forEach(m => {
             const st = (m.membershipStatus || 'Pending');
             const isPending = st.toLowerCase().trim() === 'pending';
+            const curCredits = parseInt(m.credit, 10) || 0;
+            const safeId = String(m._id || '').replace(/[^a-zA-Z0-9_-]/g, '');
             const card = document.createElement('div');
             card.className = 'list-card';
             const safeM = escape(JSON.stringify(m));
@@ -5799,7 +5801,15 @@ function runAdminMemberSearch() {
                     <div class="list-card-status" style="${isPending ? 'background:rgba(212,175,55,0.18); color:var(--accent-gold); border:1px solid var(--accent-gold);' : ''}">${escapeHTML(st)}</div>
                 </div>
                 <div class="list-card-body">
-                    <p style="margin:0 0 10px 0; font-size:0.88em; color:var(--secondary-slate);">${escapeHTML(m.businessTitle || 'Executive')} • ${escapeHTML(m.email || '')} • Credits: <strong>${m.credit || 0}</strong></p>
+                    <p style="margin:0 0 12px 0; font-size:0.88em; color:var(--secondary-slate);">${escapeHTML(m.businessTitle || 'Executive')} • ${escapeHTML(m.email || '')} • Credits: <strong style="color:var(--accent-gold);">${curCredits}</strong></p>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px; padding:10px 12px; background:rgba(255,255,255,0.03); border:1px solid var(--border-color); border-radius:8px;">
+                        <span style="font-size:0.8em; font-weight:600; color:var(--secondary-slate); text-transform:uppercase; letter-spacing:0.4px;">Adjust Credits:</span>
+                        <input type="number" id="adminCredInput_${safeId}" value="${curCredits}" min="0" style="width:92px; padding:6px 10px; font-size:0.88em; margin:0;">
+                        <button type="button" class="btn-primary" style="width:auto; padding:6px 14px; font-size:0.82em; box-shadow:none;" onclick="adminUpdateMemberCredits('${safeM}', 'adminCredInput_${safeId}', null, this)">Save Credits</button>
+                        <button type="button" class="btn-outline" style="width:auto; padding:6px 10px; font-size:0.8em; border-color:var(--accent-gold); color:var(--accent-gold);" onclick="adminUpdateMemberCredits('${safeM}', 'adminCredInput_${safeId}', 5, this)">+5</button>
+                        <button type="button" class="btn-outline" style="width:auto; padding:6px 10px; font-size:0.8em; border-color:var(--accent-gold); color:var(--accent-gold);" onclick="adminUpdateMemberCredits('${safeM}', 'adminCredInput_${safeId}', 10, this)">+10</button>
+                        <button type="button" class="btn-outline" style="width:auto; padding:6px 10px; font-size:0.8em; border-color:var(--accent-gold); color:var(--accent-gold);" onclick="adminUpdateMemberCredits('${safeM}', 'adminCredInput_${safeId}', 50, this)">+50</button>
+                    </div>
                     <div class="list-card-action" style="display:flex; gap:8px; flex-wrap:wrap;">
                         ${isPending ? `<button class="btn-primary" style="background:#10B981; width:auto; padding:6px 14px; font-size:0.85em; box-shadow:none; color:#fff;" onclick="adminQuickSetMemberStatus('${safeM}', 'Live', this)">Approve (Set Live)</button>` : ''}
                         ${st.toLowerCase() !== 'suspended' ? `<button class="btn-danger" style="width:auto; padding:6px 14px; font-size:0.85em;" onclick="adminQuickSetMemberStatus('${safeM}', 'Suspended', this)">Suspend</button>` : `<button class="btn-outline" style="width:auto; padding:6px 14px; font-size:0.85em;" onclick="adminQuickSetMemberStatus('${safeM}', 'Live', this)">Reactivate (Live)</button>`}
@@ -5811,6 +5821,33 @@ function runAdminMemberSearch() {
         loader.style.display = 'none';
         results.innerHTML = `<div class="error-msg" style="display:block;">Error: ${escapeHTML(err ? err.message : 'Unknown error')}</div>`;
     }).adminSearchMembers(activeSessionToken, term);
+}
+
+function adminUpdateMemberCredits(encodedMember, inputId, delta, btn) {
+    const m = JSON.parse(unescape(encodedMember));
+    const inp = document.getElementById(inputId);
+    let currentVal = parseInt(inp ? inp.value : m.credit, 10);
+    if (isNaN(currentVal)) currentVal = parseInt(m.credit, 10) || 0;
+    let nextVal = (delta !== null && delta !== undefined) ? Math.max(0, currentVal + delta) : Math.max(0, currentVal);
+    if (inp) inp.value = nextVal;
+    const orig = btn.innerText;
+    btn.innerText = '...';
+    btn.disabled = true;
+    m.credit = nextVal;
+    google.script.run.withSuccessHandler(res => {
+        if (res && res.success) {
+            runAdminMemberSearch();
+            loadAdminAnalytics();
+        } else {
+            alert('Error: ' + ((res && res.error) || 'Failed to update credits.'));
+            btn.innerText = orig;
+            btn.disabled = false;
+        }
+    }).withFailureHandler(err => {
+        alert('System Error: ' + (err ? err.message : 'Failed to update credits.'));
+        btn.innerText = orig;
+        btn.disabled = false;
+    }).adminUpdateMember(activeSessionToken, m);
 }
 
 function adminQuickSetMemberStatus(encodedMember, newStatus, btn) {
