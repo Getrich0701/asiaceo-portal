@@ -2240,7 +2240,39 @@ input:focus, select:focus, textarea:focus {
     pointer-events: none;
 }
 .pulse-poll-opt span { position: relative; z-index: 1; }
-.pulse-poll-meta { font-size: 0.75em; color: var(--secondary-slate); margin-top: 2px; }
+.pulse-poll-meta { font-size: 0.75em; color: var(--secondary-slate); margin-top: 4px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.pulse-poll-share-btn {
+    background: rgba(212, 175, 55, 0.10); border: 1px solid rgba(212, 175, 55, 0.40);
+    color: var(--accent-gold); padding: 5px 11px; border-radius: 16px;
+    font-size: 0.96em; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; transition: 0.2s;
+}
+.pulse-poll-share-btn:hover { background: var(--accent-gold); color: #000000; }
+
+.pulse-anon-toggle {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 7px 13px; border-radius: 20px; font-size: 0.8em; font-weight: 600;
+    background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-color);
+    color: var(--secondary-slate); cursor: pointer; transition: 0.2s; user-select: none;
+}
+.pulse-anon-toggle:hover { border-color: var(--accent-gold); color: var(--text-light); }
+.pulse-anon-toggle.active {
+    background: rgba(212, 175, 55, 0.14); border-color: var(--accent-gold); color: var(--accent-gold);
+}
+[data-theme="light"] .pulse-anon-toggle { background: #F8FAFC; color: #334155; border-color: #CBD5E1; }
+[data-theme="light"] .pulse-anon-toggle.active { background: rgba(184, 147, 62, 0.14); border-color: var(--accent-gold); color: var(--accent-gold-dark); }
+.pulse-anon-notice {
+    display: none; width: 100%; padding: 9px 13px; border-radius: 8px;
+    background: rgba(212, 175, 55, 0.10); border: 1px dashed rgba(212, 175, 55, 0.45);
+    color: var(--accent-gold); font-size: 0.8em; font-weight: 600;
+    align-items: center; gap: 8px;
+}
+.pulse-anon-badge {
+    display: inline-block; font-size: 0.66em; font-weight: 700; letter-spacing: 0.8px;
+    text-transform: uppercase; padding: 2px 8px; border-radius: 12px;
+    background: rgba(212, 175, 55, 0.16); color: var(--accent-gold);
+    border: 1px solid rgba(212, 175, 55, 0.45); margin-left: 6px; vertical-align: middle;
+}
 
 .network-invite-card {
     background: var(--card-bg); border: 1px solid var(--border-color);
@@ -3187,6 +3219,11 @@ input:focus, select:focus, textarea:focus {
                 </div>
 
                 <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                    <label class="pulse-anon-toggle" id="pulseAnonLabel" title="Hide your name, company, and photo. Your post appears as Verified CEO.">
+                        <input type="checkbox" id="pulseAnonToggle" onchange="onPulseAnonToggleChange(this)" style="width:15px; height:15px; margin:0; accent-color:var(--accent-gold); cursor:pointer;">
+                        <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                        <span>Anonymous CEO</span>
+                    </label>
                     <span id="pulseCharCount" style="font-size:0.75em; color:var(--secondary-slate);">0/2000</span>
                     <select id="pulseBountySelect" style="width:auto; padding:9px 14px; font-size:0.82em; border-radius:20px; background:rgba(184,147,62,0.08); color:var(--accent-gold); border:1px dashed var(--accent-gold); font-weight:700; cursor:pointer; min-width:170px;">
                         <option value="0">Standard Post (Free)</option>
@@ -3195,6 +3232,10 @@ input:focus, select:focus, textarea:focus {
                     </select>
                     <button class="pulse-btn" id="btnSubmitPulse" onclick="submitPulse()" style="min-width:110px;">Post</button>
                 </div>
+            </div>
+            <div id="pulseAnonNotice" class="pulse-anon-notice">
+                <svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>Verified CEO Anonymous Mode active — your name, company, and photo will be hidden from other members.</span>
             </div>
         </div>
 
@@ -4614,6 +4655,24 @@ input:focus, select:focus, textarea:focus {
         </div>
         <div id="linkedinFlexMsg" style="font-size:0.8em; color:#10B981; margin-top:10px; min-height:18px; font-weight:600;"></div>
         <textarea id="linkedinCaptionPreview" readonly rows="5" onclick="this.select()" style="display:none; width:100%; margin-top:8px; font-size:0.78em; line-height:1.45; resize:none;"></textarea>
+    </div>
+</div>
+
+<!-- SHAREABLE POLL RESULT GRAPHIC MODAL -->
+<div id="pollGraphicModal" class="modal-overlay" style="align-items:flex-start; padding-top:4vh; overflow-y:auto; z-index:999999;" onclick="if(event.target === this) closeModal('pollGraphicModal')">
+    <div class="modal-content" style="max-width:460px; text-align:center; padding:26px 22px; max-height:90vh; overflow-y:auto;">
+        <button type="button" onclick="closeModal('pollGraphicModal')" title="Close" style="position:absolute; top:12px; right:12px; z-index:50; width:34px; height:34px; border-radius:50%; background:rgba(7, 11, 20, 0.85); color:#FFFFFF; border:1px solid rgba(255, 255, 255, 0.45); display:flex; align-items:center; justify-content:center; font-size:1.35em; font-weight:700; line-height:1; cursor:pointer;">×</button>
+        <h3 style="color:var(--text-light); margin:0 0 6px 0; border:none;">Shareable Poll Graphic</h3>
+        <p style="font-size:0.84em; color:var(--secondary-slate); margin:0 0 14px 0;">Download this branded executive poll card to share on LinkedIn or WhatsApp.</p>
+        <canvas id="pollGraphicCanvas" width="1080" height="1080" style="width:100%; max-width:320px; height:auto; border-radius:12px; border:1px solid rgba(212,175,55,0.45); margin:0 auto 14px auto; display:block; box-shadow:0 10px 28px rgba(0,0,0,0.4);"></canvas>
+        <div style="display:flex; flex-direction:column; gap:9px;">
+            <button type="button" class="btn-primary" style="gap:8px;" onclick="downloadPollGraphic()"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Download Square Graphic (PNG)</button>
+            <button type="button" class="btn-outline" style="display:inline-flex; align-items:center; justify-content:center; gap:8px;" onclick="copyPollGraphicCaption()"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> Copy Poll Summary Caption</button>
+            <button type="button" class="btn-outline" style="border-color:#25D366; color:#25D366; display:inline-flex; align-items:center; justify-content:center; gap:8px;" onclick="sharePollGraphicWhatsapp()"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Share via WhatsApp</button>
+            <button type="button" class="btn-outline" style="border-color:#0A66C2; color:#38BDF8; display:inline-flex; align-items:center; justify-content:center; gap:8px;" onclick="window.open('https://www.linkedin.com/feed/?shareActive=true', '_blank')"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg> Open LinkedIn Post</button>
+        </div>
+        <div id="pollGraphicMsg" style="font-size:0.8em; color:#10B981; margin-top:10px; min-height:18px; font-weight:600;"></div>
+        <button type="button" class="btn-outline" style="margin-top:6px; padding:9px 16px; font-size:0.84em; color:var(--secondary-slate);" onclick="closeModal('pollGraphicModal')">Close</button>
     </div>
 </div>
 
@@ -8605,9 +8664,9 @@ function renderPulseFeedList() {
         filtered = filtered.filter(u => (u.circle || 'Global Feed') === currentPulseCircle);
     }
     if (currentPulseFilter === 'media') {
-        filtered = allPulsePostsCache.filter(u => u.mediaUrl && u.mediaType && u.mediaType !== 'none');
+        filtered = filtered.filter(u => u.mediaUrl && u.mediaType && u.mediaType !== 'none');
     } else if (currentPulseFilter === 'bounty') {
-        filtered = allPulsePostsCache.filter(u => u.isBounty && u.bountyStatus === 'Active');
+        filtered = filtered.filter(u => u.isBounty && u.bountyStatus === 'Active');
     }
 
     if (filtered.length === 0) {
@@ -8689,27 +8748,37 @@ function renderPulseFeedList() {
             commentsListHtml += buildPulseCommentHtml(c);
         });
 
+        const isAnon = Boolean(u.isAnonymous);
         let directMsgBtn = '';
-        if (!bountyActionBtn && (u.email || "").toLowerCase() !== myEmailLower) {
+        if (!isAnon && !bountyActionBtn && u.email && (u.email || "").toLowerCase() !== myEmailLower) {
             directMsgBtn = `<button class="pulse-social-btn" onclick="openChat('${escape(u.email)}', '${escape(displayHeaderName)}')">${PULSE_ICON_MAIL} Message</button>`;
         }
 
         const circleBadge = (u.circle && u.circle !== 'Global Feed')
             ? `<span class="pulse-category-pill" style="background:var(--brand-azure-soft); color:var(--brand-azure); border-color:rgba(64,144,240,0.35);">${escapeHTML(u.circle)}</span>`
             : '';
-        const categoryBadge = (u.category && u.category !== 'Update'
+        const anonBadge = isAnon ? '<span class="pulse-anon-badge">Anonymous</span>' : '';
+        const categoryBadge = anonBadge + (u.category && u.category !== 'Update'
             ? `<span class="pulse-category-pill">${escapeHTML(u.category)}</span>`
             : '') + circleBadge;
 
+        const avatarElHtml = isAnon
+            ? `<div class="pulse-avatar" style="background:linear-gradient(135deg,#1E293B,#0F172A); border-color:var(--accent-gold); color:var(--accent-gold); cursor:default;" title="Verified Anonymous CEO"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div>`
+            : `<div class="pulse-avatar pulse-avatar-click" style="padding:0; overflow:hidden;" onclick="openMemberProfileByEmail('${escape(u.email || '')}')" title="View Executive Profile">${avatarHtml}</div>`;
+
+        const authorNameElHtml = isAnon
+            ? `<span>Verified CEO</span>`
+            : `<span class="pulse-author-link" onclick="openMemberProfileByEmail('${escape(u.email || '')}')" title="View Executive Profile">${escapeHTML(displayHeaderName)}</span>`;
+
         card.innerHTML = `
             <div class="pulse-card-top">
-                <div class="pulse-avatar pulse-avatar-click" style="padding:0; overflow:hidden;" onclick="openMemberProfileByEmail('${escape(u.email || '')}')" title="View Executive Profile">${avatarHtml}</div>
+                ${avatarElHtml}
                 <div style="flex:1; min-width:0;">
                     <div class="pulse-header" style="margin-bottom:2px;">
-                        <p class="pulse-name"><span class="pulse-author-link" onclick="openMemberProfileByEmail('${escape(u.email || '')}')" title="View Executive Profile">${escapeHTML(displayHeaderName)}</span> ${categoryBadge}</p>
+                        <p class="pulse-name">${authorNameElHtml} ${categoryBadge}</p>
                         <div class="pulse-time">${displayTime}</div>
                     </div>
-                    <p class="pulse-title">${escapeHTML(u.title || 'Executive')}${u.company ? ' at ' + escapeHTML(u.company) : ''}</p>
+                    <p class="pulse-title">${escapeHTML(u.title || 'Executive')}${!isAnon && u.company ? ' at ' + escapeHTML(u.company) : ''}</p>
                 </div>
             </div>
             ${bountyHtml}
@@ -8768,7 +8837,259 @@ function buildPulsePollHtml(u) {
             <span style="color:var(--brand-azure); font-variant-numeric:tabular-nums;">${pct}%</span>
         </button>`;
     }).join('');
-    return `<div class="pulse-poll-box" id="pulsePollBox_${u.id}">${optsHtml}<div class="pulse-poll-meta">${totalVotes} ${totalVotes === 1 ? 'vote' : 'votes'} · Tap an option to vote</div></div>`;
+    const shareIcon = '<svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>';
+    return `<div class="pulse-poll-box" id="pulsePollBox_${u.id}">${optsHtml}<div class="pulse-poll-meta"><span>${totalVotes} ${totalVotes === 1 ? 'vote' : 'votes'} · Tap an option to vote</span><button type="button" class="pulse-poll-share-btn" onclick="openPollGraphicModal('${u.id}')">${shareIcon} Share Poll Graphic</button></div></div>`;
+}
+
+function onPulseAnonToggleChange(cb) {
+    const lbl = document.getElementById('pulseAnonLabel');
+    const notice = document.getElementById('pulseAnonNotice');
+    const bountySel = document.getElementById('pulseBountySelect');
+    const isOn = Boolean(cb && cb.checked);
+    if (lbl) lbl.classList.toggle('active', isOn);
+    if (notice) notice.style.display = isOn ? 'flex' : 'none';
+    if (bountySel) {
+        if (isOn) {
+            bountySel.value = '0';
+            bountySel.disabled = true;
+            bountySel.style.opacity = '0.5';
+        } else {
+            bountySel.disabled = false;
+            bountySel.style.opacity = '1';
+        }
+    }
+}
+
+var activePollGraphicPost = null;
+
+function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+    const words = String(text || '').trim().split(/\s+/);
+    const lines = [];
+    let current = '';
+    for (let i = 0; i < words.length; i++) {
+        const test = current ? (current + ' ' + words[i]) : words[i];
+        if (ctx.measureText(test).width > maxWidth && current) {
+            lines.push(current);
+            current = words[i];
+            if (lines.length >= maxLines) break;
+        } else {
+            current = test;
+        }
+    }
+    if (current && lines.length < maxLines) lines.push(current);
+    if (lines.length === maxLines && words.length > 0) {
+        const joined = lines.join(' ');
+        if (joined.length < String(text || '').trim().length) {
+            lines[maxLines - 1] = lines[maxLines - 1].replace(/[.,;:\s]*$/, '') + '…';
+        }
+    }
+    return lines;
+}
+
+function drawRoundedRectPath(ctx, x, y, w, h, r) {
+    const rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.lineTo(x + w - rad, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+    ctx.lineTo(x + w, y + h - rad);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+    ctx.lineTo(x + rad, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+    ctx.lineTo(x, y + rad);
+    ctx.quadraticCurveTo(x, y, x + rad, y);
+    ctx.closePath();
+}
+
+function openPollGraphicModal(postId) {
+    const post = allPulsePostsCache.find(p => p.id === postId);
+    if (!post || !Array.isArray(post.pollOptions) || post.pollOptions.length < 2) return;
+    activePollGraphicPost = post;
+    const msg = document.getElementById('pollGraphicMsg');
+    if (msg) msg.innerText = '';
+    openModal('pollGraphicModal');
+    drawPollGraphicCanvas(post);
+}
+
+function drawPollGraphicCanvas(post) {
+    const canvas = document.getElementById('pollGraphicCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const w = 1080, h = 1080;
+
+    // 1. Luxury Charcoal-Navy Background
+    const bg = ctx.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, '#131C31');
+    bg.addColorStop(0.55, '#0B1120');
+    bg.addColorStop(1, '#050811');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle top-right Azure radial glow
+    const glow = ctx.createRadialGradient(w * 0.85, h * 0.14, 20, w * 0.85, h * 0.14, 440);
+    glow.addColorStop(0, 'rgba(64, 144, 240, 0.22)');
+    glow.addColorStop(1, 'rgba(64, 144, 240, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, w, h);
+
+    // Champagne Gold Outer Frame
+    ctx.strokeStyle = 'rgba(212, 175, 55, 0.55)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(46, 46, w - 92, h - 92);
+
+    // 2. Top Brand Header
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#D4AF37';
+    ctx.font = '700 24px Inter, sans-serif';
+    ctx.fillText('ASIA CEO COMMUNITY  ·  EXECUTIVE PULSE POLL', 96, 128);
+
+    // Right Pill (Circle or Live Poll)
+    const pillText = (post.circle && post.circle !== 'Global Feed') ? post.circle.toUpperCase() : 'C-SUITE SENTIMENT';
+    ctx.font = '700 20px Inter, sans-serif';
+    const pillW = Math.min(340, ctx.measureText(pillText).width + 44);
+    drawRoundedRectPath(ctx, w - 96 - pillW, 96, pillW, 44, 22);
+    ctx.fillStyle = 'rgba(64, 144, 240, 0.16)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(64, 144, 240, 0.55)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#93C5FD';
+    ctx.fillText(pillText, w - 96 - pillW / 2, 125);
+
+    // Thin Gold Accent Divider
+    ctx.strokeStyle = 'rgba(212, 175, 55, 0.35)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(96, 162);
+    ctx.lineTo(w - 96, 162);
+    ctx.stroke();
+
+    // 3. Poll Question Headline
+    const questionText = (post.text || 'Executive Community Poll').replace(/\s+/g, ' ').trim();
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 44px Georgia, serif';
+    const qLines = wrapCanvasText(ctx, questionText, w - 192, 3);
+    let y = 236;
+    qLines.forEach(line => {
+        ctx.fillText(line, 96, y);
+        y += 58;
+    });
+
+    // 4. Poll Bars
+    const opts = post.pollOptions || [];
+    const totalVotes = opts.reduce((s, o) => s + (Array.isArray(o.votes) ? o.votes.length : 0), 0);
+    const maxVotes = Math.max(0, ...opts.map(o => (Array.isArray(o.votes) ? o.votes.length : 0)));
+
+    let barStartY = Math.max(y + 28, 410);
+    const barW = w - 192;
+    const barH = opts.length <= 3 ? 112 : 96;
+    const barGap = opts.length <= 3 ? 28 : 22;
+
+    opts.forEach((opt) => {
+        const count = Array.isArray(opt.votes) ? opt.votes.length : 0;
+        const pct = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
+        const isLeader = totalVotes > 0 && count === maxVotes && count > 0;
+
+        // Track background
+        drawRoundedRectPath(ctx, 96, barStartY, barW, barH, 16);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+        ctx.fill();
+        ctx.strokeStyle = isLeader ? 'rgba(212, 175, 55, 0.75)' : 'rgba(255, 255, 255, 0.14)';
+        ctx.lineWidth = isLeader ? 3 : 2;
+        ctx.stroke();
+
+        // Fill bar
+        if (pct > 0) {
+            const fillW = Math.max(24, Math.round((barW * pct) / 100));
+            drawRoundedRectPath(ctx, 96, barStartY, fillW, barH, 16);
+            ctx.fillStyle = isLeader ? 'rgba(212, 175, 55, 0.24)' : 'rgba(64, 144, 240, 0.20)';
+            ctx.fill();
+        }
+
+        // Option label
+        ctx.textAlign = 'left';
+        ctx.fillStyle = isLeader ? '#FFFBEB' : '#F8FAFC';
+        ctx.font = '600 30px Inter, sans-serif';
+        const optLines = wrapCanvasText(ctx, opt.text || 'Option', barW - 180, 1);
+        ctx.fillText(optLines[0] || '', 126, barStartY + barH / 2 + 10);
+
+        // Percentage
+        ctx.textAlign = 'right';
+        ctx.fillStyle = isLeader ? '#D4AF37' : '#60A5FA';
+        ctx.font = '800 36px Inter, sans-serif';
+        ctx.fillText(pct + '%', 96 + barW - 28, barStartY + barH / 2 + 12);
+
+        barStartY += barH + barGap;
+    });
+
+    // 5. Footer
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(96, 934);
+    ctx.lineTo(w - 96, 934);
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = '600 24px Inter, sans-serif';
+    const votesLabel = totalVotes + (totalVotes === 1 ? ' Verified Executive Vote' : ' Verified Executive Votes');
+    ctx.fillText(votesLabel, 96, 986);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#E0D0C0';
+    ctx.font = '700 24px Inter, sans-serif';
+    ctx.fillText('asiaceo.club  ·  Vetted C-Suite Network', w - 96, 986);
+}
+
+function getPollGraphicSummaryText(post) {
+    if (!post) return '';
+    const opts = post.pollOptions || [];
+    const totalVotes = opts.reduce((s, o) => s + (Array.isArray(o.votes) ? o.votes.length : 0), 0);
+    const lines = opts.map(o => {
+        const c = Array.isArray(o.votes) ? o.votes.length : 0;
+        const pct = totalVotes > 0 ? Math.round((c / totalVotes) * 100) : 0;
+        return `• ${o.text}: ${pct}%`;
+    }).join('\n');
+    return `Executive Pulse Poll inside ASIA CEO COMMUNITY:\n\n"${(post.text || 'Community Poll').trim()}"\n\n${lines}\n(${totalVotes} verified executive ${totalVotes === 1 ? 'vote' : 'votes'})\n\nJoin vetted founders & C-suite leaders across Asia: https://www.asiaceo.club/weeklyconnection\n#AsiaCEOCommunity #ExecutiveInsights #Leadership`;
+}
+
+function downloadPollGraphic() {
+    const canvas = document.getElementById('pollGraphicCanvas');
+    if (!canvas) return;
+    const msg = document.getElementById('pollGraphicMsg');
+    try {
+        const link = document.createElement('a');
+        link.download = 'AsiaCEO-Executive-Poll.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        if (msg) msg.innerText = 'Poll graphic downloaded! Ready to upload to LinkedIn or WhatsApp.';
+        if (activePollGraphicPost && activePollGraphicPost.id) {
+            google.script.run.withSuccessHandler(() => {}).incrementPulseShare(activePollGraphicPost.id);
+        }
+    } catch (e) {
+        if (msg) msg.innerText = 'Right-click or long-press the graphic above to save it.';
+    }
+}
+
+function copyPollGraphicCaption() {
+    const caption = getPollGraphicSummaryText(activePollGraphicPost);
+    const msg = document.getElementById('pollGraphicMsg');
+    safeCopyText(caption, () => {
+        if (msg) msg.innerText = 'Poll summary caption copied! Paste it with your downloaded graphic.';
+    }, () => {
+        window.prompt('Copy this poll caption:', caption);
+    });
+}
+
+function sharePollGraphicWhatsapp() {
+    const caption = getPollGraphicSummaryText(activePollGraphicPost);
+    if (activePollGraphicPost && activePollGraphicPost.id) {
+        google.script.run.withSuccessHandler(() => {}).incrementPulseShare(activePollGraphicPost.id);
+    }
+    window.open('https://wa.me/?text=' + encodeURIComponent(caption), '_blank');
 }
 
 function handlePulsePollVote(postId, optionId) {
@@ -9284,12 +9605,19 @@ function buildPulseCommentHtml(c) {
         let d = new Date(c.time);
         if (!isNaN(d.getTime())) tStr = d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
     }
+    const hasEmail = Boolean(c.email && String(c.email).trim());
+    const cmtAvHtml = hasEmail
+        ? `<div class="pulse-comment-avatar pulse-avatar-click" onclick="openMemberProfileByEmail('${escape(c.email)}')" title="View Executive Profile">${av}</div>`
+        : `<div class="pulse-comment-avatar" style="cursor:default; border-color:var(--accent-gold); color:var(--accent-gold);" title="Verified Anonymous CEO">${av}</div>`;
+    const cmtNameHtml = hasEmail
+        ? `<span class="pulse-author-link" onclick="openMemberProfileByEmail('${escape(c.email)}')" title="View Executive Profile">${escapeHTML(c.name || 'Executive')}</span>`
+        : `<span>${escapeHTML(c.name || 'Verified CEO')}</span>`;
     return `
         <div class="pulse-comment-item">
-            <div class="pulse-comment-avatar pulse-avatar-click" onclick="openMemberProfileByEmail('${escape(c.email || '')}')" title="View Executive Profile">${av}</div>
+            ${cmtAvHtml}
             <div class="pulse-comment-bubble">
                 <div class="pulse-comment-meta">
-                    <span class="pulse-comment-author"><span class="pulse-author-link" onclick="openMemberProfileByEmail('${escape(c.email || '')}')" title="View Executive Profile">${escapeHTML(c.name || 'Executive')}</span> <span style="font-weight:400; color:var(--secondary-slate);">• ${escapeHTML(c.company || c.title || '')}</span></span>
+                    <span class="pulse-comment-author">${cmtNameHtml} <span style="font-weight:400; color:var(--secondary-slate);">• ${escapeHTML(c.company || c.title || '')}</span></span>
                     <span class="pulse-comment-time">${tStr}</span>
                 </div>
                 <p class="pulse-comment-text">${formatPulseTextWithMentions(c.text || '')}</p>
@@ -9511,11 +9839,14 @@ async function submitPulse() {
         btn.innerText = "Publishing...";
         const circleEl = document.getElementById('pulseCircleSelect');
         const circleVal = circleEl ? circleEl.value : 'Global Feed';
+        const anonEl = document.getElementById('pulseAnonToggle');
+        const isAnonVal = Boolean(anonEl && anonEl.checked);
         const data = {
             text: text,
-            bounty: parseInt(bountyVal) || 0,
+            bounty: isAnonVal ? 0 : (parseInt(bountyVal) || 0),
             category: categoryVal,
             circle: circleVal,
+            isAnonymous: isAnonVal,
             pollOptions: pollOptions,
             mediaUrl: finalMediaUrl,
             mediaType: finalMediaUrl ? finalMediaType : 'none'
@@ -9528,6 +9859,8 @@ async function submitPulse() {
                 document.getElementById('pulseCharCount').innerText = '0/2000';
                 document.getElementById('pulseBountySelect').value = "0";
                 document.getElementById('pulseCategorySelect').value = "Update";
+                const _anonEl = document.getElementById('pulseAnonToggle');
+                if (_anonEl) { _anonEl.checked = false; onPulseAnonToggleChange(_anonEl); }
                 clearPulseMedia();
                 if (typeof togglePulsePollBuilder === 'function') togglePulsePollBuilder(false);
                 if (res.newCredits !== undefined) document.getElementById('creditBalance').innerText = res.newCredits;
