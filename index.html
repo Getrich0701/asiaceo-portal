@@ -2282,6 +2282,55 @@ input:focus, select:focus, textarea:focus {
 }
 .network-conn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
 
+/* ==========================================================================
+   RELEASE 2: DOUBLE OPT-IN WARM INTRO MAGIC LINKS
+   ========================================================================== */
+.warm-intro-mode-tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px;
+}
+.warm-intro-mode-btn {
+    padding: 10px 12px; border-radius: 10px; font-size: 0.82em; font-weight: 700;
+    background: var(--bg-dark); border: 1px solid var(--border-color);
+    color: var(--secondary-slate); cursor: pointer; transition: 0.2s;
+}
+.warm-intro-mode-btn.active {
+    background: var(--brand-azure-soft); border-color: var(--brand-azure); color: var(--brand-azure);
+}
+[data-theme="light"] .warm-intro-mode-btn.active { color: var(--brand-azure-dark); }
+.warm-intro-party-box {
+    background: var(--bg-dark); border: 1px solid var(--border-color);
+    border-radius: 12px; padding: 14px; margin-bottom: 14px;
+}
+.warm-intro-party-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin-bottom: 10px; flex-wrap: wrap;
+}
+.warm-intro-vs-grid {
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center;
+    margin: 16px 0;
+}
+.warm-intro-person-card {
+    background: var(--bg-dark); border: 1px solid var(--border-color);
+    border-radius: 12px; padding: 14px 12px; text-align: center;
+}
+.warm-intro-person-card.accepted { border-color: #10B981; }
+.warm-intro-status-pill {
+    display: inline-block; font-size: 0.68em; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.7px; padding: 3px 9px; border-radius: 12px; margin-top: 8px;
+}
+.warm-intro-status-pill.accepted { background: rgba(16,185,129,0.16); color: #10B981; border: 1px solid rgba(16,185,129,0.4); }
+.warm-intro-status-pill.pending { background: rgba(212,175,55,0.14); color: var(--accent-gold); border: 1px solid rgba(212,175,55,0.4); }
+.warm-intro-status-pill.declined { background: rgba(239,68,68,0.14); color: #EF4444; border: 1px solid rgba(239,68,68,0.4); }
+.warm-intro-note-box {
+    background: rgba(212, 175, 55, 0.08); border-left: 3px solid var(--accent-gold);
+    border-radius: 8px; padding: 13px 15px; margin: 14px 0; text-align: left;
+    font-size: 0.9em; line-height: 1.55; color: var(--text-light); font-style: italic;
+}
+@media screen and (max-width: 600px) {
+    .warm-intro-vs-grid { grid-template-columns: 1fr; }
+    .warm-intro-vs-arrow { transform: rotate(90deg); }
+}
+
 
 /* ==========================================================================
    OPTION A & B: DAILY 3 MATCHES RITUAL + CHAPTER CIRCLES + LOAD MORE
@@ -2899,6 +2948,8 @@ input:focus, select:focus, textarea:focus {
             <svg class="ui-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg> Ask AI
         </button>
 
+        <button class="btn-text" id="btnWarmIntroNav" type="button" onclick="openBrokerIntroModal()" title="Broker a Double Opt-In Warm Intro" style="font-size:0.84em; font-weight:600; padding:8px 13px; border-color:rgba(64,144,240,0.5); color:var(--brand-azure);"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg> Warm Intro</button>
+
         <button class="btn-text" id="btnNominateNav" type="button" onclick="openNominateModal()" title="Nominate a CEO" style="font-size:0.84em; font-weight:600; padding:8px 13px; border-color:rgba(212,175,55,0.45); color:var(--accent-gold);"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg> Nominate</button>
 
         <button class="btn-text" id="themeToggleBtn" type="button" onclick="togglePortalTheme()" title="Switch Light / Dark Mode"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg> Light</button>
@@ -3034,13 +3085,20 @@ input:focus, select:focus, textarea:focus {
     
     <div id="networkTabContainer" style="display:none;">
         <div class="container" style="background:var(--hero-bg); color:#FFFFFF;">
-            <h2 style="color:#FFFFFF; border-bottom-color:var(--brand-azure); margin:0 0 8px 0;">My Executive Network</h2>
-            <p style="color:#CBD5E1; font-size:0.92em; margin:0;">Accept incoming peer invitations in 1 click and message your connected CEOs directly.</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                <div>
+                    <h2 style="color:#FFFFFF; border-bottom-color:var(--brand-azure); margin:0 0 8px 0;">My Executive Network</h2>
+                    <p style="color:#CBD5E1; font-size:0.92em; margin:0;">Accept peer invitations, message connected CEOs, or broker Double Opt-In Warm Intros.</p>
+                </div>
+                <button type="button" class="btn-primary" style="width:auto; padding:10px 18px; font-size:0.86em; gap:7px;" onclick="openBrokerIntroModal()"><svg class="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg> Broker Warm Intro</button>
+            </div>
         </div>
         <div id="networkLoading" class="loader">Loading your network...</div>
         <div id="networkContent" style="display:none;">
             <h3 class="section-title" style="color:var(--accent-gold);">Pending Invitations (<span id="netPendingCount">0</span>)</h3>
-            <div id="netPendingList" style="margin-bottom:32px;"></div>
+            <div id="netPendingList" style="margin-bottom:28px;"></div>
+            <h3 class="section-title" style="color:var(--brand-azure);">My Brokered Magic Intros (<span id="netWarmIntroCount">0</span>)</h3>
+            <div id="netWarmIntroList" style="margin-bottom:28px;"></div>
             <h3 class="section-title">My Connections (<span id="netConnCount">0</span>)</h3>
             <div id="netConnList" class="network-conn-grid"></div>
         </div>
@@ -4676,6 +4734,98 @@ input:focus, select:focus, textarea:focus {
     </div>
 </div>
 
+<!-- BROKER DOUBLE OPT-IN WARM INTRO MODAL -->
+<div id="brokerIntroModal" class="modal-overlay" style="align-items:flex-start; padding-top:4vh; overflow-y:auto; z-index:999999;" onclick="if(event.target === this) closeModal('brokerIntroModal')">
+    <div class="modal-content" style="max-width:560px; width:94%; text-align:left; padding:26px 22px; max-height:90vh; overflow-y:auto;">
+        <button type="button" onclick="closeModal('brokerIntroModal')" title="Close" style="position:absolute; top:12px; right:12px; z-index:50; width:34px; height:34px; border-radius:50%; background:rgba(7, 11, 20, 0.85); color:#FFFFFF; border:1px solid rgba(255, 255, 255, 0.45); display:flex; align-items:center; justify-content:center; font-size:1.35em; font-weight:700; line-height:1; cursor:pointer;">×</button>
+        <h3 style="color:var(--text-light); margin:0 0 6px 0; border:none;">Broker a Warm Intro</h3>
+        <p style="font-size:0.84em; color:var(--secondary-slate); margin:0 0 16px 0; line-height:1.45;">Generate a Double Opt-In Magic Link in 30 seconds. Contact details stay private until both leaders accept. Non-members get fast-tracked and earn you <strong style="color:var(--accent-gold);">+2 Credits &amp; +50 Pts</strong> upon approval.</p>
+
+        <div id="brokerIntroFormView">
+            <div class="warm-intro-mode-tabs">
+                <button type="button" id="wiModeTwoBtn" class="warm-intro-mode-btn active" onclick="setBrokerIntroMode('two_people')">Connect Two People (A ↔ B)</button>
+                <button type="button" id="wiModeSelfBtn" class="warm-intro-mode-btn" onclick="setBrokerIntroMode('self_to_external')">Intro Myself to External CEO</button>
+            </div>
+
+            <div id="wiPartyABox" class="warm-intro-party-box">
+                <div class="warm-intro-party-head">
+                    <strong style="font-size:0.82em; color:var(--accent-gold); text-transform:uppercase; letter-spacing:0.6px;">Party A (Member or Contact)</strong>
+                    <select id="wiPickConnA" onchange="fillWarmIntroPartyFromConn('A', this)" style="width:auto; padding:5px 10px; font-size:0.78em; border-radius:8px; margin:0;">
+                        <option value="">Pick from My Connections...</option>
+                    </select>
+                </div>
+                <div class="profile-grid" style="gap:10px;">
+                    <input type="text" id="wiAName" placeholder="Full Name *" style="padding:10px 12px; font-size:0.88em;">
+                    <input type="text" id="wiATitle" placeholder="Title (e.g. CEO, Partner)" style="padding:10px 12px; font-size:0.88em;">
+                    <input type="text" id="wiACompany" placeholder="Company Name" style="padding:10px 12px; font-size:0.88em;">
+                    <input type="email" id="wiAEmail" placeholder="Email (optional for WhatsApp)" style="padding:10px 12px; font-size:0.88em;">
+                </div>
+            </div>
+
+            <div class="warm-intro-party-box">
+                <div class="warm-intro-party-head">
+                    <strong style="font-size:0.82em; color:var(--brand-azure); text-transform:uppercase; letter-spacing:0.6px;" id="wiPartyBLabel">Party B (Member or External CEO)</strong>
+                    <select id="wiPickConnB" onchange="fillWarmIntroPartyFromConn('B', this)" style="width:auto; padding:5px 10px; font-size:0.78em; border-radius:8px; margin:0;">
+                        <option value="">Pick from My Connections...</option>
+                    </select>
+                </div>
+                <div class="profile-grid" style="gap:10px;">
+                    <input type="text" id="wiBName" placeholder="Full Name *" style="padding:10px 12px; font-size:0.88em;">
+                    <input type="text" id="wiBTitle" placeholder="Title (e.g. Managing Director)" style="padding:10px 12px; font-size:0.88em;">
+                    <input type="text" id="wiBCompany" placeholder="Company Name" style="padding:10px 12px; font-size:0.88em;">
+                    <input type="email" id="wiBEmail" placeholder="Email (optional for WhatsApp)" style="padding:10px 12px; font-size:0.88em;">
+                </div>
+            </div>
+
+            <div class="input-group" style="margin-bottom:14px;">
+                <label>Why You Two Should Meet (2-Line Context Note) <span style="color:#EF4444;">*</span></label>
+                <textarea id="wiContextNote" rows="3" maxlength="600" placeholder="e.g. Sarah is expanding her fintech into Singapore and David leads regional bank partnerships — great synergy for Q1."></textarea>
+            </div>
+
+            <div id="wiFormError" class="error-msg"></div>
+            <button type="button" id="btnCreateWarmIntro" class="btn-primary" onclick="submitBrokerWarmIntro()">Generate Magic Intro Links (+15 Pts)</button>
+        </div>
+
+        <div id="brokerIntroResultView" style="display:none;">
+            <div style="background:rgba(16,185,129,0.12); border:1px solid #10B981; border-radius:10px; padding:12px 14px; margin-bottom:14px; color:#10B981; font-size:0.86em; font-weight:600;">
+                ✓ Magic Intro Links created! Send each leader their private link below.
+            </div>
+            <div id="wiLinkABox" class="warm-intro-party-box">
+                <div style="font-size:0.78em; font-weight:700; color:var(--accent-gold); text-transform:uppercase; margin-bottom:6px;" id="wiLinkALabel">Link for Party A</div>
+                <input type="text" id="wiLinkAInput" readonly class="readonly-field" style="font-size:0.8em; padding:9px 11px; margin-bottom:8px;" onclick="this.select()">
+                <div style="display:flex; gap:8px;">
+                    <button type="button" class="btn-primary" style="flex:1; padding:8px 12px; font-size:0.82em;" onclick="copyWarmIntroLink('A')">Copy Link A</button>
+                    <button type="button" class="btn-outline" style="flex:1; padding:8px 12px; font-size:0.82em; border-color:#25D366; color:#25D366;" onclick="shareWarmIntroWhatsapp('A')">WhatsApp A</button>
+                </div>
+            </div>
+            <div id="wiLinkBBox" class="warm-intro-party-box">
+                <div style="font-size:0.78em; font-weight:700; color:var(--brand-azure); text-transform:uppercase; margin-bottom:6px;" id="wiLinkBLabel">Link for Party B</div>
+                <input type="text" id="wiLinkBInput" readonly class="readonly-field" style="font-size:0.8em; padding:9px 11px; margin-bottom:8px;" onclick="this.select()">
+                <div style="display:flex; gap:8px;">
+                    <button type="button" class="btn-primary" style="flex:1; padding:8px 12px; font-size:0.82em;" onclick="copyWarmIntroLink('B')">Copy Link B</button>
+                    <button type="button" class="btn-outline" style="flex:1; padding:8px 12px; font-size:0.82em; border-color:#25D366; color:#25D366;" onclick="shareWarmIntroWhatsapp('B')">WhatsApp B</button>
+                </div>
+            </div>
+            <div id="wiShareFeedback" style="font-size:0.82em; color:#10B981; font-weight:600; min-height:18px; text-align:center; margin-bottom:8px;"></div>
+            <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-outline" style="flex:1; padding:9px;" onclick="resetBrokerIntroModal()">Create Another</button>
+                <button type="button" class="btn-outline" style="flex:1; padding:9px; color:var(--secondary-slate);" onclick="closeModal('brokerIntroModal')">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PUBLIC DOUBLE OPT-IN VELVET ROPE WARM INTRO CARD MODAL -->
+<div id="warmIntroLandingModal" class="modal-overlay" style="align-items:flex-start; padding-top:4vh; overflow-y:auto; z-index:9999999;" onclick="if(event.target === this) closeModal('warmIntroLandingModal')">
+    <div class="modal-content" style="max-width:520px; width:94%; text-align:center; padding:28px 22px; max-height:90vh; overflow-y:auto;">
+        <button type="button" onclick="closeModal('warmIntroLandingModal')" title="Close" style="position:absolute; top:12px; right:12px; z-index:50; width:34px; height:34px; border-radius:50%; background:rgba(7, 11, 20, 0.85); color:#FFFFFF; border:1px solid rgba(255, 255, 255, 0.45); display:flex; align-items:center; justify-content:center; font-size:1.35em; font-weight:700; line-height:1; cursor:pointer;">×</button>
+        <div style="font-size:0.72em; font-weight:700; text-transform:uppercase; letter-spacing:1.8px; color:var(--accent-gold); margin-bottom:6px;">ASIA CEO COMMUNITY · DOUBLE OPT-IN INTRO</div>
+        <div id="wiLandingBody">
+            <div class="loader" style="display:block;">Decrypting Warm Introduction...</div>
+        </div>
+    </div>
+</div>
+
 <!-- EDIT EXECUTIVE PROFILE MODAL -->
 <div id="editProfileModal" class="modal-overlay" style="align-items:flex-start; padding-top:4vh; z-index:999999; overflow-y:auto;">
     <div class="modal-content" style="max-width:660px; width:94%; max-height:90vh; overflow-y:auto; padding:28px;">
@@ -5140,6 +5290,9 @@ window.addEventListener('message', function(event) {
         if (event.data.actionParam === 'claim' || event.data.claim) {
             if (!loggedInUser && typeof showClaimView === 'function') showClaimView();
         }
+        if (event.data.intro && typeof openWarmIntroLanding === 'function') {
+            openWarmIntroLanding(event.data.intro, event.data.introSide || event.data.side || '');
+        }
         
         // 🔥 NEW: Catch the O2O Partner Verification ID from the Wix Parent Window
         if (event.data.verifyID) {
@@ -5244,6 +5397,11 @@ function initializePortal() {
         }
         if ((_urlP.get('action') === 'claim' || _urlP.get('claim') === '1') && !localStorage.getItem('asiaCeoToken')) {
             setTimeout(() => { if (!loggedInUser && typeof showClaimView === 'function') showClaimView(); }, 150);
+        }
+        const _introP = _urlP.get('intro');
+        if (_introP) {
+            const _introSide = _urlP.get('side') || '';
+            setTimeout(() => { if (typeof openWarmIntroLanding === 'function') openWarmIntroLanding(_introP, _introSide); }, 350);
         }
     } catch(e) {}
 
@@ -9105,6 +9263,7 @@ function handlePulsePollVote(postId, optionId) {
 }
 
 function loadMyNetwork() {
+    if (typeof loadMyWarmIntros === 'function') loadMyWarmIntros();
     const loader = document.getElementById('networkLoading');
     const content = document.getElementById('networkContent');
     if (loader) loader.style.display = 'block';
@@ -11727,6 +11886,360 @@ Looking forward to meaningful collaborations and cross-border opportunities ahea
         }
         if (msg) msg.innerText = 'Caption ready below — tap and copy to paste on LinkedIn.';
     });
+}
+
+
+
+// ==========================================
+// RELEASE 2: DOUBLE OPT-IN WARM INTRO MAGIC LINKS (CLIENT)
+// ==========================================
+var brokerIntroMode = 'two_people';
+var lastCreatedWarmIntro = null;
+var activeLandingWarmIntro = null;
+var activeLandingSide = '';
+var brokerConnectionsList = [];
+
+function openBrokerIntroModal() {
+    resetBrokerIntroModal();
+    openModal('brokerIntroModal');
+    // Populate connection quick-pickers
+    if (loggedInUser) {
+        google.script.run.withSuccessHandler(res => {
+            brokerConnectionsList = (res && Array.isArray(res.connections)) ? res.connections : [];
+            ['wiPickConnA', 'wiPickConnB'].forEach(selId => {
+                const sel = document.getElementById(selId);
+                if (!sel) return;
+                sel.innerHTML = '<option value="">Pick from My Connections...</option>';
+                brokerConnectionsList.forEach((c, idx) => {
+                    const opt = document.createElement('option');
+                    opt.value = String(idx);
+                    opt.textContent = `${c.name || 'Executive'}${c.company ? ' (' + c.company + ')' : ''}`;
+                    sel.appendChild(opt);
+                });
+            });
+        }).getMyNetworkData(loggedInUser);
+    }
+}
+
+function resetBrokerIntroModal() {
+    document.getElementById('brokerIntroFormView').style.display = 'block';
+    document.getElementById('brokerIntroResultView').style.display = 'none';
+    const err = document.getElementById('wiFormError');
+    if (err) { err.style.display = 'none'; err.innerText = ''; }
+    ['wiAName','wiATitle','wiACompany','wiAEmail','wiBName','wiBTitle','wiBCompany','wiBEmail','wiContextNote'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+    });
+    setBrokerIntroMode('two_people');
+}
+
+function setBrokerIntroMode(mode) {
+    brokerIntroMode = mode;
+    const btnTwo = document.getElementById('wiModeTwoBtn');
+    const btnSelf = document.getElementById('wiModeSelfBtn');
+    const boxA = document.getElementById('wiPartyABox');
+    const lblB = document.getElementById('wiPartyBLabel');
+    if (btnTwo) btnTwo.classList.toggle('active', mode === 'two_people');
+    if (btnSelf) btnSelf.classList.toggle('active', mode === 'self_to_external');
+    if (boxA) boxA.style.display = (mode === 'two_people') ? 'block' : 'none';
+    if (lblB) lblB.innerText = (mode === 'two_people') ? 'Party B (Member or External CEO)' : 'External CEO / Contact to Connect With';
+}
+
+function fillWarmIntroPartyFromConn(side, selEl) {
+    const idx = parseInt(selEl.value, 10);
+    if (isNaN(idx) || !brokerConnectionsList[idx]) return;
+    const c = brokerConnectionsList[idx];
+    const p = side === 'A' ? 'wiA' : 'wiB';
+    const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+    setV(p + 'Name', c.name);
+    setV(p + 'Title', c.title);
+    setV(p + 'Company', c.company);
+    setV(p + 'Email', c.email);
+}
+
+function submitBrokerWarmIntro() {
+    const err = document.getElementById('wiFormError');
+    if (err) err.style.display = 'none';
+    const payload = {
+        mode: brokerIntroMode,
+        personAName: (document.getElementById('wiAName').value || '').trim(),
+        personATitle: (document.getElementById('wiATitle').value || '').trim(),
+        personACompany: (document.getElementById('wiACompany').value || '').trim(),
+        personAEmail: (document.getElementById('wiAEmail').value || '').trim(),
+        personBName: (document.getElementById('wiBName').value || '').trim(),
+        personBTitle: (document.getElementById('wiBTitle').value || '').trim(),
+        personBCompany: (document.getElementById('wiBCompany').value || '').trim(),
+        personBEmail: (document.getElementById('wiBEmail').value || '').trim(),
+        contextNote: (document.getElementById('wiContextNote').value || '').trim()
+    };
+
+    if (brokerIntroMode === 'two_people' && !payload.personAName) {
+        err.innerText = 'Please enter Party A\'s name.'; err.style.display = 'block'; return;
+    }
+    if (!payload.personBName) {
+        err.innerText = 'Please enter the recipient\'s name.'; err.style.display = 'block'; return;
+    }
+    if (payload.contextNote.length < 5) {
+        err.innerText = 'Please write a short 1-2 line context note explaining why they should connect.'; err.style.display = 'block'; return;
+    }
+
+    const btn = document.getElementById('btnCreateWarmIntro');
+    btn.disabled = true; btn.innerText = 'Generating Magic Links...';
+
+    google.script.run.withSuccessHandler(res => {
+        btn.disabled = false; btn.innerText = 'Generate Magic Intro Links (+15 Pts)';
+        if (!res || !res.success) {
+            err.innerText = (res && res.error) || 'Failed to create Warm Intro link.';
+            err.style.display = 'block';
+            return;
+        }
+        lastCreatedWarmIntro = res;
+        document.getElementById('brokerIntroFormView').style.display = 'none';
+        document.getElementById('brokerIntroResultView').style.display = 'block';
+        document.getElementById('wiShareFeedback').innerText = '';
+
+        const boxA = document.getElementById('wiLinkABox');
+        if (brokerIntroMode === 'self_to_external') {
+            boxA.style.display = 'none';
+        } else {
+            boxA.style.display = 'block';
+            document.getElementById('wiLinkALabel').innerText = 'Magic Link for ' + (res.intro.personA.name || 'Party A');
+            document.getElementById('wiLinkAInput').value = res.linkA;
+        }
+        document.getElementById('wiLinkBLabel').innerText = 'Magic Link for ' + (res.intro.personB.name || 'Party B');
+        document.getElementById('wiLinkBInput').value = res.linkB;
+        if (typeof loadMyWarmIntros === 'function') loadMyWarmIntros();
+    }).withFailureHandler(e => {
+        btn.disabled = false; btn.innerText = 'Generate Magic Intro Links (+15 Pts)';
+        err.innerText = 'System Error: ' + (e ? e.message : 'Unknown error');
+        err.style.display = 'block';
+    }).createWarmIntroLink(payload, loggedInUser, activeSessionToken);
+}
+
+function copyWarmIntroLink(side) {
+    if (!lastCreatedWarmIntro) return;
+    const url = side === 'A' ? lastCreatedWarmIntro.linkA : lastCreatedWarmIntro.linkB;
+    const fb = document.getElementById('wiShareFeedback');
+    safeCopyText(url, () => {
+        if (fb) fb.innerText = `Magic Link for Party ${side} copied to clipboard!`;
+    }, () => {
+        window.prompt('Copy Magic Intro Link:', url);
+    });
+}
+
+function shareWarmIntroWhatsapp(side) {
+    if (!lastCreatedWarmIntro || !lastCreatedWarmIntro.intro) return;
+    const url = side === 'A' ? lastCreatedWarmIntro.linkA : lastCreatedWarmIntro.linkB;
+    const recipient = side === 'A' ? lastCreatedWarmIntro.intro.personA.name : lastCreatedWarmIntro.intro.personB.name;
+    const counterpart = side === 'A' ? lastCreatedWarmIntro.intro.personB : lastCreatedWarmIntro.intro.personA;
+    const msg = `Hi ${recipient}, I'd love to introduce you to ${counterpart.name} (${counterpart.title} @ ${counterpart.company}) via ASIA CEO COMMUNITY.\n\nContext: "${lastCreatedWarmIntro.intro.contextNote}"\n\nTap to review & opt in privately: ${url}`;
+    window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function loadMyWarmIntros() {
+    const listEl = document.getElementById('netWarmIntroList');
+    const countEl = document.getElementById('netWarmIntroCount');
+    if (!listEl || !loggedInUser) return;
+
+    google.script.run.withSuccessHandler(res => {
+        const intros = (res && res.success && Array.isArray(res.intros)) ? res.intros : [];
+        if (countEl) countEl.innerText = intros.length;
+        if (intros.length === 0) {
+            listEl.innerHTML = '<div class="empty-state" style="padding:24px;">No Magic Intros brokered yet. Tap <strong>Broker Warm Intro</strong> above to connect two leaders in 30 seconds.</div>';
+            return;
+        }
+        listEl.innerHTML = '';
+        intros.forEach(item => {
+            const stLow = (item.status || 'Pending').toLowerCase();
+            const badgeCls = stLow === 'connected' ? 'accepted' : (stLow === 'declined' ? 'declined' : 'pending');
+            const card = document.createElement('div');
+            card.className = 'network-invite-card';
+            card.style.borderLeftColor = stLow === 'connected' ? '#10B981' : 'var(--brand-azure)';
+            card.innerHTML = `
+                <div style="flex:1; min-width:220px;">
+                    <div style="font-weight:700; color:var(--text-light); font-size:0.95em; margin-bottom:4px;">
+                        ${escapeHTML(item.personAName)} <span style="color:var(--accent-gold);">↔</span> ${escapeHTML(item.personBName)}
+                        <span class="warm-intro-status-pill ${badgeCls}" style="margin:0 0 0 8px;">${escapeHTML(item.status)}</span>
+                    </div>
+                    <div style="font-size:0.8em; color:var(--secondary-slate); margin-bottom:6px;">
+                        ${escapeHTML(item.personAName)}: <strong>${escapeHTML(item.personAStatus)}</strong> • ${escapeHTML(item.personBName)}: <strong>${escapeHTML(item.personBStatus)}</strong> • ${escapeHTML(item.date)}
+                    </div>
+                    <div style="font-size:0.82em; color:var(--secondary-slate); font-style:italic;">"${escapeHTML(item.contextNote)}"</div>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn-outline" style="width:auto; padding:7px 12px; font-size:0.8em;" onclick="safeCopyText('${escapeHTML(item.linkA)}', () => alert('Link for ${escapeHTML(item.personAName)} copied!'))">Copy Link A</button>
+                    <button type="button" class="btn-outline" style="width:auto; padding:7px 12px; font-size:0.8em; border-color:var(--brand-azure); color:var(--brand-azure);" onclick="safeCopyText('${escapeHTML(item.linkB)}', () => alert('Link for ${escapeHTML(item.personBName)} copied!'))">Copy Link B</button>
+                </div>`;
+            listEl.appendChild(card);
+        });
+    }).getMyWarmIntroLinks(loggedInUser, activeSessionToken);
+}
+
+function openWarmIntroLanding(token, side) {
+    activeLandingSide = (side || '').toUpperCase();
+    const body = document.getElementById('wiLandingBody');
+    if (body) body.innerHTML = '<div class="loader" style="display:block;">Decrypting Warm Introduction...</div>';
+    openModal('warmIntroLandingModal');
+
+    google.script.run.withSuccessHandler(res => {
+        if (!res || !res.success || !res.intro) {
+            body.innerHTML = `<div class="error-msg" style="display:block; margin-top:14px;">${escapeHTML((res && res.error) || 'Warm Intro link not found or expired.')}</div><button type="button" class="btn-outline" style="margin-top:12px;" onclick="closeModal('warmIntroLandingModal')">Close</button>`;
+            return;
+        }
+        activeLandingWarmIntro = res.intro;
+        if (!activeLandingSide && res.intro.side) activeLandingSide = res.intro.side;
+        renderWarmIntroLandingCard(res.intro, null, null);
+    }).withFailureHandler(err => {
+        body.innerHTML = `<div class="error-msg" style="display:block; margin-top:14px;">Unable to load Warm Intro: ${escapeHTML(err ? err.message : 'Unknown error')}</div>`;
+    }).getWarmIntroByToken(token, activeLandingSide);
+}
+
+function selectWarmIntroLandingSide(side) {
+    activeLandingSide = side;
+    if (activeLandingWarmIntro) renderWarmIntroLandingCard(activeLandingWarmIntro, null, null);
+}
+
+function renderWarmIntroLandingCard(intro, respondedIsMember, prefillData) {
+    const body = document.getElementById('wiLandingBody');
+    if (!body) return;
+
+    const pillCls = s => (s === 'Accepted' ? 'accepted' : (s === 'Declined' ? 'declined' : 'pending'));
+    const side = activeLandingSide;
+    const myParty = side === 'A' ? intro.personA : (side === 'B' ? intro.personB : null);
+    const otherParty = side === 'A' ? intro.personB : (side === 'B' ? intro.personA : null);
+
+    let actionAreaHtml = '';
+    if (intro.bothAccepted) {
+        const unlockedEmail = otherParty ? otherParty.email : (intro.personA.email || intro.personB.email);
+        const counterpartName = otherParty ? otherParty.name : (intro.personA.name + ' & ' + intro.personB.name);
+        const chatBtn = (loggedInUser && otherParty && otherParty.email)
+            ? `<button type="button" class="btn-primary" style="margin-top:10px;" onclick="closeModal('warmIntroLandingModal'); switchTab('messages'); openChat('${escape(otherParty.email)}', '${escape(otherParty.name)}');">Message ${escapeHTML(otherParty.name)} in Secure Inbox</button>`
+            : '';
+        actionAreaHtml = `
+            <div style="background:rgba(16,185,129,0.12); border:1px solid #10B981; border-radius:12px; padding:14px; margin-top:14px;">
+                <div style="color:#10B981; font-weight:700; font-size:0.95em; margin-bottom:6px;">✓ Double Opt-In Complete — Intro Unlocked!</div>
+                <div style="font-size:0.86em; color:var(--text-light);">
+                    ${otherParty ? `<strong>${escapeHTML(otherParty.name)}</strong> (${escapeHTML(otherParty.title)} @ ${escapeHTML(otherParty.company)})` : escapeHTML(counterpartName)}
+                    ${unlockedEmail ? `<br><a href="mailto:${escapeHTML(unlockedEmail)}" class="link-text">${escapeHTML(unlockedEmail)}</a>` : ''}
+                </div>
+                ${chatBtn}
+            </div>`;
+    } else if (intro.status === 'Declined') {
+        actionAreaHtml = `<div style="background:rgba(239,68,68,0.1); border:1px solid #EF4444; border-radius:10px; padding:12px; margin-top:14px; color:#FCA5A5; font-size:0.86em;">This introduction was declined. No contact details were shared.</div>`;
+    } else if (!side) {
+        actionAreaHtml = `
+            <p style="font-size:0.85em; color:var(--secondary-slate); margin:14px 0 10px 0;">Confirm who you are to respond privately:</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn-primary" style="flex:1;" onclick="selectWarmIntroLandingSide('A')">I am ${escapeHTML(intro.personA.name)}</button>
+                <button type="button" class="btn-primary" style="flex:1;" onclick="selectWarmIntroLandingSide('B')">I am ${escapeHTML(intro.personB.name)}</button>
+            </div>`;
+    } else if (myParty && myParty.status === 'Accepted') {
+        actionAreaHtml = `
+            <div style="background:rgba(64,144,240,0.12); border:1px solid var(--brand-azure); border-radius:10px; padding:13px; margin-top:14px; font-size:0.86em; color:var(--text-light);">
+                <strong>✓ You have opted in!</strong><br>
+                <span style="color:var(--secondary-slate);">Waiting for ${escapeHTML(otherParty ? otherParty.name : 'the other leader')} to accept. We'll email you the moment contact details unlock.</span>
+            </div>`;
+    } else {
+        actionAreaHtml = `
+            <div style="margin-top:14px; text-align:left;">
+                <label style="font-size:0.76em; color:var(--secondary-slate); text-transform:uppercase; font-weight:600; display:block; margin-bottom:6px;">Your Business Email (to receive unlocked contact details)</label>
+                <input type="email" id="wiLandingEmailInput" value="${escapeHTML(loggedInUser || '')}" placeholder="you@company.com" style="padding:11px 13px; font-size:0.9em; margin-bottom:12px;">
+                <div style="display:flex; gap:10px;">
+                    <button type="button" id="btnWiAccept" class="btn-primary" style="flex:2; background:#10B981;" onclick="submitWarmIntroDecision('accept')">✓ Accept Intro</button>
+                    <button type="button" id="btnWiDecline" class="btn-outline" style="flex:1; color:#EF4444; border-color:rgba(239,68,68,0.45);" onclick="submitWarmIntroDecision('decline')">Decline</button>
+                </div>
+            </div>`;
+    }
+
+    // Viral Growth Fast-Track CTA for non-members
+    let fastTrackHtml = '';
+    if (!loggedInUser && (respondedIsMember === false || (myParty && !myParty.isMember && myParty.status === 'Accepted'))) {
+        const safePrefill = escape(JSON.stringify(prefillData || {
+            firstName: (myParty && myParty.name ? myParty.name.split(' ')[0] : ''),
+            lastName: (myParty && myParty.name ? myParty.name.split(' ').slice(1).join(' ') : ''),
+            title: myParty ? myParty.title : '',
+            company: myParty ? myParty.company : '',
+            email: '',
+            referredBy: intro.introducerRefCode || ''
+        }));
+        fastTrackHtml = `
+            <div style="margin-top:16px; padding:16px; border-radius:12px; background:linear-gradient(135deg, rgba(212,175,55,0.14), rgba(64,144,240,0.08)); border:1px solid rgba(212,175,55,0.45);">
+                <div style="font-weight:700; color:var(--accent-gold); font-size:0.92em; margin-bottom:5px;">VIP Fast-Track Invitation</div>
+                <p style="font-size:0.82em; color:var(--secondary-slate); margin:0 0 12px 0; line-height:1.45;">Since <strong>${escapeHTML(intro.introducerName)}</strong> vouched for you, your ASIA CEO COMMUNITY application is pre-filled and complimentary upon approval.</p>
+                <button type="button" class="btn-primary" onclick="fastTrackWarmIntroSignup('${safePrefill}')">Activate Complimentary Member Access →</button>
+            </div>`;
+    }
+
+    body.innerHTML = `
+        <h3 style="margin:4px 0 4px 0; color:var(--text-light); border:none;">Warm Intro via ${escapeHTML(intro.introducerName)}</h3>
+        <p style="margin:0 0 14px 0; font-size:0.82em; color:var(--secondary-slate);">${escapeHTML(intro.introducerTitle)} · ${escapeHTML(intro.introducerCompany)}</p>
+
+        <div class="warm-intro-vs-grid">
+            <div class="warm-intro-person-card ${intro.personA.status === 'Accepted' ? 'accepted' : ''}">
+                <div style="font-weight:700; color:var(--text-light); font-size:0.92em;">${escapeHTML(intro.personA.name)}</div>
+                <div style="font-size:0.78em; color:var(--secondary-slate); margin-top:2px;">${escapeHTML(intro.personA.title)}</div>
+                <div style="font-size:0.76em; color:var(--accent-gold);">${escapeHTML(intro.personA.company)}</div>
+                <span class="warm-intro-status-pill ${pillCls(intro.personA.status)}">${escapeHTML(intro.personA.status)}</span>
+            </div>
+            <div class="warm-intro-vs-arrow" style="font-size:1.3em; color:var(--accent-gold); font-weight:700;">↔</div>
+            <div class="warm-intro-person-card ${intro.personB.status === 'Accepted' ? 'accepted' : ''}">
+                <div style="font-weight:700; color:var(--text-light); font-size:0.92em;">${escapeHTML(intro.personB.name)}</div>
+                <div style="font-size:0.78em; color:var(--secondary-slate); margin-top:2px;">${escapeHTML(intro.personB.title)}</div>
+                <div style="font-size:0.76em; color:var(--brand-azure);">${escapeHTML(intro.personB.company)}</div>
+                <span class="warm-intro-status-pill ${pillCls(intro.personB.status)}">${escapeHTML(intro.personB.status)}</span>
+            </div>
+        </div>
+
+        <div class="warm-intro-note-box">"${escapeHTML(intro.contextNote)}"</div>
+        <div style="font-size:0.76em; color:var(--secondary-slate);">🔒 Double Opt-In Protected: Contact details unlock only after both leaders accept.</div>
+
+        ${actionAreaHtml}
+        ${fastTrackHtml}
+        <button type="button" class="btn-outline" style="margin-top:14px; padding:9px 16px; font-size:0.84em; color:var(--secondary-slate);" onclick="closeModal('warmIntroLandingModal')">Close</button>
+    `;
+}
+
+function submitWarmIntroDecision(decision) {
+    if (!activeLandingWarmIntro || !activeLandingSide) return;
+    const emailInp = document.getElementById('wiLandingEmailInput');
+    const suppliedEmail = emailInp ? emailInp.value.trim() : (loggedInUser || '');
+    const btnAcc = document.getElementById('btnWiAccept');
+    const btnDec = document.getElementById('btnWiDecline');
+    if (btnAcc) { btnAcc.disabled = true; btnAcc.innerText = decision === 'accept' ? 'Confirming...' : 'Please wait...'; }
+    if (btnDec) btnDec.disabled = true;
+
+    google.script.run.withSuccessHandler(res => {
+        if (!res || !res.success) {
+            alert((res && res.error) || 'Could not record your response.');
+            if (btnAcc) { btnAcc.disabled = false; btnAcc.innerText = '✓ Accept Intro'; }
+            if (btnDec) btnDec.disabled = false;
+            return;
+        }
+        activeLandingWarmIntro = res.intro;
+        renderWarmIntroLandingCard(res.intro, res.isMember, res.prefill);
+    }).withFailureHandler(err => {
+        alert('System Error: ' + (err ? err.message : 'Unknown error'));
+        if (btnAcc) { btnAcc.disabled = false; btnAcc.innerText = '✓ Accept Intro'; }
+        if (btnDec) btnDec.disabled = false;
+    }).respondWarmIntroLink(activeLandingWarmIntro.token, activeLandingSide, decision, { email: suppliedEmail });
+}
+
+function fastTrackWarmIntroSignup(encodedPrefill) {
+    let p = {};
+    try { p = JSON.parse(unescape(encodedPrefill)); } catch (e) {}
+    closeModal('warmIntroLandingModal');
+    if (p.referredBy) {
+        trackedReferrerEmail = p.referredBy;
+        if (typeof showNominationBannerIfReferred === 'function') showNominationBannerIfReferred();
+    }
+    showRegisterView();
+    if (typeof goToRegStep === 'function') goToRegStep(1);
+    const setV = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
+    setV('regFirstName', p.firstName);
+    setV('regLastName', p.lastName);
+    setV('regCompany', p.company);
+    setV('regTitle', p.title);
+    setV('regEmail', p.email);
 }
 
 </script>
