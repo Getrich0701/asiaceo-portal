@@ -8451,7 +8451,7 @@ function renderPulseRailMatches(recs) {
                     <span class="pulse-rail-name">${escapeHTML(fullName)}</span>
                     <span class="pulse-match-pill">${escapeHTML(pct)}</span>
                 </div>
-                <div class="pulse-rail-sub">${escapeHTML(item.title || 'Executive')}${item.company ? ' @ <span class="company-link" onclick="event.stopPropagation(); openCompanyPage('' + escape(item.company) + '')" title="View Company Page">' + escapeHTML(item.company) + '</span>' : ''}</div>
+                <div class="pulse-rail-sub">${escapeHTML(item.title || 'Executive')}${item.company ? ` @ <span class="company-link" onclick="event.stopPropagation(); openCompanyPage('${escape(item.company)}')" title="View Company Page">${escapeHTML(item.company)}</span>` : ''}</div>
                 <div class="pulse-rail-reason">${escapeHTML(reason)}</div>
             </div>
         `;
