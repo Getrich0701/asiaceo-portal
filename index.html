@@ -4742,7 +4742,7 @@ input:focus, select:focus, textarea:focus {
     <div class="modal-content" style="max-width:560px; width:94%; text-align:left; padding:26px 22px; max-height:90vh; overflow-y:auto;">
         <button type="button" onclick="closeModal('brokerIntroModal')" title="Close" style="position:absolute; top:12px; right:12px; z-index:50; width:34px; height:34px; border-radius:50%; background:rgba(7, 11, 20, 0.85); color:#FFFFFF; border:1px solid rgba(255, 255, 255, 0.45); display:flex; align-items:center; justify-content:center; font-size:1.35em; font-weight:700; line-height:1; cursor:pointer;">×</button>
         <h3 style="color:var(--text-light); margin:0 0 6px 0; border:none;">Broker a Warm Intro</h3>
-        <p style="font-size:0.84em; color:var(--secondary-slate); margin:0 0 16px 0; line-height:1.45;">Generate a Double Opt-In Magic Link in 30 seconds. Contact details stay private until both leaders accept. Non-members get fast-tracked and earn you <strong style="color:var(--accent-gold);">+2 Credits &amp; +50 Pts</strong> upon approval.</p>
+        <p style="font-size:0.84em; color:var(--secondary-slate); margin:0 0 16px 0; line-height:1.45;">Generate a Double Opt-In Magic Link in 30 seconds. Contact details stay private until both leaders accept. <strong style="color:var(--accent-gold);">Rewards:</strong> +15 Pts on link creation &amp; +25 Pts when both accept (+40 Pts total). Invited non-members also earn you <strong style="color:var(--accent-gold);">+2 Credits &amp; +50 Pts</strong> once approved by Admin.</p>
 
         <div id="brokerIntroFormView">
             <div class="warm-intro-mode-tabs">
@@ -4791,7 +4791,7 @@ input:focus, select:focus, textarea:focus {
 
         <div id="brokerIntroResultView" style="display:none;">
             <div style="background:rgba(16,185,129,0.12); border:1px solid #10B981; border-radius:10px; padding:12px 14px; margin-bottom:14px; color:#10B981; font-size:0.86em; font-weight:600;">
-                ✓ Magic Intro Links created! Send each leader their private link below.
+                ✓ Magic Intro Links created (+15 Pts)! Earn +25 more Pts when both accept (+40 Pts total), plus +2 Credits &amp; +50 Pts if an invited non-member joins and is approved.
             </div>
             <div id="wiLinkABox" class="warm-intro-party-box">
                 <div style="font-size:0.78em; font-weight:700; color:var(--accent-gold); text-transform:uppercase; margin-bottom:6px;" id="wiLinkALabel">Link for Party A</div>
@@ -11944,6 +11944,7 @@ var brokerIntroMode = 'two_people';
 var lastCreatedWarmIntro = null;
 var activeLandingWarmIntro = null;
 var activeLandingSide = '';
+var activeLandingPreview = false;
 var brokerConnectionsList = [];
 
 function openBrokerIntroModal() {
@@ -12098,10 +12099,16 @@ function loadMyWarmIntros() {
         listEl.innerHTML = '';
         intros.forEach(item => {
             const stLow = (item.status || 'Pending').toLowerCase();
-            const badgeCls = stLow === 'connected' ? 'accepted' : (stLow === 'declined' ? 'declined' : 'pending');
+            const isConnected = stLow === 'connected';
+            const badgeCls = isConnected ? 'accepted' : (stLow === 'declined' ? 'declined' : 'pending');
+            let displayDate = item.date || 'Recently';
+            if (item.createdAtISO) {
+                const parsedDt = new Date(item.createdAtISO);
+                if (!isNaN(parsedDt.getTime())) displayDate = parsedDt.toLocaleDateString();
+            }
             const card = document.createElement('div');
             card.className = 'network-invite-card';
-            card.style.borderLeftColor = stLow === 'connected' ? '#10B981' : 'var(--brand-azure)';
+            card.style.borderLeftColor = isConnected ? '#10B981' : 'var(--brand-azure)';
             card.innerHTML = `
                 <div style="flex:1; min-width:220px;">
                     <div style="font-weight:700; color:var(--text-light); font-size:0.95em; margin-bottom:4px;">
@@ -12109,21 +12116,46 @@ function loadMyWarmIntros() {
                         <span class="warm-intro-status-pill ${badgeCls}" style="margin:0 0 0 8px;">${escapeHTML(item.status)}</span>
                     </div>
                     <div style="font-size:0.8em; color:var(--secondary-slate); margin-bottom:6px;">
-                        ${escapeHTML(item.personAName)}: <strong>${escapeHTML(item.personAStatus)}</strong> • ${escapeHTML(item.personBName)}: <strong>${escapeHTML(item.personBStatus)}</strong> • ${escapeHTML(item.date)}
+                        ${escapeHTML(item.personAName)}: <strong>${escapeHTML(item.personAStatus)}</strong> • ${escapeHTML(item.personBName)}: <strong>${escapeHTML(item.personBStatus)}</strong> • ${escapeHTML(displayDate)}
                     </div>
                     <div style="font-size:0.82em; color:var(--secondary-slate); font-style:italic;">"${escapeHTML(item.contextNote)}"</div>
                 </div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                    <button type="button" class="btn-outline" style="width:auto; padding:7px 12px; font-size:0.8em;" onclick="safeCopyText('${escapeHTML(item.linkA)}', () => alert('Link for ${escapeHTML(item.personAName)} copied!'))">Copy Link A</button>
-                    <button type="button" class="btn-outline" style="width:auto; padding:7px 12px; font-size:0.8em; border-color:var(--brand-azure); color:var(--brand-azure);" onclick="safeCopyText('${escapeHTML(item.linkB)}', () => alert('Link for ${escapeHTML(item.personBName)} copied!'))">Copy Link B</button>
-                </div>`;
+                <div class="wi-row-actions" style="display:flex; gap:8px; flex-wrap:wrap;"></div>`;
+            const actionsDiv = card.querySelector('.wi-row-actions');
+            const viewBtn = document.createElement('button');
+            viewBtn.type = 'button';
+            viewBtn.className = isConnected ? 'btn-primary' : 'btn-outline';
+            viewBtn.style.cssText = isConnected
+                ? 'width:auto; padding:7px 12px; font-size:0.8em; background:#10B981 !important; color:#fff !important;'
+                : 'width:auto; padding:7px 12px; font-size:0.8em; border-color:var(--accent-gold); color:var(--accent-gold);';
+            viewBtn.textContent = isConnected ? 'View Unlocked Card' : 'View Card';
+            viewBtn.addEventListener('click', () => openWarmIntroLanding(item.token, '', true));
+
+            const copyABtn = document.createElement('button');
+            copyABtn.type = 'button';
+            copyABtn.className = 'btn-outline';
+            copyABtn.style.cssText = 'width:auto; padding:7px 12px; font-size:0.8em;';
+            copyABtn.textContent = 'Copy Link A';
+            copyABtn.addEventListener('click', () => safeCopyText(item.linkA, () => alert(`Link for ${item.personAName} copied!`)));
+
+            const copyBBtn = document.createElement('button');
+            copyBBtn.type = 'button';
+            copyBBtn.className = 'btn-outline';
+            copyBBtn.style.cssText = 'width:auto; padding:7px 12px; font-size:0.8em; border-color:var(--brand-azure); color:var(--brand-azure);';
+            copyBBtn.textContent = 'Copy Link B';
+            copyBBtn.addEventListener('click', () => safeCopyText(item.linkB, () => alert(`Link for ${item.personBName} copied!`)));
+
+            actionsDiv.appendChild(viewBtn);
+            actionsDiv.appendChild(copyABtn);
+            actionsDiv.appendChild(copyBBtn);
             listEl.appendChild(card);
         });
     }).getMyWarmIntroLinks(loggedInUser, activeSessionToken);
 }
 
-function openWarmIntroLanding(token, side) {
-    activeLandingSide = (side || '').toUpperCase();
+function openWarmIntroLanding(token, side, previewMode) {
+    activeLandingPreview = Boolean(previewMode);
+    activeLandingSide = activeLandingPreview ? '' : (side || '').toUpperCase();
     const body = document.getElementById('wiLandingBody');
     if (body) body.innerHTML = '<div class="loader" style="display:block;">Decrypting Warm Introduction...</div>';
     openModal('warmIntroLandingModal');
@@ -12134,11 +12166,11 @@ function openWarmIntroLanding(token, side) {
             return;
         }
         activeLandingWarmIntro = res.intro;
-        if (!activeLandingSide && res.intro.side) activeLandingSide = res.intro.side;
+        if (!activeLandingPreview && !activeLandingSide && res.intro.side) activeLandingSide = res.intro.side;
         renderWarmIntroLandingCard(res.intro, null, null);
     }).withFailureHandler(err => {
         body.innerHTML = `<div class="error-msg" style="display:block; margin-top:14px;">Unable to load Warm Intro: ${escapeHTML(err ? err.message : 'Unknown error')}</div>`;
-    }).getWarmIntroByToken(token, activeLandingSide);
+    }).getWarmIntroByToken(token, activeLandingSide, activeLandingPreview);
 }
 
 function selectWarmIntroLandingSide(side) {
@@ -12157,22 +12189,45 @@ function renderWarmIntroLandingCard(intro, respondedIsMember, prefillData) {
 
     let actionAreaHtml = '';
     if (intro.bothAccepted) {
-        const unlockedEmail = otherParty ? otherParty.email : (intro.personA.email || intro.personB.email);
-        const counterpartName = otherParty ? otherParty.name : (intro.personA.name + ' & ' + intro.personB.name);
-        const chatBtn = (loggedInUser && otherParty && otherParty.email)
-            ? `<button type="button" class="btn-primary" style="margin-top:10px;" onclick="closeModal('warmIntroLandingModal'); switchTab('messages'); openChat('${escape(otherParty.email)}', '${escape(otherParty.name)}');">Message ${escapeHTML(otherParty.name)} in Secure Inbox</button>`
-            : '';
+        const myEmailLow = (loggedInUser || '').toLowerCase().trim();
+        let unlockedDetailsHtml = '';
+        if (otherParty) {
+            const chatBtn = (loggedInUser && otherParty.email)
+                ? `<button type="button" class="btn-primary" style="margin-top:10px;" onclick="closeModal('warmIntroLandingModal'); switchTab('messages'); openChat('${escape(otherParty.email)}', '${escape(otherParty.name)}');">Message ${escapeHTML(otherParty.name)} in Secure Inbox</button>`
+                : '';
+            unlockedDetailsHtml = `
+                <div style="font-size:0.86em; color:var(--text-light);">
+                    <strong>${escapeHTML(otherParty.name)}</strong> (${escapeHTML(otherParty.title)} @ ${escapeHTML(otherParty.company)})
+                    ${otherParty.email ? `<br><a href="mailto:${escapeHTML(otherParty.email)}" class="link-text">${escapeHTML(otherParty.email)}</a>` : ''}
+                </div>
+                ${chatBtn}`;
+        } else {
+            const partyRow = (p) => {
+                const emailLink = p.email ? `<br><a href="mailto:${escapeHTML(p.email)}" class="link-text">${escapeHTML(p.email)}</a>` : '<br><span style="font-size:0.8em; color:var(--secondary-slate);">No email on file</span>';
+                const canChat = loggedInUser && p.email && p.email.toLowerCase().trim() !== myEmailLow;
+                const msgBtn = canChat
+                    ? `<div style="margin-top:6px;"><button type="button" class="btn-outline" style="width:auto; padding:5px 12px; font-size:0.78em;" onclick="closeModal('warmIntroLandingModal'); switchTab('messages'); openChat('${escape(p.email)}', '${escape(p.name)}');">Message ${escapeHTML(p.name)}</button></div>`
+                    : '';
+                return `<div style="padding:8px 0; border-top:1px solid rgba(16,185,129,0.22);"><strong>${escapeHTML(p.name)}</strong> (${escapeHTML(p.title)} @ ${escapeHTML(p.company)})${emailLink}${msgBtn}</div>`;
+            };
+            unlockedDetailsHtml = `<div style="font-size:0.85em; color:var(--text-light); text-align:left; margin-top:6px;">${partyRow(intro.personA)}${partyRow(intro.personB)}</div>`;
+        }
         actionAreaHtml = `
             <div style="background:rgba(16,185,129,0.12); border:1px solid #10B981; border-radius:12px; padding:14px; margin-top:14px;">
                 <div style="color:#10B981; font-weight:700; font-size:0.95em; margin-bottom:6px;">✓ Double Opt-In Complete — Intro Unlocked!</div>
-                <div style="font-size:0.86em; color:var(--text-light);">
-                    ${otherParty ? `<strong>${escapeHTML(otherParty.name)}</strong> (${escapeHTML(otherParty.title)} @ ${escapeHTML(otherParty.company)})` : escapeHTML(counterpartName)}
-                    ${unlockedEmail ? `<br><a href="mailto:${escapeHTML(unlockedEmail)}" class="link-text">${escapeHTML(unlockedEmail)}</a>` : ''}
-                </div>
-                ${chatBtn}
+                ${unlockedDetailsHtml}
             </div>`;
     } else if (intro.status === 'Declined') {
         actionAreaHtml = `<div style="background:rgba(239,68,68,0.1); border:1px solid #EF4444; border-radius:10px; padding:12px; margin-top:14px; color:#FCA5A5; font-size:0.86em;">This introduction was declined. No contact details were shared.</div>`;
+    } else if (activeLandingPreview) {
+        const waitingNames = [];
+        if (intro.personA.status !== 'Accepted') waitingNames.push(intro.personA.name);
+        if (intro.personB.status !== 'Accepted') waitingNames.push(intro.personB.name);
+        actionAreaHtml = `
+            <div style="background:rgba(64,144,240,0.10); border:1px solid var(--brand-azure); border-radius:10px; padding:13px; margin-top:14px; font-size:0.85em; color:var(--text-light);">
+                <strong>Preview Mode (Read-Only)</strong><br>
+                <span style="color:var(--secondary-slate);">Waiting for ${escapeHTML(waitingNames.join(' & ') || 'both leaders')} to opt in via their private Magic Links.</span>
+            </div>`;
     } else if (!side) {
         actionAreaHtml = `
             <p style="font-size:0.85em; color:var(--secondary-slate); margin:14px 0 10px 0;">Confirm who you are to respond privately:</p>
@@ -12238,7 +12293,9 @@ function renderWarmIntroLandingCard(intro, respondedIsMember, prefillData) {
         </div>
 
         <div class="warm-intro-note-box">"${escapeHTML(intro.contextNote)}"</div>
-        <div style="font-size:0.76em; color:var(--secondary-slate);">🔒 Double Opt-In Protected: Contact details unlock only after both leaders accept.</div>
+        ${intro.bothAccepted
+            ? `<div style="font-size:0.76em; color:#10B981;">✓ Double Opt-In Verified: Both leaders accepted and contact details are unlocked.</div>`
+            : (intro.status === 'Declined' ? '' : `<div style="font-size:0.76em; color:var(--secondary-slate);">🔒 Double Opt-In Protected: Contact details unlock only after both leaders accept.</div>`)}
 
         ${actionAreaHtml}
         ${fastTrackHtml}
@@ -12264,6 +12321,7 @@ function submitWarmIntroDecision(decision) {
         }
         activeLandingWarmIntro = res.intro;
         renderWarmIntroLandingCard(res.intro, res.isMember, res.prefill);
+        if (loggedInUser && typeof loadMyWarmIntros === 'function') loadMyWarmIntros();
     }).withFailureHandler(err => {
         alert('System Error: ' + (err ? err.message : 'Unknown error'));
         if (btnAcc) { btnAcc.disabled = false; btnAcc.innerText = '✓ Accept Intro'; }
