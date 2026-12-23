@@ -3234,9 +3234,12 @@ input:focus, select:focus, textarea:focus {
 
             <!-- Executive Poll Builder -->
             <div id="pulsePollBuilder" class="pulse-poll-builder">
-                <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                     <strong style="font-size:0.8em; color:var(--brand-azure); text-transform:uppercase; letter-spacing:0.8px;">Executive Poll Options (2–4)</strong>
-                    <button type="button" onclick="togglePulsePollBuilder(false)" style="background:none; border:none; color:#EF4444; font-size:0.8em; font-weight:700; cursor:pointer;">Remove Poll ×</button>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <button type="button" class="pulse-poll-share-btn" style="font-size:0.76em; padding:4px 10px;" onclick="previewDraftPollGraphic()">Preview Poll Graphic</button>
+                        <button type="button" onclick="togglePulsePollBuilder(false)" style="background:none; border:none; color:#EF4444; font-size:0.8em; font-weight:700; cursor:pointer;">Remove Poll ×</button>
+                    </div>
                 </div>
                 <input type="text" id="pulsePollOpt0" placeholder="Option 1 (e.g. ASEAN / Southeast Asia)" maxlength="80">
                 <input type="text" id="pulsePollOpt1" placeholder="Option 2 (e.g. Middle East / GCC)" maxlength="80">
@@ -6490,8 +6493,15 @@ function formatFilterLabel(raw) {
         .replace(/\bcto\b/gi, 'CTO')
         .replace(/\bcoo\b/gi, 'COO')
         .replace(/\bcio\b/gi, 'CIO')
+        .replace(/\besg\b/gi, 'ESG')
+        .replace(/\busd\b/gi, 'USD')
         .replace(/\bfoundee\b/gi, 'Founder')
         .replace(/\bpricipal\b/gi, 'Principal')
+        .replace(/\bbuisness\b/gi, 'Business')
+        .replace(/\bservcies\b/gi, 'Services')
+        .replace(/\bdriector\b/gi, 'Director')
+        .replace(/\bmanaging direct\b(?!or)/gi, 'Managing Director')
+        .replace(/\busds(\d+[mkb]?)\b/gi, (_, amt) => 'USD $' + amt.toUpperCase())
         .replace(/\s{2,}/g, ' ');
 }
 
@@ -6524,7 +6534,22 @@ function populateDropdowns(data) {
 
 
 
-  function populateDealDropdowns(data) { const dInd = document.getElementById('searchDealIndustry'), dGeo = document.getElementById('searchDealGeo'), dSize = document.getElementById('searchDealSize'); data.industries.forEach(i => dInd.appendChild(new Option(i,i))); data.geos.forEach(g => dGeo.appendChild(new Option(g,g))); data.sizes.forEach(s => dSize.appendChild(new Option(s,s))); }
+  function populateDealDropdowns(data) {
+    const dInd = document.getElementById('searchDealIndustry'), dGeo = document.getElementById('searchDealGeo'), dSize = document.getElementById('searchDealSize');
+    const addClean = (sel, arr) => {
+        const seen = new Set();
+        (arr || []).forEach(v => {
+            const label = formatFilterLabel(v);
+            const key = label.toLowerCase();
+            if (!label || seen.has(key)) return;
+            seen.add(key);
+            sel.appendChild(new Option(label, v));
+        });
+    };
+    addClean(dInd, data.industries);
+    addClean(dGeo, data.geos);
+    addClean(dSize, data.sizes);
+  }
 
 
 
@@ -6762,8 +6787,8 @@ function renderRichPublicProfileModal(item) {
             <div style="display:flex; gap:10px;">
                 ${isAlreadyConnected(item.email || (item.rawData ? item.rawData[7] : ''), fullName)
                 ? `<button class="btn-primary" style="flex:1; padding:12px; font-size:0.9em; background:#10B981 !important; color:#fff !important;" onclick="closeModal('profileModal'); openChat('${escape(item.email || (item.rawData ? item.rawData[7] : ''))}', '${escape(fullName)}')">✓ Connected · Message</button>`
-                : `<button class="btn-primary" style="flex:1; padding:12px; font-size:0.9em;" onclick="closeModal('profileModal'); requestConnection(0, this, '${safeRawArr}')">Request Connection (1 Credit)</button>`}
-                <button class="btn-outline" style="width:auto; padding:12px 16px; font-size:0.9em;" onclick="closeModal('profileModal'); openChat('${escape(item.email || '')}', '${escape(fullName)}')">Message</button>
+                : `<button class="btn-primary" style="flex:1; padding:12px; font-size:0.9em;" onclick="closeModal('profileModal'); requestConnection(0, this, '${safeRawArr}')">Request Connection (1 Credit)</button>
+                <button class="btn-outline" style="width:auto; padding:12px 16px; font-size:0.9em;" onclick="closeModal('profileModal'); openChat('${escape(item.email || '')}', '${escape(fullName)}')">Message</button>`}
             </div>
             ${calBtnHtml}
             <button type="button" class="btn-outline" style="width:100%; padding:10px; font-size:0.86em;" onclick="openShareToChatModal('PROFILE', '${escape(fullName)}', '${escape((item.title||'Executive') + ' · ' + (item.company||''))}', '${escape(item.email||'')}')">↗ Share Profile to Chat</button>
@@ -6804,7 +6829,7 @@ function showProfileModal(itemStr) {
         </div>
         <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border-color); border-radius:12px; padding:20px; margin-bottom:20px;">
             <p style="margin:0 0 5px 0; font-size:0.85em; color:var(--secondary-slate); text-transform:uppercase; letter-spacing: 1px;">Industry &amp; Expertise</p>
-            <p style="margin:0 0 15px 0; color:var(--text-light); font-weight:500;">${escapeHTML([cleanCardText(item.industry), cleanCardText(item.expertise)].filter(Boolean).join(' — ') || 'Executive')}</p>
+            <p style="margin:0 0 15px 0; color:var(--text-light); font-weight:500;">${escapeHTML([cleanCardText(item.industry), cleanCardText(item.expertise)].filter(Boolean).join(' — ') || 'Not specified')}</p>
             
             <p style="margin:0 0 5px 0; font-size:0.85em; color:var(--accent-gold); text-transform:uppercase; letter-spacing: 1px;">Company Size</p>
             <p style="margin:0 0 15px 0; color:var(--text-light); font-weight:500;">${escapeHTML(cSize || 'Not specified')}</p>
@@ -8426,7 +8451,7 @@ function renderPulseRailMatches(recs) {
                     <span class="pulse-rail-name">${escapeHTML(fullName)}</span>
                     <span class="pulse-match-pill">${escapeHTML(pct)}</span>
                 </div>
-                <div class="pulse-rail-sub">${escapeHTML(item.title || 'Executive')}${item.company ? ' @ ' + escapeHTML(item.company) : ''}</div>
+                <div class="pulse-rail-sub">${escapeHTML(item.title || 'Executive')}${item.company ? ' @ <span class="company-link" onclick="event.stopPropagation(); openCompanyPage('' + escape(item.company) + '')" title="View Company Page">' + escapeHTML(item.company) + '</span>' : ''}</div>
                 <div class="pulse-rail-reason">${escapeHTML(reason)}</div>
             </div>
         `;
@@ -9057,6 +9082,28 @@ function drawRoundedRectPath(ctx, x, y, w, h, r) {
     ctx.lineTo(x, y + rad);
     ctx.quadraticCurveTo(x, y, x + rad, y);
     ctx.closePath();
+}
+
+function previewDraftPollGraphic() {
+    const qText = ((document.getElementById('pulseInputText') && document.getElementById('pulseInputText').value) || '').trim() || 'What is your top expansion priority for 2027?';
+    const circleSel = document.getElementById('pulseCircleSelect');
+    const circleVal = circleSel ? circleSel.value : 'Global Feed';
+    const opts = [];
+    for (let i = 0; i < 4; i++) {
+        const el = document.getElementById('pulsePollOpt' + i);
+        const v = (el && el.value ? el.value : '').trim();
+        if (v) opts.push({ id: 'draft_' + i, text: v, votes: [] });
+    }
+    if (opts.length < 2) {
+        alert('Enter at least 2 poll options above to preview the graphic.');
+        return;
+    }
+    const draftPost = { id: '', text: qText, circle: circleVal, pollOptions: opts };
+    activePollGraphicPost = draftPost;
+    const msg = document.getElementById('pollGraphicMsg');
+    if (msg) msg.innerText = 'Live draft preview — publish your poll to collect executive votes.';
+    openModal('pollGraphicModal');
+    drawPollGraphicCanvas(draftPost);
 }
 
 function openPollGraphicModal(postId) {
