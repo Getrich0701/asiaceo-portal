@@ -10939,22 +10939,32 @@ function sendAiMessage() {
 if (res.isAgentAction && res.actionType === "TALENT_SCOUT") {
                 // Safely encode the candidates data so it can be passed to the button click
                 let safeDataStr = encodeURIComponent(JSON.stringify(res.candidates)).replace(/'/g, "%27");
-                
-                let actionHtml = `<div class="chat-bubble chat-received" style="max-width:95%; border-color:#10B981; width:100%;">
+                let _lang = (typeof window.getPortalLang === 'function') ? window.getPortalLang() : 'en';
+                let _tHead = _lang === 'zh-TW' ? '🤖 AI 人才搜尋助手運作中' : (_lang === 'zh-CN' ? '🤖 AI 人才搜索助手运行中' : '🤖 Talent Scout Agent Active');
+                let _tIntro = _lang === 'zh-TW'
+                    ? `已為您找到 ${res.candidates.length} 位高契合人選，並草擬專屬連結訊息：`
+                    : (_lang === 'zh-CN'
+                        ? `已为您找到 ${res.candidates.length} 位高契合人选，并起草专属连接消息：`
+                        : `I found ${res.candidates.length} strong matches. I've drafted a personalized outreach message for you:`);
+                let _tTop = _lang === 'zh-TW' ? '精選候選人：' : (_lang === 'zh-CN' ? '精选候选人：' : 'Top Candidates:');
+                let _tBtn = _lang === 'zh-TW'
+                    ? `🚀 一鍵發送給全部 (${res.candidates.length} 積分)`
+                    : (_lang === 'zh-CN'
+                        ? `🚀 一键发送给全部 (${res.candidates.length} 积分)`
+                        : `🚀 Send to All (${res.candidates.length} Credits)`);
 
- 
-            
-                    <b style="color:#10B981;">🤖 Talent Scout Agent Active</b><br><br>
-                    I found ${res.candidates.length} strong matches. I've drafted a personalized outreach message for you:<br><br>
-                    <div style="background:var(--bg-dark); padding:10px; border-radius:6px; font-style:italic; font-size:0.9em; border:1px solid var(--border-color); margin-bottom:10px;">"${res.draft}"</div>
-                    <b>Top Candidates:</b><br><ul style="padding-left:20px; margin-top:5px; font-size:0.9em;">`;
+                let actionHtml = `<div class="chat-bubble chat-received" style="max-width:95%; border-color:#10B981; width:100%;">
+                    <b style="color:#10B981;">${_tHead}</b><br><br>
+                    ${_tIntro}<br><br>
+                    <div style="background:var(--bg-dark); padding:10px; border-radius:6px; font-style:italic; font-size:0.9em; border:1px solid var(--border-color); margin-bottom:10px;">"${escapeHTML(res.draft || '')}"</div>
+                    <b>${_tTop}</b><br><ul style="padding-left:20px; margin-top:5px; font-size:0.9em;">`;
                 
                 res.candidates.forEach(c => {
-                    actionHtml += `<li><b>${c.name}</b><br><span style="color:var(--secondary-slate);">${c.title} @ ${c.company}</span></li>`;
+                    actionHtml += `<li><b>${escapeHTML(c.name || '')}</b><br><span style="color:var(--secondary-slate);">${escapeHTML(c.title || '')} @ ${escapeHTML(c.company || '')}</span></li>`;
                 });
 
                 // The button now triggers the real execute
-                actionHtml += `</ul><br><button class="btn-primary" style="padding:10px; font-size:0.9em; width:100%; background:#10B981; color:#fff; border:none;" onclick="executeAgentBulkConnection(this, '${safeDataStr}')">🚀 Send to All (${res.candidates.length} Credits)</button></div>`;
+                actionHtml += `</ul><br><button class="btn-primary" style="padding:10px; font-size:0.9em; width:100%; background:#10B981; color:#fff; border:none;" onclick="executeAgentBulkConnection(this, '${safeDataStr}')">${_tBtn}</button></div>`;
                 
                 hist.innerHTML += actionHtml;
             } else {
@@ -10969,7 +10979,7 @@ if (res.isAgentAction && res.actionType === "TALENT_SCOUT") {
         document.getElementById(loadingId).remove();
         hist.innerHTML += `<div class="chat-bubble chat-received" style="max-width:85%; color:#EF4444; border-color:#EF4444;"><b>System Error:</b> ${err.message}</div>`;
         hist.scrollTop = hist.scrollHeight;
-    }).askAiConcierge(text, loggedInUser);
+    }).askAiConcierge(text, loggedInUser, (typeof window.getPortalLang === 'function' ? window.getPortalLang() : 'en'));
 }
 
 // ==========================================
@@ -10982,9 +10992,16 @@ function openVdrAiChat(dealId, dealTitleStr) {
     let dealTitle = unescape(dealTitleStr);
     
     let hist = document.getElementById('aiChatHistory');
+    let _vLang = (typeof window.getPortalLang === 'function') ? window.getPortalLang() : 'en';
+    let _safeDealTitle = escapeHTML(dealTitle);
+    let _vGreet = _vLang === 'zh-TW'
+        ? `<b>歡迎進入安全數據室。</b><br><br>我是代表項目 <i>${_safeDealTitle}</i> 的 AI 投資銀行顧問。<br><br>我已掌握此公司的機密商業計劃書內容，請問您想了解其財務數據、市場前景或發展策略？`
+        : (_vLang === 'zh-CN'
+            ? `<b>欢迎进入安全数据室。</b><br><br>我是代表项目 <i>${_safeDealTitle}</i> 的 AI 投资银行顾问。<br><br>我已掌握此公司的机密商业计划书内容，请问您想了解其财务数据、市场前景或发展战略？`
+            : `<b>Welcome to the Secure Data Room.</b><br><br>I am the AI Investment Banker representing <i>${_safeDealTitle}</i>.<br><br>I have memorized this company's confidential pitch deck. What would you like to know about their financials, market, or strategy?`);
     hist.innerHTML = `
         <div class="chat-bubble chat-received" style="max-width:85%; border-color:var(--accent-gold);">
-            <b>Welcome to the Secure Data Room.</b><br><br>I am the AI Investment Banker representing <i>${dealTitle}</i>.<br><br>I have memorized this company's confidential pitch deck. What would you like to know about their financials, market, or strategy?
+            ${_vGreet}
         </div>`;
     
     // Open the existing AI Concierge window, but hijacked for the VDR!
@@ -11019,7 +11036,7 @@ function sendVdrMessage() {
         document.getElementById(loadingId).remove();
         hist.innerHTML += `<div class="chat-bubble chat-received" style="max-width:85%; color:#EF4444; border-color:#EF4444;"><b>System Error:</b> ${err.message}</div>`;
         hist.scrollTop = hist.scrollHeight;
-    }).askAiBanker(currentVdrDealId, text, activeSessionToken);
+    }).askAiBanker(currentVdrDealId, text, activeSessionToken, (typeof window.getPortalLang === 'function' ? window.getPortalLang() : 'en'));
 }
 
 
@@ -11027,10 +11044,16 @@ function sendVdrMessage() {
 // 🔥 NEW: The Engine that handles the Agent's Bulk Send Action (Crash-Proof)
 function executeAgentBulkConnection(btn, candidatesStr) {
     let candidates = JSON.parse(decodeURIComponent(candidatesStr));
-    let warningMsg = `This will use ${candidates.length} credits to send secure connection requests to these executives. Proceed?`;
+    let _bLang = (typeof window.getPortalLang === 'function') ? window.getPortalLang() : 'en';
+    let _bTitle = _bLang === 'zh-TW' ? 'AI 批次連結' : (_bLang === 'zh-CN' ? 'AI 批量连接' : 'Agent Outreach');
+    let warningMsg = _bLang === 'zh-TW'
+        ? `此操作將扣除 ${candidates.length} 積分，向這 ${candidates.length} 位高管發送安全連結請求。是否繼續？`
+        : (_bLang === 'zh-CN'
+            ? `此操作将扣除 ${candidates.length} 积分，向这 ${candidates.length} 位高管发送安全连接请求。是否继续？`
+            : `This will use ${candidates.length} credits to send secure connection requests to these executives. Proceed?`);
     
     // Trigger your existing secure iOS-style confirmation popup
-    iosSafeConfirm("Agent Outreach", "🚀", warningMsg, function() {
+    iosSafeConfirm(_bTitle, "🚀", warningMsg, function() {
         btn.innerText = "Processing...";
         btn.disabled = true;
         
