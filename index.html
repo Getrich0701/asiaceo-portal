@@ -5914,7 +5914,7 @@ function toggleProfileMenu(e) {
     let notifDrop = document.getElementById('notifDropdown');
     
     // Close notifications if open
-    if (notifDrop) { notifDrop.style.display = 'none'; notifDrop.classList.remove('show-important'); }
+    if (typeof closeNotifDropdown === 'function') closeNotifDropdown();
     
     let isOpen = drop.style.display === 'block' || drop.classList.contains('show-important');
     
@@ -6305,9 +6305,16 @@ function iosSafeConfirm(title, icon, message, onConfirm) {
   let activeMobileDropdown = null;
   let activeMobileDropdownParent = null;
 
-  document.addEventListener('click', function(e) { 
-      let notifBtn = e.target.closest('#btnNotif'); let notifDrop = document.getElementById('notifDropdown');
-      if (!notifBtn && notifDrop && !notifDrop.contains(e.target)) { notifDrop.style.display = 'none'; notifDrop.classList.remove('show-important'); let overlay = document.getElementById('notifOverlayBg'); if (overlay) overlay.style.display = 'none'; }
+  // Close Alerts panel on outside click (capture phase ensures clicks on elements calling stopPropagation also dismiss it)
+  document.addEventListener('click', function(e) {
+      let notifBtn = e.target.closest('#btnNotif');
+      let notifDrop = document.getElementById('notifDropdown');
+      if (!notifBtn && notifDrop && !notifDrop.contains(e.target)) {
+          if (typeof closeNotifDropdown === 'function') closeNotifDropdown();
+      }
+  }, true);
+
+  document.addEventListener('click', function(e) {
       let omniDrop = document.getElementById('omniDropdown'); let omniInp = document.getElementById('omniInput');
       if (omniDrop && e.target !== omniInp && !omniDrop.contains(e.target)) { omniDrop.style.display = 'none'; }
       if (window.innerWidth <= 1024 && !e.target.closest('.sidebar-dropdown')) { closeAllMobileDropdowns(); }
@@ -6505,8 +6512,7 @@ function switchTab(t, bypassHistory = false) {
     if (isIOS && t === 'billing') { alert("Credit purchases and billing are managed via our secure web portal. Please log in on a desktop browser."); return; }
     if (t === 'invite' || t === 'guestList') { if (currentUserEvents.length === 0) { openModal('noEventsModal'); return; } }
     
-    let drop = document.getElementById('notifDropdown'); if(drop) { drop.style.display = 'none'; drop.classList.remove('show-important'); }
-    let overlay = document.getElementById('notifOverlayBg'); if(overlay) overlay.style.display = 'none';
+    if (typeof closeNotifDropdown === 'function') closeNotifDropdown();
     let omniDrop = document.getElementById('omniDropdown'); if(omniDrop) { omniDrop.style.display = 'none'; }
     closeAllMobileDropdowns();
     
@@ -6596,7 +6602,7 @@ if(res.notifications && res.notifications.length > 0) {
     let html = ''; 
     res.notifications.forEach(n => { 
         let dot = n.isNew ? '<span style="color:#10B981; margin-right:5px;">●</span>' : ''; 
-        html += `<a onclick="switchTab('history'); let nd = document.getElementById('notifDropdown'); if(nd) { nd.style.display='none'; nd.classList.remove('show-important'); }" style="display:flex; flex-direction:column; gap:4px; padding:12px; border-bottom:1px solid var(--border-color); cursor:pointer; text-decoration:none;"><div style="font-weight:bold; color:var(--text-light); font-size:0.9em;">${dot}${n.title}</div><div style="font-size:0.8em; color:var(--secondary-slate); white-space:normal;">${n.text}</div><div style="font-size:0.7em; color:#64748B;">${n.dateStr}</div></a>`; 
+        html += `<a onclick="closeNotifDropdown(); switchTab('history');" style="display:flex; flex-direction:column; gap:4px; padding:12px; border-bottom:1px solid var(--border-color); cursor:pointer; text-decoration:none;"><div style="font-weight:bold; color:var(--text-light); font-size:0.9em;">${dot}${n.title}</div><div style="font-size:0.8em; color:var(--secondary-slate); white-space:normal;">${n.text}</div><div style="font-size:0.7em; color:#64748B;">${n.dateStr}</div></a>`; 
     }); 
     html += `<div style="padding:10px; text-align:center; border-top:1px solid var(--border-color);"><button class="btn-secondary" style="padding:6px 12px; font-size:0.85em; border:none; width:auto;" onclick="clearAllNotifications(event)">✓ Clear Alerts</button></div>`;
     if(drop) drop.innerHTML = html; 
@@ -6604,7 +6610,86 @@ if(res.notifications && res.notifications.length > 0) {
 
 else { if(drop) drop.innerHTML = '<div style="padding:15px; text-align:center; color:var(--secondary-slate); font-size:0.9em;">No new alerts.</div>'; } } else { if(badge) badge.style.display = 'none'; if(drop) drop.innerHTML = '<div style="padding:15px; text-align:center; color:var(--secondary-slate); font-size:0.9em;">'+ (res.error || 'No new alerts.') +'</div>'; } }).withFailureHandler(err => { if(drop) drop.innerHTML = `<div style="padding:15px; text-align:center; color:#EF4444; font-size:0.9em;">Failed to load alerts:<br><strong style="color:#fff;">${err ? err.message : 'Unknown error'}</strong></div>`; }).getUserNotifications(loggedInUser); }
 
-function toggleNotifDropdown(e) { if (e) { e.preventDefault(); e.stopPropagation(); } let drop = document.getElementById('notifDropdown'); if (!drop) return; let isOpen = drop.style.display === 'block' || drop.style.display === 'flex' || drop.classList.contains('show-important'); if (isOpen) { drop.style.display = 'none'; drop.style.setProperty('display', 'none', 'important'); drop.classList.remove('show-important'); let overlay = document.getElementById('notifOverlayBg'); if (overlay) overlay.style.display = 'none'; } else { loadNotifications(); if(loggedInUser) { google.script.run.withSuccessHandler(()=>{ let badge = document.getElementById('notifBadge'); if(badge) badge.style.display = 'none'; }).markNotificationsRead(loggedInUser); } if (window.innerWidth <= 1024) { let overlay = document.getElementById('notifOverlayBg'); if (!overlay) { overlay = document.createElement('div'); overlay.id = 'notifOverlayBg'; overlay.style.cssText = "position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(2, 8, 19, 0.6); z-index: 999998; backdrop-filter: blur(2px);"; overlay.onclick = toggleNotifDropdown; document.body.appendChild(overlay); } overlay.style.display = 'block'; if (drop.parentNode !== document.body) { document.body.appendChild(drop); } drop.style.cssText = "display: block !important; position: fixed !important; top: 80px !important; left: 50% !important; transform: translateX(-50%) !important; width: 90vw !important; max-width: 380px !important; max-height: 75vh !important; z-index: 999999 !important; background: var(--card-bg) !important; box-shadow: 0 10px 50px rgba(0,0,0,0.8) !important; border-radius: 12px !important; overflow-y: auto !important; padding: 0 !important; animation: none !important; border: 1px solid var(--border-color) !important;"; } else { drop.style.display = 'block'; drop.style.setProperty('display', 'block', 'important'); } drop.classList.add('show-important'); } }
+function closeNotifDropdown() {
+    const drop = document.getElementById('notifDropdown');
+    if (drop) {
+        drop.style.removeProperty('display');
+        drop.style.display = 'none';
+        drop.classList.remove('show-important');
+    }
+    const overlay = document.getElementById('notifOverlayBg');
+    if (overlay) overlay.style.display = 'none';
+}
+
+function toggleNotifDropdown(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    const drop = document.getElementById('notifDropdown');
+    if (!drop) return;
+
+    const isOpen = drop.classList.contains('show-important') || drop.style.display === 'block' || drop.style.display === 'flex';
+    if (isOpen) {
+        closeNotifDropdown();
+        return;
+    }
+
+    // Close profile menu if open so panels never overlap
+    const profileDrop = document.getElementById('profileMenuDropdown');
+    if (profileDrop) {
+        profileDrop.style.removeProperty('display');
+        profileDrop.style.display = 'none';
+        profileDrop.classList.remove('show-important');
+    }
+
+    loadNotifications();
+    if (loggedInUser) {
+        google.script.run.withSuccessHandler(() => {
+            const badge = document.getElementById('notifBadge');
+            if (badge) badge.style.display = 'none';
+        }).markNotificationsRead(loggedInUser);
+    }
+
+    if (window.innerWidth <= 1024) {
+        let overlay = document.getElementById('notifOverlayBg');
+        if (!overlay) {
+            overlay = document.createElement('div');
+            overlay.id = 'notifOverlayBg';
+            overlay.style.cssText = 'position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(2,8,19,0.6); z-index:999998; backdrop-filter:blur(2px);';
+            overlay.onclick = function(ev) {
+                if (ev) ev.stopPropagation();
+                closeNotifDropdown();
+            };
+            document.body.appendChild(overlay);
+        }
+        overlay.style.display = 'block';
+        if (drop.parentNode !== document.body) { document.body.appendChild(drop); }
+        drop.style.cssText = 'position:fixed; top:80px; left:50%; transform:translateX(-50%); width:90vw; max-width:380px; max-height:75vh; z-index:999999; background:var(--card-bg); box-shadow:0 10px 50px rgba(0,0,0,0.8); border-radius:12px; overflow-y:auto; padding:0; animation:none; border:1px solid var(--border-color); display:block;';
+    } else {
+        const overlay = document.getElementById('notifOverlayBg');
+        if (overlay) overlay.style.display = 'none';
+        const notifBtn = document.getElementById('btnNotif');
+        const wrapper = notifBtn ? notifBtn.parentElement : null;
+        if (wrapper && drop.parentNode !== wrapper) { wrapper.appendChild(drop); }
+        drop.style.cssText = 'right:0; left:auto; width:340px; padding:0; display:block;';
+    }
+    drop.classList.add('show-important');
+}
+
+(function initNotifResizeGuard() {
+    let wasMobile = window.innerWidth <= 1024;
+    window.addEventListener('resize', function() {
+        const isMobile = window.innerWidth <= 1024;
+        if (isMobile !== wasMobile) {
+            wasMobile = isMobile;
+            closeNotifDropdown();
+            const drop = document.getElementById('notifDropdown');
+            const notifBtn = document.getElementById('btnNotif');
+            if (!isMobile && drop && notifBtn && notifBtn.parentElement && drop.parentNode !== notifBtn.parentElement) {
+                notifBtn.parentElement.appendChild(drop);
+                drop.style.cssText = 'right:0; left:auto; width:340px; padding:0; display:none;';
+            }
+        }
+    });
+})();
 
 
 
@@ -7225,7 +7310,7 @@ function promptReLogin(messageOverride) {
         localStorage.removeItem('cardsUserPass');
     } catch (e) {}
     hideSessionExpiredBanner();
-    const nOv = document.getElementById('notifOverlayBg'); if (nOv) nOv.style.display = 'none';
+    if (typeof closeNotifDropdown === 'function') closeNotifDropdown();
     if (typeof resetOtpViewState === 'function') resetOtpViewState();
     const dash = document.getElementById('dashboardView');
     if (dash) dash.style.display = 'none';
@@ -7593,6 +7678,7 @@ function showLoginView() { document.getElementById('registerView').style.display
 
 document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
+        if (typeof closeNotifDropdown === 'function') closeNotifDropdown();
         const lgm = document.getElementById('loginGuideModal');
         if (lgm && lgm.style.display === 'flex') closeLoginGuideModal();
         document.querySelectorAll('.modal-overlay').forEach(m => {
@@ -10500,7 +10586,6 @@ function renderPulseFeedList() {
                         <div class="pulse-header-right"><div class="pulse-time">${displayTime}</div>${editedBadgeHtml}${ownerBtnsHtml}</div>
                     </div>
                     <p class="pulse-title">${escapeHTML(u.title || 'Executive')}${!isAnon && u.company ? ' at <span class="company-link" onclick="event.stopPropagation(); openCompanyPage(\'' + escape(u.company) + '\')">' + escapeHTML(u.company) + '</span>' : ''}</p>
-                
                 </div>
             </div>
             ${bountyHtml}
