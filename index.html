@@ -558,8 +558,9 @@ html, body {
   .skeleton-avatar, .skeleton-line { background:linear-gradient(90deg, var(--card-bg) 25%, var(--primary-navy) 50%, var(--card-bg) 75%); background-size:400% 100%; animation: skeletonLoading 1.5s infinite ease-in-out; border-radius: 4px; }
   @keyframes skeletonLoading { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
 
-  .modal-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(2, 8, 19, 0.85); z-index:9999; justify-content:center; align-items:flex-start; padding:5vh 12px 24px 12px; overflow-y:auto; backdrop-filter:blur(4px); }
-  .modal-content { background:var(--card-bg); border: 1px solid var(--accent-gold); padding:40px; border-radius:16px; width:90%; max-width:500px; position:relative; box-shadow: 0 15px 50px rgba(0,0,0,0.5); box-sizing:border-box;}
+  html.modal-open, body.modal-open { overflow: hidden !important; overscroll-behavior: none !important; }
+  .modal-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(2, 8, 19, 0.85); z-index:9999; justify-content:center; align-items:flex-start; padding:5vh 12px 24px 12px; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; backdrop-filter:blur(4px); }
+  .modal-content { background:var(--card-bg); border: 1px solid var(--accent-gold); padding:40px; border-radius:16px; width:90%; max-width:500px; position:relative; box-shadow: 0 15px 50px rgba(0,0,0,0.5); box-sizing:border-box; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; touch-action:pan-y; }
   .close-modal { position:absolute; top:15px; right:20px; z-index:50; font-size:1.5em; font-weight:bold; cursor:pointer; color:var(--secondary-slate); border:none; background:none; transition: 0.2s;}
   .close-modal:hover { color:var(--accent-gold); }
   #darkModeBtn { display: none !important; }
@@ -2488,8 +2489,8 @@ input:focus, select:focus, textarea:focus {
    ========================================================================== */
 @media screen and (max-width: 768px) {
     html, body { font-size: 14px !important; }
-    .modal-overlay { align-items: flex-start !important; padding: 55px 12px 24px 12px !important; overflow-y: auto !important; }
-    .modal-content { padding: 22px 18px !important; width: 94% !important; max-height: 82vh !important; overflow-y: auto !important; }
+    .modal-overlay { align-items: flex-start !important; padding: 48px 12px 20px 12px !important; overflow: hidden !important; touch-action: none !important; overscroll-behavior: none !important; }
+    .modal-content { padding: 22px 18px 32px 18px !important; width: 94% !important; max-height: 82vh !important; max-height: 82dvh !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch !important; overscroll-behavior: contain !important; touch-action: pan-y !important; }
     .dispatch-banner { padding: 14px 16px !important; margin-bottom: 16px !important; gap: 10px !important; }
     .dispatch-title { font-size: 1.02em !important; padding-right: 26px !important; line-height: 1.3 !important; }
     .dispatch-text { font-size: 0.84em !important; line-height: 1.45 !important; max-height: 200px !important; overflow-y: auto !important; }
@@ -7838,19 +7839,32 @@ document.addEventListener('keydown', function(e) {
     }
 });
 
+function _syncModalScrollLock() {
+    let anyOpen = false;
+    document.querySelectorAll('.modal-overlay').forEach(ov => {
+        if (ov && ov.style && ov.style.display && ov.style.display !== 'none') anyOpen = true;
+    });
+    document.documentElement.classList.toggle('modal-open', anyOpen);
+    document.body.classList.toggle('modal-open', anyOpen);
+}
 function openModal(m) {
-    window.scrollTo(0, 0);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'scrollToTop' }, '*'); } catch(e) {}
     const el = document.getElementById(m);
     if (el) {
         el.style.display = 'flex';
         el.scrollTop = 0;
         const inner = el.querySelector('.modal-content');
-        if (inner && typeof inner.scrollIntoView === 'function') {
-            const isTallModal = (m === 'quickPostModal' || m === 'editProfileModal' || m === 'brokerIntroModal' || m === 'ndaModal' || m === 'companyPageModal');
-            setTimeout(() => { try { inner.scrollIntoView({ behavior: 'smooth', block: isTallModal ? 'start' : 'center' }); } catch(e) {} }, 40);
+        if (inner) {
+            inner.scrollTop = 0;
+            if (window.innerWidth > 768 && typeof inner.scrollIntoView === 'function') {
+                const isTallModal = (m === 'quickPostModal' || m === 'editProfileModal' || m === 'brokerIntroModal' || m === 'ndaModal' || m === 'companyPageModal');
+                setTimeout(() => { try { inner.scrollIntoView({ behavior: 'smooth', block: isTallModal ? 'start' : 'center' }); } catch(e) {} }, 40);
+            }
         }
+    }
+    _syncModalScrollLock();
+    if (window.innerWidth > 768) {
+        window.scrollTo(0, 0);
+        try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'scrollToTop' }, '*'); } catch(e) {}
     }
     if (m === 'editProfileModal' && typeof populateStructuredMandateForm === 'function') {
         const meta = Object.assign({}, window._myProfileMeta || {});
@@ -7861,7 +7875,11 @@ function openModal(m) {
         populateStructuredMandateForm(meta);
     }
 }
-function closeModal(m) { document.getElementById(m).style.display = 'none'; }
+function closeModal(m) {
+    const el = document.getElementById(m);
+    if (el) el.style.display = 'none';
+    _syncModalScrollLock();
+}
 
 function formatFilterLabel(raw) {
     if (!raw) return '';
