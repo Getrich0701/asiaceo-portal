@@ -2403,12 +2403,15 @@ input:focus, select:focus, textarea:focus {
     font-size: 0.74em; color: var(--secondary-slate);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+.daily-match-item {
+    min-width: 0; max-width: 100%; overflow: hidden; box-sizing: border-box;
+}
 .daily-match-reason {
     font-size: 0.76em; color: var(--brand-azure); line-height: 1.45;
-    overflow: visible; white-space: normal;
+    overflow: visible; white-space: normal; overflow-wrap: anywhere; word-break: break-word;
 }
 .daily-match-fb-row {
-    display: flex; gap: 6px; margin-top: 2px;
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px;
 }
 .daily-match-fb-btn {
     flex: 1; background: transparent; border: 1px solid var(--border-color); color: var(--secondary-slate);
@@ -2437,7 +2440,8 @@ input:focus, select:focus, textarea:focus {
 [data-theme="light"] .pulse-circle-pill.active { color: var(--brand-azure-dark); }
 
 @media screen and (max-width: 720px) {
-    .daily-matches-grid { grid-template-columns: 1fr; }
+    .daily-matches-grid { grid-template-columns: minmax(0, 1fr); }
+    .daily-matches-card { padding: 14px 12px; overflow: hidden; }
 }
 
 
@@ -3163,8 +3167,8 @@ body.modal-open.modal-body-frozen {
     #ndaModal .modal-content,
     #companyPageModal .modal-content,
     #peerForumApplyModal .modal-content {
-        max-height: min(82vh, 560px) !important;
-        max-height: min(82dvh, 560px) !important;
+        max-height: min(78vh, 480px) !important;
+        max-height: min(78dvh, 480px) !important;
     }
 }
 .modal-fixed-header {
@@ -8723,6 +8727,10 @@ function showProfileModalObj(item) {
         })()}
         <div style="margin-top:10px; padding-top:15px; border-top:1px solid rgba(255,255,255,0.05); text-align:center;">
             <a onclick="closeModal('profileModal'); submitVouch(this, '${safeDataStr}')" style="display:inline-block; color:#10B981; font-size:0.85em; font-weight:bold; cursor:pointer; text-decoration:underline;">🤝 Publicly Vouch / Endorse (1 Credit)</a>
+            <div style="margin-top:12px; display:flex; justify-content:center; gap:16px; font-size:0.78em;">
+                <a onclick="reportMemberProfile('${escape(item.email || (item.rawData ? item.rawData[7] : ''))}', '${escape((safeFirst + ' ' + safeLast).trim())}')" style="color:var(--secondary-slate); cursor:pointer; text-decoration:underline;">Report Member</a>
+                <a onclick="blockMemberProfile('${escape(item.email || (item.rawData ? item.rawData[7] : ''))}', '${escape((safeFirst + ' ' + safeLast).trim())}')" style="color:#EF4444; cursor:pointer; text-decoration:underline;">Block Member</a>
+            </div>
         </div>
     `;
     const profFooterLegacy = document.getElementById('profileModalFooter');
